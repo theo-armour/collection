@@ -1,5 +1,10 @@
 # Journal
 
+## 2026-11-28
+
+* **Reference links** — fixed 11 links in Notes-to-the-Reader/Reference that still pointed to the old `Claude-Opus55-` file names. All internal links now resolve; 66 of 84 web links checked fine, and 18 (Archives of American Art, ISO, pdfa.org, EBU, Harvard) refused the automated check and are still unverified.
+* **Reference voice** — removed "I", "we", "us" and "our" from the Reference pages, since the text was written by AI. The pages now describe themselves ("These pages are background reading…", "for this collection").
+
 ## 2026-11-26
 
 Major update: added the Notes to Reader section with lots of new files and new text.

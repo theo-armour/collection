@@ -19,5 +19,5 @@ The public starting point for a collection of my personal and family papers and 
 - **Check every link.** Links here use the full published form, `https://theo-armour.github.io/collection/#folder/file.md`. After adding or changing one, confirm the target file exists at that exact path and spelling.
 - **Scope of the request.** The current ask is narrow: a paid initial assessment with a phased plan and cost estimate. Don't let edits imply a bigger commitment.
 - **Nothing private.** Never copy material from my private repos (agenda, journals, people notes) into this one.
-- Voice: plain, direct, first person. Propose wording changes rather than applying them.
+- Voice: plain and direct. My own writing is in the first person. AI-written reference pages, such as those in [Notes-to-the-Reader/Reference/](Notes-to-the-Reader/Reference/), stay neutral, with no "I", "we", "us" or "our". Propose wording changes rather than applying them.
 - Dated files use `YYYY-MM-DD` prefixes.

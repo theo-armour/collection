@@ -1,6 +1,6 @@
 # Processing Guidelines
 
-Processing is the work of turning boxes of accumulated material into a collection someone else can use: surveying it, arranging it, describing it, and doing basic preservation along the way. These are the guides I have found most useful for deciding how much processing to do and in what order. The stages themselves are outlined in [Archiving a Family Collection](Claude-Opus55-Archiving-a-Family-Collection.md), and the terms are defined in [Archiving Terminology](Archiving-Terminology.md).
+Processing is the work of turning boxes of accumulated material into a collection someone else can use: surveying it, arranging it, describing it, and doing basic preservation along the way. The guides below help with deciding how much processing to do and in what order. The stages themselves are outlined in [Archiving a Family Collection](Archiving-a-Family-Collection.md), and the terms are defined in [Archiving Terminology](Archiving-Terminology.md).
 
 ## Archives of American Art Processing Guidelines
 
@@ -21,7 +21,7 @@ Processing is the work of turning boxes of accumulated material into a collectio
 
 A separate set of guidelines covers audiovisual material: assessing it, levels of processing, rehousing, arrangement, and identifying formats.
 
-**Why it matters here.** Many archival manuals are written with institutional records in mind. This one is written for the papers of individuals, which is much closer to what is in our boxes. Chapter 2 is the most useful starting point. It treats the level of processing as a choice made for each collection rather than a fixed standard, and its default for most collections is the accelerated level, with full processing kept for material that will be digitized in full. Chapter 3's series titles are a ready-made vocabulary for labeling boxes and folders.
+**Why it matters here.** Many archival manuals are written with institutional records in mind. This one is written for the papers of individuals, which is much closer to what is in a family's boxes. Chapter 2 is the most useful starting point. It treats the level of processing as a choice made for each collection rather than a fixed standard, and its default for most collections is the accelerated level, with full processing kept for material that will be digitized in full. Chapter 3's series titles are a ready-made vocabulary for labeling boxes and folders.
 
 ## More Product, Less Process
 
@@ -29,7 +29,7 @@ A separate set of guidelines covers audiovisual material: assessing it, levels o
 
 **What it is.** "More Product, Less Process: Revamping Traditional Archival Processing" is a 2005 article by Mark A. Greene and Dennis Meissner in *The American Archivist*. It argues that traditional processing is too slow: archives were spending more than twelve hours per cubic foot, arranging collections item by item, while large backlogs sat unseen. The authors propose a "golden minimum": arrange and describe to the level users need, usually the series or folder rather than the item; take only the minimum steps needed for physical preservation; and get collections into use quickly. They argue, for example, that removing metal fasteners is unnecessary when storage conditions are good. The approach, known as MPLP, is now widely adopted.
 
-**Why it matters here.** With hundreds of boxes, item-level processing would never finish. MPLP gives permission to work at the box and folder level first, make everything findable, and return later to the parts that deserve more attention. It is the professional version of the principle at the end of [Archiving a Family Collection](Claude-Opus55-Archiving-a-Family-Collection.md): finished and simple beats perfect and stalled.
+**Why it matters here.** With hundreds of boxes, item-level processing would never finish. MPLP gives permission to work at the box and folder level first, make everything findable, and return later to the parts that deserve more attention. It is the professional version of the principle at the end of [Archiving a Family Collection](Archiving-a-Family-Collection.md): finished and simple beats perfect and stalled.
 
 ## Library of Congress Personal Digital Archiving
 

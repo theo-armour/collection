@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-11-28 20:19 Pacific Time
 
-I have gathered these resources to help readers assess formats for preserving personal and family papers, photographs, recordings, websites, and data. Widely supported formats with public, well-documented specifications can improve the prospects for future access. The right choice also depends on what needs to survive: appearance, editability, formulas, metadata, or interactive behavior.
+These resources help readers assess formats for preserving personal and family papers, photographs, recordings, websites, and data. Widely supported formats with public, well-documented specifications can improve the prospects for future access. The right choice also depends on what needs to survive: appearance, editability, formulas, metadata, or interactive behavior.
 
 Start with the guidance for the relevant content type and the requirements of any receiving archive. Retain original files alongside preservation copies, and check conversions for lost content or functionality before relying on them. Harvard's guidance below discusses conversion risks and repository requirements. Format choice is one part of preservation; storage, metadata, and ongoing checks also need attention.
 

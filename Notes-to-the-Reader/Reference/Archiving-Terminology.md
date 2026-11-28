@@ -1,6 +1,6 @@
 # Archiving Terminology
 
-I have gathered these terms to help readers follow how archivists describe and organize collections of records, including personal and family papers. Each definition is quoted from the Wikipedia article linked below it.
+These terms help readers follow how archivists describe and organize collections of records, including personal and family papers. Each definition is quoted from the Wikipedia article linked below it.
 
 ## Appraisal
 

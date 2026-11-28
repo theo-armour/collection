@@ -1,6 +1,6 @@
 # Repositories and Access
 
-Once a collection is described and digitized, two questions remain: where will it live, and how will people find it? These resources cover the main answers, from donating the originals to an archive to depositing digital copies online. Sharing, privacy, and succession are outlined in [Archiving a Family Collection](Claude-Opus55-Archiving-a-Family-Collection.md).
+Once a collection is described and digitized, two questions remain: where will it live, and how will people find it? These resources cover the main answers, from donating the originals to an archive to depositing digital copies online. Sharing, privacy, and succession are outlined in [Archiving a Family Collection](Archiving-a-Family-Collection.md).
 
 ## Donating to a Repository
 
@@ -24,7 +24,7 @@ Once a collection is described and digitized, two questions remain: where will i
 
 **What it is.** LOCKSS, for "Lots of Copies Keep Stuff Safe", is a Stanford University program founded in 1999. It is a peer-to-peer network of libraries running open-source software that keeps copies of published digital material, originally scholarly journals. It is also used for at-risk archival collections, including photographs and audiovisual material, through partners such as the MetaArchive Cooperative.
 
-**Why it matters here.** LOCKSS is for institutions, not families. Its principle applies to us directly: many copies, held in independent places, are what keep digital material safe. That is the reason behind the 3-2-1 rule in [Archiving a Family Collection](Claude-Opus55-Archiving-a-Family-Collection.md).
+**Why it matters here.** LOCKSS is for institutions, not families. Its principle applies to families directly: many copies, held in independent places, are what keep digital material safe. That is the reason behind the 3-2-1 rule in [Archiving a Family Collection](Archiving-a-Family-Collection.md).
 
 ## Open Archives Initiative
 
@@ -32,8 +32,8 @@ Once a collection is described and digitized, two questions remain: where will i
 
 **What it is.** An informal group, active from the late 1990s for about twenty years, that developed standards for archives and repositories to share catalog information. Its best-known standard, the Protocol for Metadata Harvesting (OAI-PMH, version 2.0, 2002), lets one service gather descriptions from many repositories and offer them in one place. The protocol requires every repository to provide its descriptions in Dublin Core, a common set of basic metadata elements.
 
-**Why it matters here.** This is how material in one archive becomes findable through catalogs elsewhere. A family does not run OAI-PMH, but a repository that takes the collection may well use it. Describing our items with clear titles, dates, and names makes them easy to map to Dublin Core when that time comes.
+**Why it matters here.** This is how material in one archive becomes findable through catalogs elsewhere. A family does not run OAI-PMH, but a repository that takes the collection may well use it. Describing items with clear titles, dates, and names makes them easy to map to Dublin Core when that time comes.
 
 ## How they fit together
 
-For the originals, a repository is the long-term answer; start with the SAA brochure. For digital copies, keep many copies under our own control, as LOCKSS does at scale, and consider Zenodo only for finished, public work. The Open Archives Initiative explains how a repository's catalog will make the collection findable once it is there.
+For the originals, a repository is the long-term answer; start with the SAA brochure. For digital copies, keep many copies under the family's own control, as LOCKSS does at scale, and consider Zenodo only for finished, public work. The Open Archives Initiative explains how a repository's catalog will make the collection findable once it is there.
