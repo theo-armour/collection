@@ -12,5 +12,8 @@ Also, I should talk about the Julia Morgan Building and the San Francisco Ladies
 
 OMG! I've just discovered that finding aids is a big thing in itself. that SAA and Smithsonian and others have published a ton of stuff. And the SAA is on GitHub. Whoopie!
 
-EAD, DACS, 
+EAD, DACS,
 
+OMG: https://www.aaa.si.edu/documentation
+
+I've been looking for Knowledge like this for 20 years, perhaps more. Somehow, I had no idea that this domain of expertise existed.
