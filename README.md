@@ -59,6 +59,10 @@ The Seeking Archivist RFP email links to this page for more about the collection
 * Reference moved to the top level, with new pages for Appraisal, Arrangement, and Caring for Originals, so every stage has one; every statement in Reference now links to its source
 * Notes-to-the-Reader renamed Background
 * Wider-collection sections (About Theo through Conclusion) moved word for word from this page to Background/the-wider-collection.md; Supplementary Information now links there
+* First-Meeting-Agenda: added the open questions from the plan and stage pages, grouped by stage
+* Background/Documents: undated papers renamed with dates
+* Facts about GitHub's successor feature and Permanent.org checked against their own pages and corrected, with sources
+* Collection-Plan: added Born-digital material, covering the old hard disks and the websites and GitHub work, as later phases
 
 ### 2026-11-23
 

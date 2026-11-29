@@ -22,8 +22,11 @@ Once a collection is described and digitized, two questions remain: where will i
 ## Permanent.org
 
 * [Permanent.org](https://www.permanent.org/)
+* [Permanent.org: Why Permanent](https://permanent.org/why-permanent/)
+* [Permanent.org help: How our storage fees work](https://permanent.zohodesk.com/portal/en/kb/articles/how-our-storage-fees-work)
+* [Permanent.org help: About us](https://permanent.zohodesk.com/portal/en/kb/permanent-legacy-foundation/about-us)
 
-**What it is.** A nonprofit archive for personal and family material, run by the Permanent Legacy Foundation. Storage is bought once rather than by subscription, at about $10 per GB, and the fee is meant to fund the files' keeping over the long term. Archives are private unless the owner chooses to share or publish them, and an owner can plan for who takes over the archive later.
+**What it is.** A nonprofit digital archive for individuals, families, and organizations, developed and run by the Permanent Legacy Foundation. Storage is a one-time fee of about $10 per GB rather than a subscription, and new users get 1 GB free. The foundation says returns from its endowment pay for long-term storage. Files are private and encrypted by default, and are shared only when the owner grants access, sends a share link, or adds them to the public gallery. An owner can name a Legacy Contact for the account and an Archive Steward for each archive, and can set Legacy Planning directives for what happens later.
 
 **Why it matters here.** It suits succession: a place where selected files and viewing copies can outlive any one person's accounts. At $10 per GB, a terabyte of master scans would cost about $10,000, so it suits a chosen subset rather than every master.
 
@@ -31,8 +34,9 @@ Once a collection is described and digitized, two questions remain: where will i
 
 * [GitHub](https://github.com/)
 * [Wikipedia: GitHub](https://en.wikipedia.org/wiki/GitHub)
+* [GitHub Docs: Maintaining ownership continuity of your personal account's repositories](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories)
 
-**What it is.** A service, owned by Microsoft, for hosting files under version control, so every change is recorded with its date and author. GitHub Pages publishes a repository as a website, as it does for this collection. Single files are limited to 100 MiB and repositories are best kept to a few gigabytes. Larger files need Git LFS, which is billed monthly.
+**What it is.** A service, owned by Microsoft, for hosting files under version control, so every change is recorded with its date and author. GitHub Pages publishes a repository as a website, as it does for this collection. Single files are limited to 100 MiB and repositories are best kept to a few gigabytes. Larger files need Git LFS, which is billed monthly. The owner of a personal account can name a successor, who after the owner's death can archive or transfer the public repositories, but not the private ones.
 
 **Why it matters here.** GitHub holds the text of the work: the survey sheet, the sorting log, the batch records, descriptions, transcriptions, and the finding aid, with a full history of changes. Scans live elsewhere and are linked from here.
 

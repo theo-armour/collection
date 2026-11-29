@@ -29,7 +29,7 @@ The last stage answers two questions: how people will find and use the collectio
 
 * **Name a successor,** a person or an organization, who takes over the collection and its accounts.
 * **Write it down.** Where every copy is, how the collection is organized, and how to keep it, so that someone else could pick up the work. The CSV files and stage pages in this repository are the start of that record.
-* **Hand over the accounts.** GitHub lets an account owner name a successor, and Permanent.org has legacy planning. Other accounts, such as Internet Archive, need a written plan. Set this up early.
+* **Hand over the accounts.** GitHub lets the owner of a personal account name a successor, who after the owner's death can archive or transfer the public repositories, though not the private ones, and cannot sign in as the owner ([GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories)). Permanent.org lets an owner name a Legacy Contact for the account and an Archive Steward for each archive ([Permanent.org](https://permanent.org/why-permanent/)). Other accounts, such as Internet Archive, need a written plan. Set this up early.
 * **Hand over the costs.** Long-Term Outcome hopes that later upkeep passes to the organizations that hold the collection. Paid storage needs a plan for who pays.
 
 ## Still to decide

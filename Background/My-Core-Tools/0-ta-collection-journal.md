@@ -27,6 +27,11 @@
 * **Storage temperature** — Preserving the Originals now says as cool as practical, ideally 55–65°F, with cold storage for color photos and negatives, following NEDCC and the Library of Congress. The earlier 65–70°F was warmer than they recommend.
 * **Background** — Notes-to-the-Reader renamed Background, matching its label in What's Here. Its README is now README-Background.md, and all links were updated.
 * **The Wider Collection** — the main README's sections on the wider collection (About Theo through Conclusion) moved word for word to Background/the-wider-collection.md. The README keeps its intro, What's Here, Current Status, and changelog, and its Supplementary Information section now points to the new page, so readers from the RFP email still find it in one click.
+* **Agenda questions** — the "Still to decide" lists from the plan and stage pages gathered into a new section of the First Meeting Agenda, grouped by stage, for the meetings with archivists.
+* **Documents dated** — Free, Fun, and Forever Findable is now 2026-09-02-free-fun-and-forever-findable.md, from its heading. The Patterns of Archiving is now 2026-10-22-the-pattern-of-archiving.md; it has no date inside, so this is the date it was first committed.
+* **Facts checked** — GitHub's successor feature covers personal accounts only: after the owner's death, the successor can archive or transfer the public repositories, not the private ones. The Permanent.org claims held up: Permanent Legacy Foundation, a one-time $10 per GB, private by default, and a Legacy Contact and Archive Steward. Access and Succession and Repositories and Access updated, with sources.
+* **Born-digital material** — new section in the Collection Plan. Old hard disks, at home and in storage, hold hundreds of gigabytes of backups, mostly duplicates: copy each disk whole, find duplicates by checksum, then appraise what is left. Websites and GitHub: list every site and account, capture the sites, move or retire the old Dreamhost and Bluehost hosting, check Software Heritage, and plan the handover. Both are later phases.
+* **Reference tidy** — removed an empty Uncataloged heading.
 
 ## 2026-11-26
 
