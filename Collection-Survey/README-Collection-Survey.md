@@ -39,6 +39,7 @@ The collection is spread across three units. These photos cover one of them.
 | container | Banker's box, crate, binder box, bin, carton, wrapped, shelf, loose | binder box |
 | size | Count of containers, or linear feet for a shelf | 5 binder boxes |
 | type | Papers, photographs, books, art, objects, media, digital, furniture, or mixed | papers |
+| handling_group | One or more of the nine handling groups in [Collection Sorting](https://theo-armour.github.io/collection/#Collection-Sorting/README-Collection-Sorting.md), separated by semicolons | sheets; photo |
 | whose | Person or household the material belonged to | Theo |
 | what | A few words on the contents, from labels or a look inside | tax, banking, personal, letters |
 | dates | Rough date range, with "circa" where unsure | 1985–1986 |

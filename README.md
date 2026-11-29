@@ -18,7 +18,7 @@ https://theo-armour.github.io/collection is a GitHub repository intended to be t
 
 The repository is currently in the early stages of development.
 
-**2026-11-28** A draft method for surveying the storage units, box by box, is here: [Collection-Survey](https://theo-armour.github.io/collection/#Collection-Survey/README-Collection-Survey.md).
+**2026-11-28** A draft overview of how the work on the storage units could be organized is here: [Collection-Plan](https://theo-armour.github.io/collection/#Collection-Plan/README-Collection-Plan.md). It links to draft methods for each stage, starting with surveying the storage units, box by box: [Collection-Survey](https://theo-armour.github.io/collection/#Collection-Survey/README-Collection-Survey.md).
 
 **2026-11-26** Major update to the content. In particular, have a look at the Notes to Reader folder.
 
@@ -149,7 +149,8 @@ The priority of this proposal is the digitization of all paper documents and phy
 
 ### 2026-11-28
 
-* Added Collection-Survey: a draft method and an empty survey sheet for the storage units
+* Added Collection-Plan: a draft overview of the work, linking the stage pages
+* Added Collection-Survey, Collection-Appraisal, Collection-Sorting, and Collection-Scanning: draft methods and empty tracking sheets for each stage
 
 ### 2026-11-23
 

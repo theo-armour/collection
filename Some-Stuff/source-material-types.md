@@ -48,6 +48,7 @@ The collection consists of a lot of different media types. We will be able to ad
 * Maps
 * Manuals
 * Medical records
+* Microfilm and microfiche
 * Newspapers
 * Notebooks
 * Papers
