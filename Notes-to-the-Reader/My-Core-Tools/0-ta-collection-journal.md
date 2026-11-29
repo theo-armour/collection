@@ -12,6 +12,13 @@
 * **Storage costs** — Permanent.org is $10 per GB once, so it suits viewing copies, not masters. GitHub is for text and links, not images: Git LFS is a monthly bill, and unpaid files are blocked rather than deleted.
 * **Scanning inquiry** — drafted a message to slide and negative scanning services asking about JPEG proofs first and TIFF later. Not sent; placeholders for counts still to fill in.
 * **Storage unit photos** — reviewed the 13-photo album of the main unit. It shows about ten shelving units, banker's boxes, crates, labeled 1980s binder boxes, books, art, and objects.
+* **Repo review** — reviewed the whole repo for organization. The older vision pages (Goals, Long-Term Outcome, Patterns, My Core Tools) still differ from the plan on scanning everything, file formats, and AI decisions; to be reconciled.
+* **Recordings private** — the .recordings folder is no longer tracked and is now in .gitignore. It is still in the git history.
+* **Reorganized** — stage folders numbered in order (Collection-0-Plan to Collection-4-Scanning). Some-Stuff retired: source types moved to Collection-1-Survey, and both photo albums linked from the survey page. The agenda items file moved to First-Meeting-Agenda. index.bak removed.
+* **Links** — fixed three broken links, and added cross-links between the stage pages, the Plan, the Reference README, and Notes to the Reader. The main README has a new What's Here section, and the Journal README lists its entries.
+* **Where this comes from** — new section in the Collection Plan: what carries over from Goals, Long-Term Outcome, Patterns, and My Core Tools, and a table of where the plan differs and why. The earlier papers stay as written.
+* **Stage numbers** — Archiving a Family Collection reordered so digitizing comes before describing, and its stages 1 to 5 now match the plan. Its Digitize section notes that this collection releases some originals after scanning, on purpose.
+* **Name fixes** — in Long-Term Outcome, "Normon" corrected to Norman, and "Kudashevs" to Koudacheffs, matching the RFP.
 
 ## 2026-11-26
 

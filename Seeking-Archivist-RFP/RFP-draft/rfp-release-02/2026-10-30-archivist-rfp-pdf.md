@@ -26,7 +26,7 @@ I am not building an independent archive that I fund and staff. The aim is place
 * **Extent of documents:** about 200 linear feet, mostly in bank boxes, in two indoor storage units in San Francisco. There are also oversize architectural drawings.
 * **Art and objects:** about 30 works of art, several of which are museum quality, in a separate art storage facility, plus furniture and _objets d'art_. An older appraisal exists.
 * **Dates:** 1700s to the present, mostly from the 1970s onward.
-* **Formats:** letters, postcards, photographs, slides, negatives, architectural drawings (some large-format), business records, publications, clippings, notebooks, manuals, software, audio, and data media. A fuller list of source material types is in the [supplement](https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/RFP-draft/Documents/source-material-types.md).
+* **Formats:** letters, postcards, photographs, slides, negatives, architectural drawings (some large-format), business records, publications, clippings, notebooks, manuals, software, audio, and data media. A fuller list of source material types is in the [supplement](https://theo-armour.github.io/collection/#Collection-1-Survey/source-material-types.md).
 * **Born-digital:** files on hard drives, Dropbox, Google Drive, and GitHub. Legacy media is likely in the boxes, extent unknown: floppies, CDs/DVDs, audio and video tapes, and old software such as AutoCAD.
 * **Arrangement and condition:** order is quite mixed, with no reliable original order across boxes. There is some room in the units to open boxes. I know of no mold, pests, or water damage, but the survey should confirm this. [Photos of the storage units](https://photos.app.goo.gl/wtbCBGQZkpsRBS6v6).
 
@@ -114,7 +114,7 @@ Questions and an early conversation are very welcome. Thank you for reading. I h
 More detail lives in the collection's GitHub repository and website:
 
 * [The collection hub](https://theo-armour.github.io/collection) — purpose, status, and the parts of my life the collection touches
-* [Source material types](https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/RFP-draft/Documents/source-material-types.md) — the kinds of things in the boxes
+* [Source material types](https://theo-armour.github.io/collection/#Collection-1-Survey/source-material-types.md) — the kinds of things in the boxes
 * [Photos of the storage units](https://photos.app.goo.gl/wtbCBGQZkpsRBS6v6)
 * [Peeps in My Family](https://theo-armour.github.io/genealogy/#Peeps-in-My-Family.md) — biographical notes on the family members
 * [Art collection](https://evereverland.github.io/2019/#everlandings/theo-armour/README.md)

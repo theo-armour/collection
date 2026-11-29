@@ -5,9 +5,9 @@ With AI's ability to search, locate, identify, scan, OCR, and do everything else
 A finding aid is the map of the collection. It tells a stranger what's there, who made it, how it's organized, and where each thing lives, without opening a box. Archivists follow a standard called DACS (Describing Archives: A Content Standard). A family archive can use a lighter version of the same structure.
 
 ## 1. Build it while you arrange, not after
-- **Keep a working inventory from the first box.** Each time you house a folder, log its box and folder number, a title, the dates, and a one-line note.
-- **Give every container a permanent ID** (`Box 3, Folder 12`) and pencil it on the folder. The finding aid and the shelf must agree.
-- **Keep a processing log** of what you moved, discarded, re-housed or found damaged. It becomes the processing note later.
+- **Keep a working inventory from the first box.** For this collection, the inventory is [survey.csv](https://theo-armour.github.io/collection/#Collection-1-Survey/survey.csv), one row per box or shelf, and [sorting-log.csv](https://theo-armour.github.io/collection/#Collection-3-Sorting/sorting-log.csv), one row per bundle, each with a description, dates, and notes.
+- **Give every container a permanent ID** and write it on the outside. Boxes take survey IDs such as `U1-014`, and the bundles taken out of them take bundle IDs such as `U1-014-03`, as set out in [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md). The finding aid and the shelf must agree.
+- **Keep a processing log** of what you moved, discarded, re-housed or found damaged. Here, the appraisal decisions and the sorting log are that record, and they become the processing note later.
 
 ## 2. Choose the level of detail
 - **Collection level:** a single description of the whole. This is the minimum every collection needs.
@@ -33,7 +33,7 @@ Describe the whole collection at a basic level first, then go deeper where it's 
 | **Access and use** | Restrictions on living people, sensitive records, and who holds copyright |
 | **Related materials** | Other relatives' holdings, archives, genealogy databases, published works |
 | **Processing note** | Who processed it, when, and what was weeded or re-housed |
-| **Container list** | Box, folder, title, dates and notes, in shelf order |
+| **Container list** | Box and bundle IDs, title, dates and notes, in shelf order |
 
 Write the container list first, because it's the factual base. Then write scope and content, then the biographical note, and put the summary fields at the top last. You can't summarize well until you've seen everything.
 
@@ -45,8 +45,8 @@ Write the container list first, because it's the factual base. Then write scope 
 - **Titles:** describe what the thing is, e.g. *Letters from Tom to Mary during WWII*. Avoid vague titles like *Miscellaneous*. Where you can't avoid one, add a note explaining it.
 
 ## 5. Link the physical and digital
-- **Scanned folders:** give the file name or folder path next to the box and folder number.
-- **Matching names:** use the same ID in scan file names (`B03-F12-001.tif`) so anyone can trace a scan to its original and back.
+- **Scanned bundles:** give the file name or folder path next to the bundle ID.
+- **Matching names:** use the same ID in scan file names (`U1-014-03-0001.tif`) so anyone can trace a scan to its original and back.
 - **Born-digital material:** record the source device, date range, file types and size.
 
 ## 6. Review with family

@@ -1,8 +1,8 @@
 # Collection Sorting
 
-Draft method, 2026-11-28. Comes between the [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-Appraisal/README-Collection-Appraisal.md) and [Collection Scanning](https://theo-armour.github.io/collection/#Collection-Scanning/README-Collection-Scanning.md), to be revised with the archivist.
+Draft method, 2026-11-28. Stage 3 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Comes between the [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md) and [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md), to be revised with the archivist.
 
-Most of the scanning will be done by outside services, and each kind of material needs a different service or different handling. Sorting gathers material from the boxes into batches by kind, so that each batch can go to the right service. The kinds of material in the collection are listed in [Types of Sources](https://theo-armour.github.io/collection/#Some-Stuff/source-material-types.md).
+Most of the scanning will be done by outside services, and each kind of material needs a different service or different handling. Sorting gathers material from the boxes into batches by kind, so that each batch can go to the right service. The kinds of material in the collection are listed in [Types of Sources](https://theo-armour.github.io/collection/#Collection-1-Survey/source-material-types.md).
 
 ## Decisions so far
 
@@ -71,7 +71,7 @@ When a bundle comes back from scanning, it returns to its separation sheet, so t
 
 ## The sorting log
 
-[sorting-log.csv](https://theo-armour.github.io/collection/#Collection-Sorting/sorting-log.csv) has one row per bundle:
+[sorting-log.csv](https://theo-armour.github.io/collection/#Collection-3-Sorting/sorting-log.csv) has one row per bundle:
 
 | Column | What goes in it | Example |
 |---|---|---|

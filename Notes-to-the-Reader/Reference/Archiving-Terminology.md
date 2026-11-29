@@ -1,6 +1,6 @@
 # Archiving Terminology
 
-These terms help readers follow how archivists describe and organize collections of records, including personal and family papers. Each definition is quoted from the Wikipedia article linked below it.
+These terms help readers follow how archivists describe and organize collections of records, including personal and family papers. Each definition is quoted from the Wikipedia article linked below it, except those in the last section.
 
 ## Appraisal
 
@@ -79,6 +79,34 @@ These terms help readers follow how archivists describe and organize collections
 >_Respect des fonds_, or _le respect pour les fonds_, is a principle in archival theory that proposes to group collections of archival records according to their fonds (according to the entity by which they were created or from which they were received). It is one of several principles stemming from provenance that have guided archival arrangement and description from the late 19th century until the present day.
 
 * [Wikipedia: Respect des fonds](https://en.wikipedia.org/wiki/Respect_des_fonds)
+
+## Terms used in this collection's plan
+
+These definitions are written for this collection, not quoted. The first three are standard archival terms; the last three are names used only in this collection's stage pages.
+
+### Series
+
+A group of records within a collection that belong together because of their form or purpose, such as correspondence, photographs, or financial records. A finding aid usually lists a collection by series, then by folder.
+
+### Separation sheet
+
+A sheet left in the place an item was taken from, recording what was removed and where it went. Here, each one carries a bundle ID and handling group, so a box can be put back in its original order. See [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md).
+
+### Preservation master and access copy
+
+The preservation master is the highest-quality digital copy, kept unchanged, such as an uncompressed TIFF. Access copies, such as JPEGs, are made from it for everyday viewing and sharing. See [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md).
+
+### Bundle (this collection)
+
+A run of items of one kind taken out of a box together, from a single item to a whole folder. Its ID is the box ID plus a two-digit number, such as `U1-014-03`.
+
+### Handling group (this collection)
+
+One of nine groups that bundles are sorted into by physical form, such as `sheets`, `fragile`, or `photo`, so that each can go to the right service. See [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md).
+
+### Batch (this collection)
+
+A set of bundles from one handling group sent to one service, with an ID such as `B-001`, recorded in [batches.csv](https://theo-armour.github.io/collection/#Collection-4-Scanning/batches.csv).
 
 ## Further reading
 

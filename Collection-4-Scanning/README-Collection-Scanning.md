@@ -1,8 +1,8 @@
 # Collection Scanning
 
-Draft method, 2026-11-28. Follows [Collection Sorting](https://theo-armour.github.io/collection/#Collection-Sorting/README-Collection-Sorting.md), to be revised with the archivist and with the scanning services.
+Draft method, 2026-11-28. Stage 4 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Follows [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md), to be revised with the archivist and with the scanning services. Comes before [Collection Description](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md).
 
-Scanning is stage 6 of [Archiving a Family Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/Archiving-a-Family-Collection.md). It applies to every bundle whose appraisal decision is "Keep and scan" or "Scan and release". Background on scanning standards is in [Digitization](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/Digitization.md), and on file formats in [Resources for Choosing Archival File Formats](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/Resources-for-Choosing-Archival-File-Formats.md).
+Scanning is stage 4 of [Archiving a Family Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/0-Archiving-a-Family-Collection.md). It applies to every bundle whose appraisal decision is "Keep and scan" or "Scan and release". Background on scanning standards is in [Digitization](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/4-Digitization.md), and on file formats in [Resources for Choosing Archival File Formats](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/7-Resources-for-Choosing-Archival-File-Formats.md).
 
 ## Decisions so far
 
@@ -10,12 +10,12 @@ Scanning is stage 6 of [Archiving a Family Collection](https://theo-armour.githu
 * **Quality:** each service's standard output, decided case by case. Each handling group below has a short minimum, so that quotes can be compared and returned work can be checked.
 * **What is captured at scan time:** depends on the handling group, as set out below.
 * **Sensitive records:** a vetted service only, with private storage. See below.
-* **Published material:** listed, and scanned only selectively. See [Collection Sorting](https://theo-armour.github.io/collection/#Collection-Sorting/README-Collection-Sorting.md).
+* **Published material:** listed, and scanned only selectively. See [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md).
 * **Where the files go:** several copies in independent places (Dropbox, Google Drive or Photos, local drives or a NAS, and Internet Archive for material cleared for public sharing). GitHub holds the descriptions and links, not the image files.
 
 ## How a batch moves
 
-1. **Make up the batch.** Bundles of one handling group, going to one service, chosen from the sorting log. Record the batch ID in the log, and add a row to [batches.csv](https://theo-armour.github.io/collection/#Collection-Scanning/batches.csv): batch ID (such as `B-001`), service, group, bundle and item counts, dates sent and returned, files received, quality-check result and who checked it, and cost.
+1. **Make up the batch.** Bundles of one handling group, going to one service, chosen from the sorting log. Record the batch ID in the log, and add a row to [batches.csv](https://theo-armour.github.io/collection/#Collection-4-Scanning/batches.csv): batch ID (such as `B-001`), service, group, bundle and item counts, dates sent and returned, files received, quality-check result and who checked it, and cost.
 2. **Prepare.** Remove staples, paper clips, and rubber bands where the service asks for it. Keep the items within each bundle in order.
 3. **Hand over.** Give the service a batch list of bundle IDs and the file-naming rule: the bundle ID, then a four-digit sequence, such as `U1-014-03-0001.tif`.
 4. **Check the return.** Every bundle comes back, in order, undamaged. Tick each ID off the batch list.
@@ -26,7 +26,7 @@ Scanning is stage 6 of [Archiving a Family Collection](https://theo-armour.githu
 
 ## The nine handling groups
 
-The groups and their codes are defined in [Collection Sorting](https://theo-armour.github.io/collection/#Collection-Sorting/README-Collection-Sorting.md).
+The groups and their codes are defined in [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md).
 
 ### 1. Sound single sheets (`sheets`)
 
@@ -45,7 +45,7 @@ Clippings, postcards, business cards, faxes, onionskin and folded letters, and s
 * **Captured at scan time:** file names by bundle ID. Envelopes are scanned with their letters.
 * **Take care with:** newspaper clippings, which are acidic and brittle. Handwriting, which OCR reads poorly and is transcribed later.
 
-**Thermal paper and other fading copies.** Thermal faxes and receipts, Thermofax copies, and ditto copies fade or darken until the text is lost. How to recognize and store them is in [Collection Sorting](https://theo-armour.github.io/collection/#Collection-Sorting/README-Collection-Sorting.md). To scan them:
+**Thermal paper and other fading copies.** Thermal faxes and receipts, Thermofax copies, and ditto copies fade or darken until the text is lost. How to recognize and store them is in [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md). To scan them:
 
 * Early, as a small batch of their own, by a service that scans on a flatbed. Never in a sheet feeder, which jams on curled sheets and rubs the coating.
 * 400 ppi, in color or grayscale, never black-and-white, which drops faint gray text.
@@ -140,6 +140,8 @@ Questions for each service:
 6. Is 16 bits per channel available, and what scanning method is used?
 7. Do the slides come back in their original trays and order, with the order recorded in the file names?
 
+These questions are drafted as a message to services in [Scanning Service Inquiry](https://theo-armour.github.io/collection/#Collection-4-Scanning/2026-11-28-scanning-service-inquiry.md).
+
 ### 6. Audio and video (`av`)
 
 Audio cassettes, reel-to-reel tape, VHS, and film reels.
@@ -213,7 +215,7 @@ Material already scanned, such as by Shoebox.
 
 ## Which service for each source type
 
-Each entry in [Types of Sources](https://theo-armour.github.io/collection/#Some-Stuff/source-material-types.md), matched to the kind of service it needs. Group codes are from [Collection Sorting](https://theo-armour.github.io/collection/#Collection-Sorting/README-Collection-Sorting.md).
+Each entry in [Types of Sources](https://theo-armour.github.io/collection/#Collection-1-Survey/source-material-types.md), matched to the kind of service it needs. Group codes are from [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md).
 
 ### Needs a specialty service
 
@@ -307,14 +309,10 @@ Open every file for the first batch from each service, and a sample of each late
 
 ## Storage
 
-* **Primary copy:** to be decided. Every other copy is made from it.
-* **Copies:** Dropbox, Google Drive or Photos, and local drives or a NAS, which together meet the 3-2-1 rule (three copies, two kinds of media, one off-site).
-* **Public copy:** Internet Archive, only for material cleared for open sharing.
-* **In GitHub:** the survey sheet, the sorting log, descriptions, any transcribed text as Markdown, and links to the files.
+Where the files are kept, and how they are checked over time, is set out in [Preserving the Files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md).
 
 ## Still to decide
 
 * Which service for each handling group, and their quotes
 * Which service is vetted for sensitive records
 * Whether staples and clips are removed during sorting or by the service
-* Which storage place holds the primary copy

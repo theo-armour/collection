@@ -31,7 +31,7 @@ Is this something you can do, or something close to it? If so, I would be gratef
 10. Where is the scanning done, and how are the originals shipped and insured?
 11. What are your prices, minimums, and turnaround times for an order of this size?
 
-The plan for the whole collection is public, if you would like the background: https://theo-armour.github.io/collection/#Collection-Scanning/README-Collection-Scanning.md
+The plan for the whole collection is public, if you would like the background: https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md
 
 Thank you,
 

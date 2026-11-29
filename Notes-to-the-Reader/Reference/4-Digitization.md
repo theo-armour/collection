@@ -1,6 +1,6 @@
 # Digitization
 
-Digitization is the work of making digital copies of paper, photographs, and recordings. The decisions about resolution, color, file format, and file names are made once and then repeated thousands of times, so they are worth getting right before scanning begins. The basic settings for this collection are in [Archiving a Family Collection](Archiving-a-Family-Collection.md), and file formats are covered in [Resources for Choosing Archival File Formats](Resources-for-Choosing-Archival-File-Formats.md).
+Digitization is the work of making digital copies of paper, photographs, and recordings. The decisions about resolution, color, file format, and file names are made once and then repeated thousands of times, so they are worth getting right before scanning begins. The general settings are in [Archiving a Family Collection](0-Archiving-a-Family-Collection.md), the settings for this collection, group by group, are in [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md), and file formats are covered in [Resources for Choosing Archival File Formats](7-Resources-for-Choosing-Archival-File-Formats.md).
 
 ## Federal Agencies Digital Guidelines Initiative (FADGI)
 
@@ -26,7 +26,7 @@ Digitization is the work of making digital copies of paper, photographs, and rec
 
 **What it is.** The Archives of American Art's workflow for its large-scale digitization program, in which whole collections are scanned rather than selected items. It covers the program's background, a technical overview, and instructions for scanning technicians. The program's focus is access: it scans in color at 600 ppi by default, captures the whole document including all edges, aims for reasonable reproductions without enhancements, and does not depend on item-level description. The document says it is not a technical manual for preservation reformatting.
 
-**Why it matters here.** It shows a respected archive scanning everything, folder by folder, and relying on the finding aid rather than describing each image. That is the same approach that More Product, Less Process recommends for paper (see [Processing Guidelines](Processing-Guidelines.md)), and its 600 ppi default matches the setting in [Archiving a Family Collection](Archiving-a-Family-Collection.md).
+**Why it matters here.** It shows a respected archive scanning everything, folder by folder, and relying on the finding aid rather than describing each image. That is the same approach that More Product, Less Process recommends for paper (see [Processing Guidelines](1-Processing-Guidelines.md)), and its 600 ppi default matches the setting in [Archiving a Family Collection](0-Archiving-a-Family-Collection.md).
 
 ## How they fit together
 

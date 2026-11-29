@@ -4,11 +4,11 @@ Update 2026-11-26
 
 The headings are the things we should cover. The bullets are just suggestions for aspects that might be discussed. I assume we could spend about an hour plus on this first effort.
 
-There are two other files in this folder. They are copies of how different AI apps responded to what a "What should be in a first meeting agenda" prompt.
+There are two other files in this folder. They are copies of how different AI apps responded to what a "What should be in a first meeting agenda" prompt: [Copilot](https://theo-armour.github.io/collection/#First-Meeting-Agenda/Copilot-First-meeting-agenda.md) and [Claude](https://theo-armour.github.io/collection/#First-Meeting-Agenda/claude-archivists-agenda.md). Items still to be added are in [0-ta-collection-agenda.md](https://theo-armour.github.io/collection/#First-Meeting-Agenda/0-ta-collection-agenda.md).
 
 To be read in conjunction with:
 
-* https://theo-armour.github.io/collection/#Note-to-the-Reader/README-Notes-to-Reader.md
+* https://theo-armour.github.io/collection/#Notes-to-the-Reader/README-Notes-to-Reader.md
 
 ## Introductions
 

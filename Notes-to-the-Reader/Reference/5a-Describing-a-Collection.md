@@ -1,6 +1,6 @@
 # Describing a Collection
 
-Describing is the work of writing down what a collection holds, so that a stranger can find a particular letter without opening every box. Archivists divide the job into three layers: the finding aid is the document itself, DACS is the standard for what goes in it, and EAD is the format for encoding it so computers can share it. The practical steps for this collection are in [Creating a Finding Aid](Creating-a-Finding-Aid.md), and the terms are defined in [Archiving Terminology](Archiving-Terminology.md).
+Describing is the work of writing down what a collection holds, so that a stranger can find a particular letter without opening every box. Archivists divide the job into three layers: the finding aid is the document itself, DACS is the standard for what goes in it, and EAD is the format for encoding it so computers can share it. The practical steps for this collection are in [Creating a Finding Aid](5b-Creating-a-Finding-Aid.md), and the terms are defined in [Archiving Terminology](Archiving-Terminology.md).
 
 ## Finding Aids
 
@@ -9,7 +9,7 @@ Describing is the work of writing down what a collection holds, so that a strang
 
 **What they are.** Chapter 4 of the Archives of American Art manual sets out how that archive writes finding aids, organized around DACS principles. It covers the standard parts: administrative information, a biographical or historical note, a scope and content note, and the arrangement. The Museum of Flight guide is an internal manual for entering descriptions into Archivists' Toolkit, a cataloging program. It is organized by type of record, from accessions to collection-level descriptions and the folders within them, with an appendix on names and subjects. It follows DACS and aligns with the guidelines of Northwest Digital Archives.
 
-**Why they matter here.** Both show the standard applied by working archives. The Archives of American Art chapter is the better model for papers of individuals and families, and its parts match the table in [Creating a Finding Aid](Creating-a-Finding-Aid.md). The Museum of Flight guide is useful for its field-by-field decisions. Archivists' Toolkit has since been succeeded by ArchivesSpace, so read it for what to record rather than for the software steps.
+**Why they matter here.** Both show the standard applied by working archives. The Archives of American Art chapter is the better model for papers of individuals and families, and its parts match the table in [Creating a Finding Aid](5b-Creating-a-Finding-Aid.md). The Museum of Flight guide is useful for its field-by-field decisions. Archivists' Toolkit has since been succeeded by ArchivesSpace, so read it for what to record rather than for the software steps.
 
 ## DACS
 
@@ -18,7 +18,7 @@ Describing is the work of writing down what a collection holds, so that a strang
 
 **What it is.** Describing Archives: A Content Standard is the United States standard for describing archival materials. The Society of American Archivists adopted it in 2004 and published a second edition in 2013, and its principles were revised in 2019. It has two parts: Part I, Describing Archival Materials, sets the elements of a description, such as title, dates, extent, and scope and content; Part II, Archival Authority Records, covers how to record the people, families, and organizations connected with a collection. The SAA's Technical Subcommittee on DACS maintains it, and the current version is published free on GitHub.
 
-**Why it matters here.** DACS defines what a finding aid should say, not how it should look. Following it means that an archive receiving the collection later will recognize the parts of the description. Part II is the formal version of the name list in [Creating a Finding Aid](Creating-a-Finding-Aid.md): one agreed form for each person, used everywhere.
+**Why it matters here.** DACS defines what a finding aid should say, not how it should look. Following it means that an archive receiving the collection later will recognize the parts of the description. Part II is the formal version of the name list in [Creating a Finding Aid](5b-Creating-a-Finding-Aid.md): one agreed form for each person, used everywhere.
 
 ## EAD
 

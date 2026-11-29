@@ -1,6 +1,6 @@
 # Processing Guidelines
 
-Processing is the work of turning boxes of accumulated material into a collection someone else can use: surveying it, arranging it, describing it, and doing basic preservation along the way. The guides below help with deciding how much processing to do and in what order. The stages themselves are outlined in [Archiving a Family Collection](Archiving-a-Family-Collection.md), and the terms are defined in [Archiving Terminology](Archiving-Terminology.md).
+Processing is the work of turning boxes of accumulated material into a collection someone else can use: surveying it, arranging it, describing it, and doing basic preservation along the way. The guides below help with deciding how much processing to do and in what order. The stages themselves are outlined in [Archiving a Family Collection](0-Archiving-a-Family-Collection.md), and the terms are defined in [Archiving Terminology](Archiving-Terminology.md).
 
 ## Archives of American Art Processing Guidelines
 
@@ -29,7 +29,7 @@ A separate set of guidelines covers audiovisual material: assessing it, levels o
 
 **What it is.** "More Product, Less Process: Revamping Traditional Archival Processing" is a 2005 article by Mark A. Greene and Dennis Meissner in *The American Archivist*. It argues that traditional processing is too slow: archives were spending more than twelve hours per cubic foot, arranging collections item by item, while large backlogs sat unseen. The authors propose a "golden minimum": arrange and describe to the level users need, usually the series or folder rather than the item; take only the minimum steps needed for physical preservation; and get collections into use quickly. They argue, for example, that removing metal fasteners is unnecessary when storage conditions are good. The approach, known as MPLP, is now widely adopted.
 
-**Why it matters here.** With hundreds of boxes, item-level processing would never finish. MPLP gives permission to work at the box and folder level first, make everything findable, and return later to the parts that deserve more attention. It is the professional version of the principle at the end of [Archiving a Family Collection](Archiving-a-Family-Collection.md): finished and simple beats perfect and stalled.
+**Why it matters here.** With hundreds of boxes, item-level processing would never finish. MPLP gives permission to work at the box and folder level first, make everything findable, and return later to the parts that deserve more attention. It is the professional version of the principle at the end of [Archiving a Family Collection](0-Archiving-a-Family-Collection.md): finished and simple beats perfect and stalled.
 
 ## Library of Congress Personal Digital Archiving
 
@@ -44,7 +44,7 @@ A separate set of guidelines covers audiovisual material: assessing it, levels o
 
 The site also offers short guides on scanning personal collections and on how long storage media last.
 
-**Why it matters here.** The two guides above are about paper. This one covers the born-digital side of a family collection: old hard drives, email accounts, and phone photos. Its four steps are short enough to apply to each device in turn. The newest material on the site dates from 2013, so check its technical details against the [Resources for Choosing Archival File Formats](Resources-for-Choosing-Archival-File-Formats.md).
+**Why it matters here.** The two guides above are about paper. This one covers the born-digital side of a family collection: old hard drives, email accounts, and phone photos. Its four steps are short enough to apply to each device in turn. The newest material on the site dates from 2013, so check its technical details against the [Resources for Choosing Archival File Formats](7-Resources-for-Choosing-Archival-File-Formats.md).
 
 ## How they fit together
 

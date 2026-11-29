@@ -14,11 +14,17 @@ https://theo-armour.github.io/collection is a GitHub repository intended to be t
 * Act as a catalog for links to the collected items in other locations
 * Provide a structured and searchable curation of the collection
 
+## What's Here
+
+* **Finding an archivist:** the request as sent, [Seeking-Archivist-RFP](https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/2026-11-17-Seeking-Archivist-RFP.md), and the agenda for first meetings, [First-Meeting-Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
+* **The work:** a draft plan, [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md), and a draft method for each stage: [survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md), [appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md), [sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md), [scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md), [describing](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md), [preserving the originals](https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md), [preserving the files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md), and [access and succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md).
+* **Background:** [Notes-to-the-Reader](https://theo-armour.github.io/collection/#Notes-to-the-Reader/README-Notes-to-Reader.md), with goals, journal, AI, genealogy, tools, earlier papers, and reference pages on archival practice.
+
 ## Current Status
 
 The repository is currently in the early stages of development.
 
-**2026-11-28** A draft overview of how the work on the storage units could be organized is here: [Collection-Plan](https://theo-armour.github.io/collection/#Collection-Plan/README-Collection-Plan.md). It links to draft methods for each stage, starting with surveying the storage units, box by box: [Collection-Survey](https://theo-armour.github.io/collection/#Collection-Survey/README-Collection-Survey.md).
+**2026-11-28** A draft overview of how the work on the storage units could be organized is here: [Collection-Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). It links to draft methods for each stage, starting with surveying the storage units, box by box: [Collection-Survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md).
 
 **2026-11-26** Major update to the content. In particular, have a look at the Notes to Reader folder.
 
@@ -28,7 +34,7 @@ Having completed the Seeking Archivist RFP and received eight delightful replies
 
 The request is deliberately narrow: an assessment of the papers, with a phased plan and cost estimate. The rest of this page describes the wider collection. It is background for the assessment and possible material for later phases, not part of the current request.
 
-Earlier, longer drafts of the request for proposal (RFP) are in [Seeking-Archivist-RFP/RFP-draft](https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/RFP-draft/README.md).
+Earlier, longer drafts of the request for proposal (RFP) are in [Seeking-Archivist-RFP/RFP-draft](https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/RFP-draft/README-RFP-Draft.md).
 
 Please note: this and other pages on this website are likely to change frequently. And because this page is maintained on GitHub, every single "push" is recorded in the history of this repository.
 
@@ -151,6 +157,11 @@ The priority of this proposal is the digitization of all paper documents and phy
 
 * Added Collection-Plan: a draft overview of the work, linking the stage pages
 * Added Collection-Survey, Collection-Appraisal, Collection-Sorting, and Collection-Scanning: draft methods and empty tracking sheets for each stage
+* Stage folders numbered in order: Collection-0-Plan through Collection-4-Scanning
+* Added What's Here, a short map of the site
+* Some-Stuff folded into Collection-1-Survey; broken links fixed and cross-links added between the stage pages and Notes to the Reader
+* Collection-Plan: added Where This Comes From, linking the earlier papers and noting where the plan differs from them
+* Archiving a Family Collection reordered so its stage numbers match the plan: digitize before describe
 
 ### 2026-11-23
 

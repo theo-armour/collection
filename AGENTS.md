@@ -9,6 +9,10 @@ The public starting point for a collection of my personal and family papers and 
 ## Organization
 
 - [README.md](README.md) — the landing page; background on the wider collection.
+- [Collection-0-Plan/](Collection-0-Plan/) — draft overview of the work on the storage units; links the stage folders.
+- [Collection-1-Survey/](Collection-1-Survey/), [Collection-2-Appraisal/](Collection-2-Appraisal/), [Collection-3-Sorting/](Collection-3-Sorting/), [Collection-4-Scanning/](Collection-4-Scanning/), [Collection-5-Describing/](Collection-5-Describing/), [Collection-6-Preserving-Originals/](Collection-6-Preserving-Originals/), [Collection-7-Preserving-Files/](Collection-7-Preserving-Files/), [Collection-8-Access/](Collection-8-Access/) — draft method for each of the eight stages; stages 1, 3, and 4 have tracking CSVs.
+- [First-Meeting-Agenda/](First-Meeting-Agenda/) — agenda for first meetings with archivists, and agenda items still to be added.
+- [Notes-to-the-Reader/](Notes-to-the-Reader/) — background: goals, journal, AI, genealogy, tools, earlier papers, and the AI-written Reference pages.
 - [Seeking-Archivist-RFP/](Seeking-Archivist-RFP/) — the request as sent, plus supporting essays.
 - [Seeking-Archivist-RFP/RFP-draft/](Seeking-Archivist-RFP/RFP-draft/) — earlier drafts and releases, kept as history.
 - [index.html](index.html) — TooToo instance that browses this repo (generated; treat as read-only). Per-install settings live in its config block, between `TOOTOO-CONFIG-START` and `TOOTOO-CONFIG-END`.
