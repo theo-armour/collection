@@ -18,6 +18,8 @@ https://theo-armour.github.io/collection is a GitHub repository intended to be t
 
 The repository is currently in the early stages of development.
 
+**2026-11-28** A draft method for surveying the storage units, box by box, is here: [Collection-Survey](https://theo-armour.github.io/collection/#Collection-Survey/README-Collection-Survey.md).
+
 **2026-11-26** Major update to the content. In particular, have a look at the Notes to Reader folder.
 
 Having completed the Seeking Archivist RFP and received eight delightful replies, it is now time to start meeting with the archivists. I have drafted an agenda, which you can read here: [First-Meeting-Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
@@ -144,6 +146,10 @@ There are still some websites left on Dreamhost and Bluehost servers that I have
 The priority of this proposal is the digitization of all paper documents and physical objects. The subsequent phases will involve organizing, cataloging, and providing context for these materials and the already digital materials to create a comprehensive archival record.
 
 ## Change Log
+
+### 2026-11-28
+
+* Added Collection-Survey: a draft method and an empty survey sheet for the storage units
 
 ### 2026-11-23
 
