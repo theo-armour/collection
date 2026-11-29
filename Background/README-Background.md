@@ -4,6 +4,8 @@ AI> These notes are intended to provide context and guidance for readers navigat
 
 The plan for the work itself, with a draft method for each stage, is in [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Background reading on archival practice, stage by stage, is in [Reference](https://theo-armour.github.io/collection/#Reference/README-reference.md).
 
+The wider collection, beyond the papers in storage, is described in [The Wider Collection](the-wider-collection.md): about me, genealogy, the San Francisco Ladies Protection and Relief Society, the Julia Morgan Building, EverEverLand, personal items, and websites.
+
 ## Folders
 
 * [Artificial-Intelligence](Artificial-Intelligence/README-Artificial-Intelligence.md) — How I use AI and how it may change the making of a personal archive. Includes answers from Claude, Gemini and Copilot to the same question, with my writing kept separate from the AI's.

@@ -25,6 +25,8 @@
 * **Reference at the top** — Reference moved out of Notes-to-the-Reader to its own top-level folder. New pages 2-Appraisal, 3-Arrangement, and 6-Caring-for-Originals, so every stage now has a reference page. Sources were opened and checked; ones that could not be read were left out.
 * **Verifiability** — Reference now says it is a guide to sources, not a source itself: as in Wikipedia, every statement should trace to a published source. AGENTS.md has the same rule for AI edits.
 * **Storage temperature** — Preserving the Originals now says as cool as practical, ideally 55–65°F, with cold storage for color photos and negatives, following NEDCC and the Library of Congress. The earlier 65–70°F was warmer than they recommend.
+* **Background** — Notes-to-the-Reader renamed Background, matching its label in What's Here. Its README is now README-Background.md, and all links were updated.
+* **The Wider Collection** — the main README's sections on the wider collection (About Theo through Conclusion) moved word for word to Background/the-wider-collection.md. The README keeps its intro, What's Here, Current Status, and changelog, and its Supplementary Information section now points to the new page, so readers from the RFP email still find it in one click.
 
 ## 2026-11-26
 
