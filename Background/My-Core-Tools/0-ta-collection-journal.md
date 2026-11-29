@@ -19,6 +19,12 @@
 * **Where this comes from** — new section in the Collection Plan: what carries over from Goals, Long-Term Outcome, Patterns, and My Core Tools, and a table of where the plan differs and why. The earlier papers stay as written.
 * **Stage numbers** — Archiving a Family Collection reordered so digitizing comes before describing, and its stages 1 to 5 now match the plan. Its Digitize section notes that this collection releases some originals after scanning, on purpose.
 * **Name fixes** — in Long-Term Outcome, "Normon" corrected to Norman, and "Kudashevs" to Koudacheffs, matching the RFP.
+* **Reference aligned with the plan** — the Reference pages now use the plan's IDs (`U1-014-03-0001.tif`), tracking sheets, and terms. Repositories and Access gained Internet Archive, Permanent.org, and GitHub. Archiving Terminology gained a section of terms used in this collection's plan.
+* **Reference renamed by stage** — Reference files now start with their stage number (0-Archiving-a-Family-Collection, 1-Processing-Guidelines, 4-Digitization, 5a, 5b, 7, 8), so they sort in the same order as the stage folders.
+* **Eight stages** — the Collection Plan now follows all eight stages of Archiving a Family Collection. New draft pages: Collection-5-Describing, Collection-6-Preserving-Originals, Collection-7-Preserving-Files, and Collection-8-Access. The Storage section moved from Scanning to Preserving the Files. Still to check: secure shredding of released sensitive records, asking family before recycling, the license, and the succession features of GitHub and Permanent.org.
+* **Reference at the top** — Reference moved out of Notes-to-the-Reader to its own top-level folder. New pages 2-Appraisal, 3-Arrangement, and 6-Caring-for-Originals, so every stage now has a reference page. Sources were opened and checked; ones that could not be read were left out.
+* **Verifiability** — Reference now says it is a guide to sources, not a source itself: as in Wikipedia, every statement should trace to a published source. AGENTS.md has the same rule for AI edits.
+* **Storage temperature** — Preserving the Originals now says as cool as practical, ideally 55–65°F, with cold storage for color photos and negatives, following NEDCC and the Library of Congress. The earlier 65–70°F was warmer than they recommend.
 
 ## 2026-11-26
 

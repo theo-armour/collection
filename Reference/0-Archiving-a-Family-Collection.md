@@ -14,13 +14,13 @@ The order here follows the [Collection Plan](https://theo-armour.github.io/colle
 - **Not everything is archival.** Keep what has evidential or emotional value: letters, diaries, certificates, photographs, recordings, deeds, military papers and recipes.
 - **Weed carefully.** Remove duplicates, blank pages, and generic material such as tourist brochures or bank statements with no story attached. Keep a single example where it shows how life was lived.
 - **Make a note of what you discard.** A list of removed items stops later doubt about what went missing.
-- **Further reading:** [Processing Guidelines](1-Processing-Guidelines.md)
+- **Further reading:** [Appraisal](2-Appraisal.md) and [Processing Guidelines](1-Processing-Guidelines.md)
 
 ## 3. Arrange
 - **Provenance:** keep each person's or household's materials together. Don't blend Grandma's papers with Uncle Bill's.
 - **Original order:** if someone filed things their own way, keep that order. It is evidence of how they thought.
 - **Hierarchy:** organize by person or family, then series (correspondence, photographs, legal papers), then folder, then item.
-- **Further reading:** [Processing Guidelines](1-Processing-Guidelines.md)
+- **Further reading:** [Arrangement](3-Arrangement.md) and [Processing Guidelines](1-Processing-Guidelines.md)
 
 ## 4. Digitize
 - **Resolution:** 600 ppi for photographs and 300–400 ppi for documents. Use higher resolution for slides, negatives and small prints.
@@ -43,7 +43,7 @@ The order here follows the [Collection Plan](https://theo-armour.github.io/colle
 - **Handling:** clean, dry hands or nitrile gloves. Unfold flat and don't laminate.
 - **Labeling:** soft pencil on folders. Never use ink on the backs of photos.
 - **Get a conservator for anything badly damaged**, such as mold, water damage or brittle documents. Don't try home repairs.
-- **Further reading:** [Getting Help](Getting-Help.md), for finding someone to assess a damaged item
+- **Further reading:** [Caring for Originals](6-Caring-for-Originals.md), and [Getting Help](Getting-Help.md) for finding someone to assess a damaged item
 
 ## 7. Preserve the digital files
 - **3-2-1 rule:** three copies, on two kinds of media, with one copy off-site or in the cloud.

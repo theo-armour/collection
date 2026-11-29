@@ -1,8 +1,8 @@
-# Notes to the Reader
+# Background
 
 AI> These notes are intended to provide context and guidance for readers navigating the collection. They may include insights, explanations, and reflections on the materials presented.
 
-The plan for the work itself, with a draft method for each stage, is in [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md).
+The plan for the work itself, with a draft method for each stage, is in [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Background reading on archival practice, stage by stage, is in [Reference](https://theo-armour.github.io/collection/#Reference/README-reference.md).
 
 ## Folders
 
@@ -12,4 +12,3 @@ The plan for the work itself, with a draft method for each stage, is in [Collect
 * [Goals](Goals/README-goals.md) — Mission, vision and values: the archive of a normal human life, "what is remembered lives", and legacy as the afterlife.
 * [Journal](Journal/README-journal.md) — Dated entries, newest first. In other words, a blog: daily thinking on why we archive and how the work is going.
 * [My-Core-Tools](My-Core-Tools/README-My-Core-Tools.md) — The tools, formats and methods I use nearly every day (GitHub, VS Code, Markdown, JSON, AI assistants), plus the collection's journal file. These are preferences, not requirements.
-* [Reference](Reference/README-reference.md) — Background reading: archival concepts, standards, professional organizations, archiving terminology, and AI-written guides to archiving a family collection and creating a finding aid.

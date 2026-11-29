@@ -2,7 +2,7 @@
 
 Draft method, 2026-11-28. Stage 8 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Follows [Preserving the Files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md), to be revised with the archivist.
 
-The last stage answers two questions: how people will find and use the collection, and who looks after it next. The options are compared in [Repositories and Access](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/8-Repositories-and-Access.md). The aims behind this stage are in [Goals](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Goals/README-goals.md) and [Long-Term Outcome](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Documents/2026-10-16-long-term-outcome.md).
+The last stage answers two questions: how people will find and use the collection, and who looks after it next. The options are compared in [Repositories and Access](https://theo-armour.github.io/collection/#Reference/8-Repositories-and-Access.md). The aims behind this stage are in [Goals](https://theo-armour.github.io/collection/#Background/Goals/README-goals.md) and [Long-Term Outcome](https://theo-armour.github.io/collection/#Background/Documents/2026-10-16-long-term-outcome.md).
 
 ## Decisions so far
 
@@ -23,7 +23,7 @@ The last stage answers two questions: how people will find and use the collectio
 * **Living people.** Check for material about living people, and for medical, adoption, and family matters. Restrict or delay access where needed.
 * **Rights.** Record who holds copyright in photographs and letters, and what may be published.
 * **A license.** State the terms of reuse for everything published, such as Creative Commons Attribution (CC BY 4.0).
-* **AI use.** Say in writing whether the collection may be used to train AI or to imitate the voices of the people in it. See [Artificial Intelligence](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Artificial-Intelligence/README-Artificial-Intelligence.md).
+* **AI use.** Say in writing whether the collection may be used to train AI or to imitate the voices of the people in it. See [Artificial Intelligence](https://theo-armour.github.io/collection/#Background/Artificial-Intelligence/README-Artificial-Intelligence.md).
 
 ## Succession
 

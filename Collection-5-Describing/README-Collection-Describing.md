@@ -2,7 +2,7 @@
 
 Draft method, 2026-11-28. Stage 5 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Follows [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md) and comes before [Preserving the Originals](https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md), to be revised with the archivist.
 
-Describing is the work of writing down what the collection holds, so that a stranger can find a particular letter without opening every box. The standards are explained in [Describing a Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/5a-Describing-a-Collection.md), and the general steps in [Creating a Finding Aid](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/5b-Creating-a-Finding-Aid.md). This page applies them to this collection.
+Describing is the work of writing down what the collection holds, so that a stranger can find a particular letter without opening every box. The standards are explained in [Describing a Collection](https://theo-armour.github.io/collection/#Reference/5a-Describing-a-Collection.md), and the general steps in [Creating a Finding Aid](https://theo-armour.github.io/collection/#Reference/5b-Creating-a-Finding-Aid.md). This page applies them to this collection.
 
 ## Decisions so far
 
@@ -21,13 +21,13 @@ Describing is the work of writing down what the collection holds, so that a stra
 ## Method
 
 1. **Describe the whole collection first.** A collection-level description from the survey: whose papers, the date span, the extent in boxes and gigabytes, and the main kinds of material. This is useful long before the rest is done.
-2. **Group by person or family.** The family tree is the natural way to group the sources: each person's or household's papers form a group, following the principle of _respect des fonds_. See [Genealogy](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Genealogy/README-Genealogy.md).
+2. **Group by person or family.** The family tree is the natural way to group the sources: each person's or household's papers form a group, following the principle of _respect des fonds_. See [Genealogy](https://theo-armour.github.io/collection/#Background/Genealogy/README-Genealogy.md).
 3. **Draft bundle descriptions.** For each scanned bundle, AI drafts a title, dates, the people and places named, and a one-line summary, from the scans and the sorting log.
 4. **Check every draft.** A person confirms or corrects each description, and marks guesses as guesses, such as _[probably Aunt Jean]_.
 5. **Hold identification sessions.** Look through the scanned photographs with people who knew the family, and record names, places, and stories as they come up, with who said them and when.
 6. **Keep one list of names.** Each person's full name, with maiden name and life dates, spelled the same way everywhere. The genealogy site already holds much of this.
 7. **Describe sensitive records in general terms only,** such as "financial records, 1985", without names, numbers, or amounts.
-8. **Write the finding aid,** top-down, as set out in [Creating a Finding Aid](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/5b-Creating-a-Finding-Aid.md).
+8. **Write the finding aid,** top-down, as set out in [Creating a Finding Aid](https://theo-armour.github.io/collection/#Reference/5b-Creating-a-Finding-Aid.md).
 
 ## Where things live
 

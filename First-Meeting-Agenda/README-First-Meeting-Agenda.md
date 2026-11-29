@@ -8,7 +8,7 @@ There are two other files in this folder. They are copies of how different AI ap
 
 To be read in conjunction with:
 
-* https://theo-armour.github.io/collection/#Notes-to-the-Reader/README-Notes-to-Reader.md
+* https://theo-armour.github.io/collection/#Background/README-Background.md
 
 ## Introductions
 

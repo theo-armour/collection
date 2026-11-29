@@ -17,7 +17,7 @@ This is a working draft, not a commitment. The current request to archivists is 
 | 7. Preserve the files | [Preserving the Files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md) | Every file in three copies, with checksums, checked every year |
 | 8. Access and succession | [Access and Succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md) | The collection published and findable, with a named successor |
 
-The stages follow the eight in [Archiving a Family Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/0-Archiving-a-Family-Collection.md). They overlap in practice: preserving the files starts with the first batch back from a service, and stages 1 to 4 repeat for each shelving unit and each stream of material.
+The stages follow the eight in [Archiving a Family Collection](https://theo-armour.github.io/collection/#Reference/0-Archiving-a-Family-Collection.md). They overlap in practice: preserving the files starts with the first batch back from a service, and stages 1 to 4 repeat for each shelving unit and each stream of material.
 
 ## Principles
 
@@ -109,14 +109,14 @@ From these, AI can produce a weekly status: what is out, what is back, what is o
 
 ## Where this comes from
 
-This plan builds on earlier papers in [Notes to the Reader](https://theo-armour.github.io/collection/#Notes-to-the-Reader/README-Notes-to-Reader.md). Most of it follows them directly. In a few places it has moved on, and those places are listed here so that the papers and the plan can be read together. The papers are kept as written, as a record of how the thinking developed.
+This plan builds on earlier papers in [Background](https://theo-armour.github.io/collection/#Background/README-Background.md). Most of it follows them directly. In a few places it has moved on, and those places are listed here so that the papers and the plan can be read together. The papers are kept as written, as a record of how the thinking developed.
 
 ### What carries over
 
-* **From [Goals](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Goals/README-goals.md):** a free, open, lasting archive, in open formats, with metadata for each item, public wherever possible.
-* **From [Long-Term Outcome](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Documents/2026-10-16-long-term-outcome.md):** the digital copies are the main outcome, and most originals find new homes. It names institutions that may want certain papers and objects: Princeton University Library for Norman Armour and Walter Lowrie, the Art Institute of Chicago for George Armour, and a Hermitage institution for the Koudacheffs. These are the first candidates for the "Refer" decision in [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md).
-* **From [The Patterns of Archiving](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Documents/the-pattern-of-archiving.md):** call upon an expert, which is the archivist, and use established systems and services, which is why all scanning goes to outside services.
-* **From [My Core Tools](https://theo-armour.github.io/collection/#Notes-to-the-Reader/My-Core-Tools/README-My-Core-Tools.md):** Markdown, CSV, and GitHub for every record of the work.
+* **From [Goals](https://theo-armour.github.io/collection/#Background/Goals/README-goals.md):** a free, open, lasting archive, in open formats, with metadata for each item, public wherever possible.
+* **From [Long-Term Outcome](https://theo-armour.github.io/collection/#Background/Documents/2026-10-16-long-term-outcome.md):** the digital copies are the main outcome, and most originals find new homes. It names institutions that may want certain papers and objects: Princeton University Library for Norman Armour and Walter Lowrie, the Art Institute of Chicago for George Armour, and a Hermitage institution for the Koudacheffs. These are the first candidates for the "Refer" decision in [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md).
+* **From [The Patterns of Archiving](https://theo-armour.github.io/collection/#Background/Documents/the-pattern-of-archiving.md):** call upon an expert, which is the archivist, and use established systems and services, which is why all scanning goes to outside services.
+* **From [My Core Tools](https://theo-armour.github.io/collection/#Background/My-Core-Tools/README-My-Core-Tools.md):** Markdown, CSV, and GitHub for every record of the work.
 
 ### Where the plan differs
 
@@ -126,7 +126,7 @@ This plan builds on earlier papers in [Notes to the Reader](https://theo-armour.
 | Goals | Everything is public | Sensitive records go to a vetted service and stay private | Medical, financial, ID, and legal records, and other people's private letters |
 | Goals | Hosted on GitHub and archive.org, with no fees | GitHub holds the records and text; images live elsewhere, and some storage may cost money | Master scans run to terabytes, beyond GitHub's limits. Where the primary copy lives is still to decide |
 | Long-Term Outcome | JPG, PNG, and PDF/A | TIFF masters, with JPEG for proofs and viewing copies | TIFF is the common standard for masters; JPEG discards detail when saved |
-| Long-Term Outcome | Dublin Core or METS for metadata | DACS for the finding aid, as in [Describing a Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/5a-Describing-a-Collection.md) | DACS is the United States standard for archival description. Dublin Core may still suit item records online |
+| Long-Term Outcome | Dublin Core or METS for metadata | DACS for the finding aid, as in [Describing a Collection](https://theo-armour.github.io/collection/#Reference/5a-Describing-a-Collection.md) | DACS is the United States standard for archival description. Dublin Core may still suit item records online |
 | The Patterns of Archiving | Take human decision making out of the loop; scan everything that can be kept | AI drafts, and a person confirms every decision | Once an original is released, a wrong decision cannot be undone |
 | My Core Tools | Images in PNG or JPG | TIFF masters, with JPEG for proofs and viewing copies | As for Long-Term Outcome |
 

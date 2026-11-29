@@ -18,7 +18,8 @@ https://theo-armour.github.io/collection is a GitHub repository intended to be t
 
 * **Finding an archivist:** the request as sent, [Seeking-Archivist-RFP](https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/2026-11-17-Seeking-Archivist-RFP.md), and the agenda for first meetings, [First-Meeting-Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
 * **The work:** a draft plan, [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md), and a draft method for each stage: [survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md), [appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md), [sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md), [scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md), [describing](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md), [preserving the originals](https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md), [preserving the files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md), and [access and succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md).
-* **Background:** [Notes-to-the-Reader](https://theo-armour.github.io/collection/#Notes-to-the-Reader/README-Notes-to-Reader.md), with goals, journal, AI, genealogy, tools, earlier papers, and reference pages on archival practice.
+* **Reference:** background reading on archival practice, one or more pages for each stage, [Reference](https://theo-armour.github.io/collection/#Reference/README-reference.md).
+* **Background:** goals, journal, AI, genealogy, tools, and earlier papers, in [Background](https://theo-armour.github.io/collection/#Background/README-Background.md).
 
 ## Current Status
 
@@ -162,6 +163,9 @@ The priority of this proposal is the digitization of all paper documents and phy
 * Some-Stuff folded into Collection-1-Survey; broken links fixed and cross-links added between the stage pages and Notes to the Reader
 * Collection-Plan: added Where This Comes From, linking the earlier papers and noting where the plan differs from them
 * Archiving a Family Collection reordered so its stage numbers match the plan: digitize before describe
+* Reference pages aligned with the plan's IDs and terms, and renamed with stage numbers so they sort in order
+* Collection-Plan now covers all eight stages; added draft pages Collection-5-Describing, Collection-6-Preserving-Originals, Collection-7-Preserving-Files, and Collection-8-Access
+* Reference moved to the top level, with new pages for Appraisal, Arrangement, and Caring for Originals, so every stage has one; every statement in Reference now links to its source
 
 ### 2026-11-23
 

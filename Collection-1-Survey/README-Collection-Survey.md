@@ -2,7 +2,7 @@
 
 Draft method, 2026-11-28. Stage 1 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md), followed by [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md). For the first visits to the storage units, to be revised with the archivist.
 
-A survey is the first stage of the work described in [Archiving a Family Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/0-Archiving-a-Family-Collection.md). It records what is there, where it is, and what condition it is in, before anything is read closely, moved, or reordered. It works at the level of the box or shelf, not the item. Item-level work comes later, once the whole picture is known; [Processing Guidelines](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/1-Processing-Guidelines.md) explains why.
+A survey is the first stage of the work described in [Archiving a Family Collection](https://theo-armour.github.io/collection/#Reference/0-Archiving-a-Family-Collection.md). It records what is there, where it is, and what condition it is in, before anything is read closely, moved, or reordered. It works at the level of the box or shelf, not the item. Item-level work comes later, once the whole picture is known; [Processing Guidelines](https://theo-armour.github.io/collection/#Reference/1-Processing-Guidelines.md) explains why.
 
 ## What the photos show so far
 

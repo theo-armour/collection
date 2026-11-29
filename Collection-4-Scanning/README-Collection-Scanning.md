@@ -2,7 +2,7 @@
 
 Draft method, 2026-11-28. Stage 4 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Follows [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md), to be revised with the archivist and with the scanning services. Comes before [Collection Description](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md).
 
-Scanning is stage 4 of [Archiving a Family Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/0-Archiving-a-Family-Collection.md). It applies to every bundle whose appraisal decision is "Keep and scan" or "Scan and release". Background on scanning standards is in [Digitization](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/4-Digitization.md), and on file formats in [Resources for Choosing Archival File Formats](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/7-Resources-for-Choosing-Archival-File-Formats.md).
+Scanning is stage 4 of [Archiving a Family Collection](https://theo-armour.github.io/collection/#Reference/0-Archiving-a-Family-Collection.md). It applies to every bundle whose appraisal decision is "Keep and scan" or "Scan and release". Background on scanning standards is in [Digitization](https://theo-armour.github.io/collection/#Reference/4-Digitization.md), and on file formats in [Resources for Choosing Archival File Formats](https://theo-armour.github.io/collection/#Reference/7-Resources-for-Choosing-Archival-File-Formats.md).
 
 ## Decisions so far
 

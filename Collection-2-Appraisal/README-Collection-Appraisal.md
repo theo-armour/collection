@@ -2,7 +2,7 @@
 
 Draft method, 2026-11-28. Stage 2 of the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Follows the [Collection Survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md) and comes before [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md), to be revised with the archivist.
 
-Appraisal decides what happens to each part of the collection. In archives the word means judging what has lasting value. It is not a monetary appraisal: valuations of art and furniture for sale, insurance, or donation are done by separate appraisers. Appraisal is stage 2 of [Archiving a Family Collection](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/0-Archiving-a-Family-Collection.md), and the term is defined in [Archiving Terminology](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/Archiving-Terminology.md).
+Appraisal decides what happens to each part of the collection. In archives the word means judging what has lasting value. It is not a monetary appraisal: valuations of art and furniture for sale, insurance, or donation are done by separate appraisers. Appraisal is stage 2 of [Archiving a Family Collection](https://theo-armour.github.io/collection/#Reference/0-Archiving-a-Family-Collection.md), and the term is defined in [Archiving Terminology](https://theo-armour.github.io/collection/#Reference/Archiving-Terminology.md).
 
 ## Starting point
 
@@ -65,5 +65,5 @@ The list of released material is kept permanently. It stops later doubt about wh
 
 ## Further reading
 
-* [Processing Guidelines](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/1-Processing-Guidelines.md): how much processing to do, including More Product, Less Process
-* [Repositories and Access](https://theo-armour.github.io/collection/#Notes-to-the-Reader/Reference/8-Repositories-and-Access.md): donating material to an archive
+* [Processing Guidelines](https://theo-armour.github.io/collection/#Reference/1-Processing-Guidelines.md): how much processing to do, including More Product, Less Process
+* [Repositories and Access](https://theo-armour.github.io/collection/#Reference/8-Repositories-and-Access.md): donating material to an archive
