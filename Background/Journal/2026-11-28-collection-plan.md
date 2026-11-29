@@ -10,7 +10,15 @@ I now need to spend a lot of time reviewing them And see if I agree with them or
 
 It is important to note that this is not the actual plan. The actual plan will be set up, orchestrated, and designed by the archivist or archivists that I'm working with. My role here is to be a good client. And that means being an informed client, and that's what it's all about. This is to inform me about what to think about. When push comes to shove, it would make sense to believe in the archivist's experience and in the archivist's recommendations. And that would include applying to every aspect of this entire plan.
 
-Claude Opuse 5.5 Also has these comments about what we did today:
+The thing I'm really looking forward to is somebody that can pick holes in all of this, somebody that can say, "That's okay, but this does not work in real life."
+
+Even better, finding agreement with somebody who says "I have a template that is more complete and has had a proven track record."
+
+This is all about me learning, not at all about me telling you what you must do.
+
+***
+
+Claude Opus 5.5 Also has these comments about what we did today:
 
 Here are a few things that stand out about today, beyond the list of changes:
 
