@@ -65,6 +65,7 @@ The Seeking Archivist RFP email links to this page for more about the collection
 * Collection-Plan: added Born-digital material, covering the old hard disks and the websites and GitHub work, as later phases
 * Reference: added Born-Digital Material (4b), on copying old disks, finding duplicates, saving websites, and archiving code; Digitization renamed 4a
 * Collection-Survey, Collection-Appraisal, and Collection-Sorting: added Still to decide lists, also added to the meeting agenda
+* Added Collection-GitHub: a catalog of all 402 public GitHub repositories across the personal account and 50 organizations, with github-repos.csv
 
 ### 2026-11-23
 

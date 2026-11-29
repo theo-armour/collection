@@ -35,6 +35,7 @@
 * **Born-Digital Material** — new Reference page 4b, with checked sources: the University of Michigan Library on copying whole disks, the University at Buffalo on finding duplicates by checksum, Save Page Now and Archive-It, Webrecorder for whole sites, Software Heritage, and GitHub's Arctic Code Vault. Software Heritage's own site refused the check, so the page says so. Digitization renamed 4a-Digitization.md to pair with it.
 * **Still to decide, stages 1 to 3** — the Survey, Appraisal, and Sorting pages now end with open questions, drawn from gaps in their own text, such as where the appraisal decision columns go, since survey.csv has none yet. All three lists added to the agenda.
 * **Recording in history** — wrote out the steps to remove .recordings from the git history with filter-branch and a force-push. Not run yet.
+* **GitHub catalog** — new folder Collection-GitHub, compiled from the GitHub API: 402 public repositories, 36 in the personal account and 366 in 50 organizations (44 owned, 6 as a member). 371 are not forks, and 209 of those have my commits. github-repos.csv has one row per repository; the README groups them by account, oldest first, with a drafted line on each. Private repositories left out. Still to check: the drafted descriptions, freeflightsim showing no commits, and prediqtiv's very high count.
 
 ## 2026-11-26
 
