@@ -72,6 +72,19 @@ The draft [Collection Plan](https://theo-armour.github.io/collection/#Collection
   * When should the pilot run, and on which shelving unit?
   * Is a rented sorting room worth it?
   * What monthly budget suits the pace of the work?
+* **1. Survey** ([Collection Survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md))
+  * Who surveys and who checks the rows: the archivist, an assistant, or both?
+  * Should the photos live in Google Photos or in Drive?
+  * Are AI drafts from the inside photos good enough to keep? The pilot will tell.
+* **2. Appraisal** ([Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md))
+  * Should the decision columns go in survey.csv, or in a sheet of their own?
+  * Which experts take the "Refer" rows?
+  * How is a long run of similar records sampled, and who chooses the example that is kept?
+* **3. Sorting** ([Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md))
+  * Who sorts, and who checks the sorting log?
+  * How are existing scans judged, and what makes one too poor to keep?
+  * Which published items are rare enough to scan?
+  * Where do sorted batches wait before they go to a service?
 * **4. Scanning** ([Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md))
   * Which service suits each handling group?
   * Which service can be trusted with sensitive records?

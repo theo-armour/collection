@@ -69,7 +69,7 @@ In order of urgency. Each stream starts as soon as its material has been sorted 
 
 ## Born-digital material
 
-Two streams start out digital rather than on paper. Both are later phases, not part of the current request for an assessment of the papers. They are listed here so the plan covers the whole collection.
+Two streams start out digital rather than on paper. Both are later phases, not part of the current request for an assessment of the papers. They are listed here so the plan covers the whole collection. Background and sources are in [Born-Digital Material](https://theo-armour.github.io/collection/#Reference/4b-Born-Digital-Material.md).
 
 ### Old hard disks
 

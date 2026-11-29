@@ -67,3 +67,9 @@ The list of released material is kept permanently. It stops later doubt about wh
 
 * [Processing Guidelines](https://theo-armour.github.io/collection/#Reference/1-Processing-Guidelines.md): how much processing to do, including More Product, Less Process
 * [Repositories and Access](https://theo-armour.github.io/collection/#Reference/8-Repositories-and-Access.md): donating material to an archive
+
+## Still to decide
+
+* Whether the four decision columns are added to survey.csv or kept in a sheet of their own
+* Which experts take the "Refer" rows: archives and historical societies, conservators, or monetary appraisers
+* How a long run of similar records is sampled, and who chooses the example that is kept

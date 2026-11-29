@@ -67,3 +67,10 @@ The kinds of material expected in the boxes are listed in [Types of Sources](htt
 * A flashlight, because the units are dimly lit
 * Nitrile gloves
 * A printed copy of the unit map, if one exists yet
+
+## Still to decide
+
+* Who surveys and who checks the rows: the archivist, an assistant, or both
+* Whether the photos live in Google Photos or in Drive
+* Whether AI drafts from the inside photos are good enough to keep, judged from the pilot
+* What the second photo album shows, once it is described

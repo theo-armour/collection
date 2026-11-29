@@ -105,3 +105,10 @@ The published list can be made at any time, since it needs no outside service.
 * Separation sheets, printed with spaces for bundle ID and group
 * Soft pencils, paper bands, and nitrile gloves
 * The survey sheet for the boxes being sorted
+
+## Still to decide
+
+* Who sorts, and who checks the sorting log
+* How existing scans are judged, and what makes one too poor to keep
+* Which items in the `published` pile are rare enough to scan
+* Where the sorted batches wait before they go to a service

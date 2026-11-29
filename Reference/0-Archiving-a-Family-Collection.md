@@ -28,7 +28,7 @@ The order here follows the [Collection Plan](https://theo-armour.github.io/colle
 - **File names:** the bundle ID, then a four-digit sequence, such as `U1-014-03-0001.tif`, so every scan traces back to its box. Store the descriptive details inside the file as well (IPTC/XMP).
 - **Audio and video:** cassettes, VHS and reels decay quickly. Send them out for transfer early.
 - **Keep the originals afterwards.** A scan is a copy, not a replacement. This collection departs from that on purpose: for much of the material the scan is the record, and the original can go to a new home. See "Scan and release" in [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md).
-- **Further reading:** [Digitization](4-Digitization.md)
+- **Further reading:** [Digitization](4a-Digitization.md), and [Born-Digital Material](4b-Born-Digital-Material.md) for files that were never on paper
 
 ## 5. Describe
 - **Write a finding aid.** This is a guide to the collection, covering its scope, a biographical sketch, the arrangement, and a folder-level inventory.

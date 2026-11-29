@@ -32,6 +32,9 @@
 * **Facts checked** — GitHub's successor feature covers personal accounts only: after the owner's death, the successor can archive or transfer the public repositories, not the private ones. The Permanent.org claims held up: Permanent Legacy Foundation, a one-time $10 per GB, private by default, and a Legacy Contact and Archive Steward. Access and Succession and Repositories and Access updated, with sources.
 * **Born-digital material** — new section in the Collection Plan. Old hard disks, at home and in storage, hold hundreds of gigabytes of backups, mostly duplicates: copy each disk whole, find duplicates by checksum, then appraise what is left. Websites and GitHub: list every site and account, capture the sites, move or retire the old Dreamhost and Bluehost hosting, check Software Heritage, and plan the handover. Both are later phases.
 * **Reference tidy** — removed an empty Uncataloged heading.
+* **Born-Digital Material** — new Reference page 4b, with checked sources: the University of Michigan Library on copying whole disks, the University at Buffalo on finding duplicates by checksum, Save Page Now and Archive-It, Webrecorder for whole sites, Software Heritage, and GitHub's Arctic Code Vault. Software Heritage's own site refused the check, so the page says so. Digitization renamed 4a-Digitization.md to pair with it.
+* **Still to decide, stages 1 to 3** — the Survey, Appraisal, and Sorting pages now end with open questions, drawn from gaps in their own text, such as where the appraisal decision columns go, since survey.csv has none yet. All three lists added to the agenda.
+* **Recording in history** — wrote out the steps to remove .recordings from the git history with filter-branch and a force-push. Not run yet.
 
 ## 2026-11-26
 

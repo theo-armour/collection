@@ -63,6 +63,8 @@ The Seeking Archivist RFP email links to this page for more about the collection
 * Background/Documents: undated papers renamed with dates
 * Facts about GitHub's successor feature and Permanent.org checked against their own pages and corrected, with sources
 * Collection-Plan: added Born-digital material, covering the old hard disks and the websites and GitHub work, as later phases
+* Reference: added Born-Digital Material (4b), on copying old disks, finding duplicates, saving websites, and archiving code; Digitization renamed 4a
+* Collection-Survey, Collection-Appraisal, and Collection-Sorting: added Still to decide lists, also added to the meeting agenda
 
 ### 2026-11-23
 

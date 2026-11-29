@@ -21,7 +21,8 @@ These pages are a guide to sources, not a source themselves. Each one links to a
   * [Arrangement](3-Arrangement.md): provenance, respect des fonds, and original order
   * Draft method for this collection: [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md)
 * **4. Digitize**
-  * [Digitization](4-Digitization.md): scanning guidance from FADGI, the Library of Congress, and the Archives of American Art
+  * [Digitization](4a-Digitization.md): scanning guidance from FADGI, the Library of Congress, and the Archives of American Art
+  * [Born-Digital Material](4b-Born-Digital-Material.md): copying old disks, finding duplicate files, saving websites, and archiving code
   * Draft method for this collection: [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md)
 * **5. Describe**
   * [Describing a Collection](5a-Describing-a-Collection.md): finding aids and the DACS and EAD standards
