@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="revised" content="2026-11-28 23:40">
+<title>Building the Collection</title>
+<style>
+  :root {
+    --ink: #1f2a33;
+    --muted: #5b6770;
+    --paper: #fbf8f2;
+    --card: #ffffff;
+    --line: #d9d2c5;
+    --accent: #8a4b2a;
+    --accent-soft: #f3e6dc;
+    --stage-1: #6b7f3a;
+    --stage-2: #8a6d1f;
+    --stage-3: #9a5b22;
+    --stage-4: #8a4b2a;
+    --stage-5: #6d3f5c;
+    --stage-6: #3f5a7a;
+    --stage-7: #2f6b6b;
+    --stage-8: #3d6b45;
+    --gap: 18px;
+    --radius: 10px;
+    --font: Georgia, "Times New Roman", serif;
+    --font-sans: system-ui, "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  main {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+    display: grid;
+    gap: var(--gap);
+  }
+
+  h1, h2, h3 { font-family: var(--font); margin: 0 0 8px; line-height: 1.15; }
+  h1 { font-size: clamp(32px, 5vw, 64px); }
+  h2 { font-size: 24px; color: var(--accent); }
+  h3 { font-size: 18px; }
+  p { margin: 0 0 8px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); }
+  code { font-size: 13px; background: var(--accent-soft); padding: 1px 4px; border-radius: 4px; }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+
+  /* Header */
+  header.top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: 18px;
+  }
+  .subtitle { font-family: var(--font); font-size: 22px; color: var(--muted); }
+  .status { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  figure { margin: 0; text-align: center; }
+  figure img { width: 170px; border-radius: var(--radius); display: block; }
+  figcaption { font-size: 12px; color: var(--muted); max-width: 170px; margin-top: 4px; font-style: italic; }
+
+  /* What is there */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .fact { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; }
+  .fact b { display: block; font-family: var(--font); font-size: 26px; color: var(--accent); }
+
+  /* Stages */
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: stage; }
+  .stage {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 8px solid var(--c);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    position: relative;
+  }
+  .stage .num {
+    font-family: var(--font);
+    font-size: 40px;
+    color: var(--c);
+    line-height: 1;
+    float: right;
+    margin-left: 8px;
+  }
+  .stage h3 { color: var(--c); }
+  .stage .out { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; }
+
+  /* IDs */
+  .ids { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+  .ids .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .ids .chip b { font-family: monospace; font-size: 15px; color: var(--accent); }
+  .ids .arrow { color: var(--muted); font-size: 20px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+
+  ol.streams { margin: 0; padding-left: 22px; }
+  ol.streams li span { color: var(--muted); }
+
+  .alt { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .alt div { border-left: 4px solid var(--accent); padding: 4px 0 4px 12px; }
+  .alt b { display: block; font-family: var(--font); font-size: 17px; }
+  .alt .why { font-size: 13px; color: var(--muted); }
+
+  footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+  @media (max-width: 1000px) {
+    .stages { grid-template-columns: repeat(2, 1fr); }
+    .three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    header.top, .two, .stages { grid-template-columns: 1fr; }
+    figure { justify-self: start; }
+  }
+
+  @page { size: 24in 36in; margin: 0.6in; }
+  @media print {
+    body { background: #fff; font-size: 17px; }
+    main { max-width: none; padding: 0; }
+    .panel, .stage { break-inside: avoid; }
+    a { color: var(--ink); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="top">
+    <div>
+      <h1>📦 Building the Theo Armour Collection</h1>
+      <div class="subtitle">From boxes in storage to a collection that is findable, lasting, and handed on</div>
+      <div class="status">Draft, 2026-11-28, before the first meetings with archivists. The current request is narrow: a paid initial assessment of the papers, with a phased plan and cost estimate. Everything below is the plan it may lead to.</div>
+    </div>
+    <figure>
+      <img src="../images/Lou-Armour-Toen.jpeg" alt="Lou Armour Toen as a baby">
+      <figcaption>Lou, born October 3, 2026: a good reason to do this sort of thing</figcaption>
+    </figure>
+  </header>
+
+  <section class="panel">
+    <h2>What there is</h2>
+    <div class="facts">
+      <div class="fact"><b>3</b> storage units, with about ten shelving units in the main one</div>
+      <div class="fact"><b>Hundreds</b> of banker's boxes and crates of family and personal papers</div>
+      <div class="fact"><b>Photos</b>, slides, negatives, albums, scrapbooks, and audio and video tape</div>
+      <div class="fact"><b>Art</b>, furniture, and objects, some at an art storage facility</div>
+      <div class="fact"><b>100s of GB</b> on old hard disks, at home and in storage, mostly duplicate backups</div>
+      <div class="fact"><b>402</b> public GitHub repositories, and websites built over the decades</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The eight stages</h2>
+    <div class="stages">
+      <div class="stage" style="--c: var(--stage-1)">
+        <span class="num">1</span>
+        <h3>🔍 Survey</h3>
+        <p>Map each unit. Give every box or shelf an ID on painter's tape. Two photos each, outside and inside. Flag risks and sensitive material. Nothing is reordered.</p>
+        <div class="out">Produces one row per box in <code>survey.csv</code></div>
+      </div>
+      <div class="stage" style="--c: var(--stage-2)">
+        <span class="num">2</span>
+        <h3>⚖️ Appraise</h3>
+        <p>One decision per row: <b>keep and scan</b>, <b>scan and release</b>, <b>release</b>, or <b>refer</b> to an expert. Value is evidence, information, and personal meaning, not money.</p>
+        <div class="out">Produces a decision, reason, initials, and date for every row</div>
+      </div>
+      <div class="stage" style="--c: var(--stage-3)">
+        <span class="num">3</span>
+        <h3>🗂️ Sort</h3>
+        <p>Sort by physical form, not subject, into nine handling groups, so each goes to the right service. A separation sheet keeps the original order on record.</p>
+        <div class="out">Produces bundles in <code>sorting-log.csv</code></div>
+      </div>
+      <div class="stage" style="--c: var(--stage-4)">
+        <span class="num">4</span>
+        <h3>🖨️ Digitize</h3>
+        <p>All scanning by outside services, in batches. A test batch first. TIFF masters; JPEG proofs of slides and negatives first, TIFF for the chosen ones. Sensitive records to a vetted service.</p>
+        <div class="out">Produces batches in <code>batches.csv</code>, checked on return</div>
+      </div>
+      <div class="stage" style="--c: var(--stage-5)">
+        <span class="num">5</span>
+        <h3>✍️ Describe</h3>
+        <p>Drafted from the scans. Group by person and family, using the genealogy. AI drafts, a person checks. Identification sessions for photos.</p>
+        <div class="out">Produces descriptions and a DACS finding aid</div>
+      </div>
+      <div class="stage" style="--c: var(--stage-6)">
+        <span class="num">6</span>
+        <h3>🏛️ Preserve the originals</h3>
+        <p>Kept originals rehoused in archival folders and stored cool and dry: ideally 55–65°F, 30–50% humidity. Released originals go first to institutions or family, and every release is recorded.</p>
+        <div class="out">Produces a permanent list of what went where</div>
+      </div>
+      <div class="stage" style="--c: var(--stage-7)">
+        <span class="num">7</span>
+        <h3>💾 Preserve the files</h3>
+        <p>Three copies in different places, starting with the first batch back. Checksums on arrival, a yearly check, open formats, and a move to new storage every 3–5 years.</p>
+        <div class="out">Produces every file in three copies, checked every year</div>
+      </div>
+      <div class="stage" style="--c: var(--stage-8)">
+        <span class="num">8</span>
+        <h3>🌐 Access and succession</h3>
+        <p>Open by default; sensitive records and living people stay private. Shared through this site, the Internet Archive, and Permanent.org. A named successor, with the accounts handed over.</p>
+        <div class="out">Produces a findable collection, with someone to carry it on</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>One ID, from box to file</h2>
+    <div class="ids">
+      <span class="chip">Box <b>U1-014</b></span><span class="arrow">→</span>
+      <span class="chip">Bundle <b>U1-014-03</b></span><span class="arrow">→</span>
+      <span class="chip">Scan <b>U1-014-03-0001.tif</b></span>
+      <span class="chip">Story <b>U1-014-03-story.m4a</b></span>
+      <span class="chip">Batch <b>B-001</b></span>
+    </div>
+    <p style="margin-top:10px">Unit 1, box 14, the third bundle taken out of it, its first page. The ID travels with the material, so a scan can always be traced back to its shelf, and a bundle back to its place in the box.</p>
+  </section>
+
+  <div class="three">
+    <section class="panel">
+      <h2>🧪 The pilot</h2>
+      <p>Before anything is scaled up, one shelving unit goes through every stage. Measured along the way:</p>
+      <ul>
+        <li>Minutes per box to survey and to sort</li>
+        <li>Bundles and items per box</li>
+        <li>Cost per item and turnaround at the service</li>
+        <li>Files and gigabytes per box</li>
+        <li>What went wrong, and what to change</li>
+      </ul>
+      <p style="margin-top:8px">Multiplied out, these give an honest estimate for the rest.</p>
+    </section>
+
+    <section class="panel">
+      <h2>⏱️ Streams, most urgent first</h2>
+      <ol class="streams">
+        <li>Digital carriers <span>· disks fail with age</span></li>
+        <li>Audio and video <span>· tape decays</span></li>
+        <li>At-risk paper <span>· thermal faxes fade</span></li>
+        <li>Photographs, slides, negatives <span>· color fades</span></li>
+        <li>Fragile paper</li>
+        <li>Bound volumes</li>
+        <li>Oversized</li>
+        <li>Art and objects <span>· photographed on site</span></li>
+        <li>Sound single sheets <span>· the bulk</span></li>
+        <li>Websites and GitHub <span>· before hosting lapses</span></li>
+        <li>Existing scans, and the published list <span>· any time</span></li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>🧭 Principles</h2>
+      <ul>
+        <li><b>The storage unit is the bottleneck,</b> so the work is planned around visit days.</li>
+        <li><b>Streams by material,</b> each at its own pace with its own service.</li>
+        <li><b>Test small first.</b></li>
+        <li><b>People confirm what AI drafts.</b> No original is released on AI's word alone.</li>
+        <li><b>Memories are the most perishable part,</b> so stories are recorded as material turns up.</li>
+        <li><b>Everything is recorded</b> in plain CSV and Markdown, so someone else could pick up the work.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="panel">
+      <h2>👥 Who does what</h2>
+      <table>
+        <tr><th>Role</th><th>Does</th></tr>
+        <tr><td>Archivist</td><td>Survey and sorting rules, appraisal recommendations, quality checks, descriptions and finding aid</td></tr>
+        <tr><td>Assistant</td><td>Labeling, photographing boxes, packing and unpacking batches</td></tr>
+        <tr><td>Owner</td><td>Final appraisal decisions, stories and identifications, budget</td></tr>
+        <tr><td>AI</td><td>Drafting rows and descriptions, flagging duplicates and treasures, weekly status. A person checks everything</td></tr>
+        <tr><td>Services</td><td>All scanning, transfer, and photography</td></tr>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>💽 Born-digital, later phases</h2>
+      <h3>Old hard disks</h3>
+      <p>Each disk copied whole by a service, before it fails. Duplicates found by checksum, then what is left is appraised like the papers.</p>
+      <h3>Websites and GitHub</h3>
+      <p>Every site and account listed: the GitHub catalog is done, 402 repositories across 51 accounts. Sites captured as WACZ files, old hosting moved or closed, and code checked in Software Heritage.</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>🔀 Other ways it could be done</h2>
+    <div class="alt">
+      <div><b>Scan everything, decide nothing</b>The earlier goal. Simple and nothing is lost, but duplicates, blanks, and brochures cost as much to scan as letters.<span class="why"> This plan appraises first.</span></div>
+      <div><b>Describe first, then digitize</b>The usual order in archives: the archivist works from the originals.<span class="why"> This plan scans first, so descriptions can be drafted from the scans.</span></div>
+      <div><b>Keep every original</b>The general guidance, and the safest choice. It means paying for storage indefinitely.<span class="why"> This plan keeps originals that matter as objects, and finds homes for the rest.</span></div>
+      <div><b>Donate it all to an archive</b>The most durable home, but on the archive's timeline and terms, and it may not take everything.<span class="why"> This plan approaches institutions for particular papers.</span></div>
+      <div><b>Scan at home</b>Cheap per page, but slow, and hard on fragile items.<span class="why"> This plan sends everything to services.</span></div>
+      <div><b>Item by item from the start</b>Thorough, but with hundreds of boxes it would never finish.<span class="why"> This plan works at box and folder level first, as in More Product, Less Process.</span></div>
+      <div><b>One big project</b>Survey everything, then sort everything, then scan everything.<span class="why"> This plan runs streams, so failing disks and fading faxes don't wait.</span></div>
+      <div><b>Leave it to AI</b>The earlier "patterns" idea: take people out of the loop.<span class="why"> This plan has AI draft and a person decide, since a released original can't be recalled.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    The full plan, with a draft page for each stage, sources, and open questions: <a href="https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md">theo-armour.github.io/collection</a>. Background reading, stage by stage: <a href="https://theo-armour.github.io/collection/#Reference/README-reference.md">Reference</a>. To print, use the browser's Print to PDF; the page is set for a 24 × 36 inch poster.
+  </footer>
+
+</main>
+</body>
+</html>

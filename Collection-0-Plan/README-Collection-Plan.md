@@ -4,6 +4,8 @@ Draft, 2026-11-28. An overview of how the work on the storage units could be org
 
 This is a working draft, not a commitment. The current request to archivists is narrower: a paid initial assessment, with a phased plan and cost estimate. This page and the stage pages it links to are background for that assessment.
 
+The whole plan on one page, as a printable poster: [Building the Collection](https://theo-armour.github.io/collection/Collection-0-Plan/collection-poster.html).
+
 ## The stages
 
 | Stage | Page | What it produces |
