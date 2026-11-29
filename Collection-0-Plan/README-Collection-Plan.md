@@ -85,7 +85,7 @@ Decades of backups sit on old hard disks, some at home and some in the storage u
 
 Many websites built over the decades, some still on Dreamhost and Bluehost servers, and a large body of work on GitHub are part of the collection too. Most of it is online already, but being online is not the same as being preserved: hosting lapses when payments stop, and an account outlives its owner only with a plan. The sites are described in [The Wider Collection](https://theo-armour.github.io/collection/#Background/the-wider-collection.md).
 
-1. **List everything.** Every domain, host, and site, with what it runs on and when it renews, and every GitHub account and organization.
+1. **List everything.** Every domain, host, and site, with what it runs on and when it renews, and every GitHub account and organization. The GitHub part is done: see [Collection GitHub](https://theo-armour.github.io/collection/#Collection-GitHub/README-Collection-GitHub.md).
 2. **Capture the sites.** The Wayback Machine's [Save Page Now](https://help.archive.org/help/save-pages-in-the-wayback-machine/) saves single pages on request, but does not crawl a whole site. [Webrecorder](https://webrecorder.net/developer-tools)'s free tools record whole sites as WACZ files, which are kept with the other digital files and can be replayed offline.
 3. **Move or retire the old hosting.** Sites still on Dreamhost and Bluehost move to GitHub Pages, or are captured and then closed.
 4. **Check the code archives.** [Software Heritage](https://en.wikipedia.org/wiki/Software_Heritage), a nonprofit initiative launched by Inria in collaboration with UNESCO, archives publicly available source code, including from GitHub. Check that the public repositories are in [its archive](https://archive.softwareheritage.org/), and request any that are missing.
@@ -164,4 +164,3 @@ This plan builds on earlier papers in [Background](https://theo-armour.github.io
 * The monthly budget
 * How the disks at home are given IDs, since survey IDs follow the storage units
 * Which service images the old disks, and who runs the duplicate check
-* Whether websites and GitHub accounts get a tracking sheet of their own
