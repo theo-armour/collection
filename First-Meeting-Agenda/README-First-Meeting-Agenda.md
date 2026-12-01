@@ -1,6 +1,6 @@
 # First Meeting Agenda
 
-Update 2026-11-26
+Updated 2026-11-26
 
 The headings are the things we should cover. The bullets are just suggestions for aspects that might be discussed. I assume we could spend about an hour plus on this first effort.
 
@@ -8,7 +8,7 @@ The headings are the things we should cover. The bullets are just suggestions fo
 
 * May I record this meeting?
 * May I publish our correspondence?
-* Important: I prefer openness over privacy. Easier to seek forgiveness, then beg for permission. -Grace Hopper. And I understand and accept that other people feel very differently.
+* Important: I prefer openness over privacy. Easier to seek forgiveness than beg for permission. -Grace Hopper. And I understand and accept that other people feel very differently.
 * What skills and expertise can you bring to the project?
 * Do you have easy access to a car?
 * What are your goals for this project?
@@ -16,7 +16,7 @@ The headings are the things we should cover. The bullets are just suggestions fo
 * Why archive?
 * What is your archival dream?
 * Future engagement possibilities for the Julia Morgan Building and the San Francisco Ladies Protection Relief Society
-* GitHub user name?
+* GitHub username?
 
 ## Terminology / Policies / Procedures
 
@@ -32,20 +32,20 @@ The headings are the things we should cover. The bullets are just suggestions fo
 
 * Proposed methodology for collection surveying
 * Tools and resources needed for collection surveying
-* What would an ideal overview of collection look like?
+* What would an ideal overview of the collection look like?
 * Expected outcomes and deliverables from collection surveying
 * Templates to use for documentation or reporting?
 
 ## Collection Management
 
-* How would you approach organizing this collection, phase 2?
+* How would you approach organizing this collection (phase 2)?
 * Strategies for organizing and cataloging the collection
 * Handling and storage requirements for different types of items
 * Preservation and conservation considerations
 * Access and usage policies for the collection
 * Documentation and record-keeping for collection management
 
-## Scheduling / Timing / Program management
+## Scheduling / Timing / Program Management
 
 * Setting timelines and responsibilities
 * Discussion of digitization plans
@@ -53,14 +53,14 @@ The headings are the things we should cover. The bullets are just suggestions fo
 
 ## Pricing / Compensation
 
-* Discussing compensation structure: Hourly vs Fixed rate
-* Do you have collaborators for carrying out specific tasks ?
+* Discussing compensation structure: hourly vs. fixed rate
+* Do you have collaborators for carrying out specific tasks?
 * If I split up the duties, which duties would you like?
-* I would be happy to work with more than one.
+* I would be happy to work with more than one person.
 
-## Next steps and follow-up meeting
+## Next Steps and Follow-up Meeting
 
-* Links to Efforts you have worked on previously?
+* Links to efforts you have worked on previously?
 * What might you need?
 * No specific deliverable after this meeting. But feel free to send any comments or good thoughts.
 * The real deliverable will be after your visit to storage. We will review the findings and plan the next steps accordingly.
