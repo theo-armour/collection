@@ -27,7 +27,6 @@ The stages follow the eight in [Archiving a Family Collection](https://theo-armo
 * **Streams by material, not stages for the whole collection.** Each kind of material moves at its own pace, with its own service. Urgent material does not wait for the whole survey.
 * **Test small first.** One shelving unit before the whole collection, and a small test batch before any bulk order with a new service.
 * **People confirm what AI drafts.** Every survey row, decision, and description that AI drafts is checked by a person.
-* **Memories are the most perishable part of the collection.** Stories and identifications are recorded as material comes to light, not left until later.
 * **Everything is recorded.** In plain CSV and Markdown files in this repository, so that someone else could pick up the work.
 
 ## The pilot
@@ -39,6 +38,8 @@ Before anything is scaled up, one shelving unit goes through every stage:
 3. Sort its boxes into bundles.
 4. Send one small batch to one service, and check what comes back.
 5. Describe the results.
+
+_2026-11-30 Theo: I'm not sure, step 4. is the best way. It seems to me it's going to be more dependent on the type of media. Perhaps different media should have separate pilot batches._
 
 What to measure along the way:
 
@@ -94,6 +95,8 @@ Many websites built over the decades, some still on Dreamhost and Bluehost serve
 5. **Plan the handover.** Name a GitHub successor, and list the domains and their renewal dates for the successor, as set out in [Access and Succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md).
 
 ## Stories
+
+_2026-11-30 Theo: Very unlikely for this to happen, since it would have to be me. In any case, this is what's going to take the rest of my life to accomplish._
 
 The people who knew the material can say who is in a photo, where a letter was written, and why something was kept. That knowledge is recorded as the work goes on:
 
@@ -151,7 +154,7 @@ This plan builds on earlier papers in [Background](https://theo-armour.github.io
 |---|---|---|---|
 | Goals | Everything is scanned | Each part is appraised: keep and scan, scan and release, release, or refer | Duplicates, blank pages, and generic printed matter are not worth the cost of scanning |
 | Goals | Everything is public | Sensitive records go to a vetted service and stay private | Medical, financial, ID, and legal records, and other people's private letters |
-| Goals | Hosted on GitHub and archive.org, with no fees | GitHub holds the records and text; images live elsewhere, and some storage may cost money | Master scans run to terabytes, beyond GitHub's limits. Where the primary copy lives is still to decide |
+| Goals | Hosted on GitHub and archive.org, with no fees | GitHub holds the records and text; images live elsewhere, and some storage may cost money for the uploads | Master scans run to terabytes, beyond GitHub's limits. Where the primary copy lives is still to decide |
 | Long-Term Outcome | JPG, PNG, and PDF/A | TIFF masters, with JPEG for proofs and viewing copies | TIFF is the common standard for masters; JPEG discards detail when saved |
 | Long-Term Outcome | Dublin Core or METS for metadata | DACS for the finding aid, as in [Describing a Collection](https://theo-armour.github.io/collection/#Reference/5a-Describing-a-Collection.md) | DACS is the United States standard for archival description. Dublin Core may still suit item records online |
 | The Patterns of Archiving | Take human decision making out of the loop; scan everything that can be kept | AI drafts, and a person confirms every decision | Once an original is released, a wrong decision cannot be undone |
