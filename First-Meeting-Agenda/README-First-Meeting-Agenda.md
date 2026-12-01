@@ -1,6 +1,6 @@
 # First Meeting Agenda
 
-Updated 2026-11-26
+Updated 2026-11-30
 
 The headings are the things we should cover. The bullets are just suggestions for aspects that might be discussed. I assume we could spend about an hour plus on this first effort.
 
