@@ -10,7 +10,7 @@ I'm looking for an experienced personal archivist for a paid initial assessment 
 
 ## Current Status
 
-**2026-12-01** [To confirm: one line on where things stand, e.g. "I'm meeting the archivists who replied to the request."] The agenda for those meetings is in [First Meeting Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
+**2026-12-01** I'm meeting the archivists who replied to the request. The agenda for those meetings is in [First Meeting Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
 
 **2026-11-28** A draft plan for the work on the storage units, with a draft method for each of its eight stages.
 
