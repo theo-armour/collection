@@ -1,5 +1,7 @@
 # Collection GitHub
 
+_2026-12-03: This is an AI-generated catalog or coverage of some of the stuff I've created that happens to be hosted on GitHub. Currently, it's pretty much just a bunch of stuff. It still needs me to tell it what it really is all about and to give some meaning to it beyond the raw data._
+
 Catalog compiled 2026-11-28 from the GitHub API. Step 1 of the Websites and GitHub stream in the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md): list everything. Background on archiving websites and code is in [Born-Digital Material](https://theo-armour.github.io/collection/#Reference/4b-Born-Digital-Material.md).
 
 ## In numbers
