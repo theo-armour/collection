@@ -1,5 +1,7 @@
 # My Core Tools
 
+
+
 ## 2026-11-25
 
 This page shows a list of the tools, methods and formats that I use on a nearly daily basis.
