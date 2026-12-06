@@ -8,7 +8,7 @@ None of this is cast in stone. None of these things are ways I **must** live and
 
 ## Email
 
-* I check my email multiple times a day to stay on top of communications.
+* I check my email multiple times a day
 * I prioritize responding to urgent messages and flag important emails for follow-up.
 * I organize my inbox using folders and labels to keep track of different projects and tasks.
 * I regularly archive or delete emails that are no longer needed to maintain a clean and manageable inbox.
@@ -51,3 +51,10 @@ None of this is cast in stone. None of these things are ways I **must** live and
 ## Pickup and drop-off
 
 A good pickup and drop-off point for me is at 1540/1550 Francisco Street. This is a handicap-accessible pickup and drop-off point for Heritage on the Marina where I can get out easily with my walker.
+
+## My Work Processes
+
+https://theo-armour.github.io/collection/#Background/My-work-processes.md
+
+
+

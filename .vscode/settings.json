@@ -26,7 +26,7 @@
   "markdown-pdf.printBackground": false,
   // pdf only. Paper width, accepts values labeled with units(mm, cm, in, px). If it is set, it overrides the markdown-pdf.format option.
   "markdown-pdf.width": "",
-  "markdown-pdf.styles": [
+  "markdown.styles": [
     ".vscode/markdown-pdf.css"
   ],
   "markdown-pdf.stylesRelativePathFile": false
