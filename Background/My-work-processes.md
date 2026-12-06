@@ -1,7 +1,6 @@
 # My Work Processes
 
-
-## 2026-12-05
+2026-12-05
 
 ## Email
 
