@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gantt Viewer</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #222222;
+      --muted: #888888;
+      --grid: #e6e6e6;
+      --bar: #9ec5ff;
+      --bar-done: #2f6fd6;
+      --arrow: #999999;
+      --today: #e5484d;
+      --font: system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header, footer {
+      padding: 0.75rem 1rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--grid);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 auto 0 0;
+    }
+
+    button {
+      font: inherit;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+    }
+
+    main {
+      overflow-x: auto;
+      padding: 1rem;
+    }
+
+    #status {
+      color: var(--muted);
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    svg text {
+      font-family: var(--font);
+      font-size: 12px;
+      fill: var(--text);
+    }
+
+    svg .muted {
+      fill: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Gantt Viewer</h1>
+    <a href="gantt-kickstarter.html">📚 New to Gantt?</a>
+    <button id="openButton" type="button">📂 Open JSON</button>
+    <button id="exportButton" type="button">💾 Export JSON</button>
+    <input id="fileInput" type="file" accept=".json,application/json" hidden>
+  </header>
+
+  <main>
+    <p id="status">Loading collection-project.json…</p>
+    <svg id="chart" role="img" aria-label="Gantt chart"></svg>
+  </main>
+
+  <footer>
+    Data: a flat array of { id, name, start, end, progress, dependencies }. Dates are YYYY-MM-DD; end date is included.
+  </footer>
+
+  <script>
+    // ----- Settings for the drawing (in pixels) -----
+    const LAYOUT = {
+      labelWidth: 260,
+      dayWidth: 4, // one column is a week: 7 days x 4 = 28 pixels
+      rowHeight: 36,
+      headerHeight: 44,
+      barHeight: 20
+    };
+
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const state = {
+      tasks: [],
+      fileName: 'collection-project.json' // the file on screen; Export saves under this name
+    };
+
+    // ----- Date helpers: work in whole days (UTC) so time zones never shift a bar -----
+    const toDay = (isoDate) => Date.parse(`${isoDate}T00:00:00Z`) / DAY_MS;
+    const dayToDate = (day) => new Date(day * DAY_MS);
+    const formatDay = (day, options) => dayToDate(day).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+    const todayIso = () => new Date().toLocaleDateString('en-CA'); // local date as YYYY-MM-DD
+    const mondayOnOrBefore = (day) => day - (dayToDate(day).getUTCDay() + 6) % 7;
+
+    // dependencies may be an array ["a", "b"] or a string "a, b"
+    const dependenciesOf = (task) => {
+      if (Array.isArray(task.dependencies)) {
+        return task.dependencies;
+      }
+      return String(task.dependencies || '').split(',').map((id) => id.trim()).filter(Boolean);
+    };
+
+    // ----- SVG helper -----
+    function svgElement(tag, attributes, text) {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+      return element;
+    }
+
+    // ----- Drawing -----
+    function drawChart() {
+      const svg = document.getElementById('chart');
+      const tasks = state.tasks;
+      svg.replaceChildren();
+
+      if (tasks.length === 0) {
+        setStatus('No tasks to show.');
+        return;
+      }
+      setStatus('');
+
+      // Start and end on a Monday, so the chart is a whole number of week columns
+      const firstDay = mondayOnOrBefore(Math.min(...tasks.map((task) => toDay(task.start))) - 2);
+      const lastDay = mondayOnOrBefore(Math.max(...tasks.map((task) => toDay(task.end))) + 3) + 7;
+      const width = LAYOUT.labelWidth + (lastDay - firstDay) * LAYOUT.dayWidth;
+      const height = LAYOUT.headerHeight + tasks.length * LAYOUT.rowHeight;
+
+      svg.setAttribute('width', width);
+      svg.setAttribute('height', height);
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+      const xOfDay = (day) => LAYOUT.labelWidth + (day - firstDay) * LAYOUT.dayWidth;
+      const yOfRow = (index) => LAYOUT.headerHeight + index * LAYOUT.rowHeight;
+
+      svg.append(arrowMarker());
+      drawWeekColumns(svg, firstDay, lastDay, height, xOfDay);
+      drawRows(svg, tasks, width, yOfRow);
+      drawDependencies(svg, tasks, xOfDay, yOfRow);
+      drawBars(svg, tasks, xOfDay, yOfRow);
+      drawToday(svg, firstDay, lastDay, height, xOfDay);
+    }
+
+    function arrowMarker() {
+      const defs = svgElement('defs', {});
+      const marker = svgElement('marker', {
+        id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5,
+        markerWidth: 6, markerHeight: 6, orient: 'auto'
+      });
+      marker.append(svgElement('path', { d: 'M0,0 L10,5 L0,10 z', fill: 'var(--arrow)' }));
+      defs.append(marker);
+      return defs;
+    }
+
+    function drawWeekColumns(svg, firstDay, lastDay, height, xOfDay) {
+      const weekWidth = 7 * LAYOUT.dayWidth;
+
+      // firstDay is a Monday, so every step of 7 days is the next Monday
+      for (let day = firstDay; day < lastDay; day += 7) {
+        const x = xOfDay(day);
+        const dayOfMonth = dayToDate(day).getUTCDate();
+        const isFirstMondayOfMonth = dayOfMonth <= 7;
+        // Also label the left edge, unless the next month's label would crowd it
+        const isLabeledLeftEdge = day === firstDay && dayOfMonth <= 14;
+
+        svg.append(svgElement('line', { x1: x, y1: 20, x2: x, y2: height, stroke: 'var(--grid)' }));
+
+        // The date of the Monday that starts each week
+        svg.append(svgElement('text', {
+          x: x + weekWidth / 2, y: 36, 'text-anchor': 'middle', class: 'muted'
+        }, dayOfMonth));
+
+        if (isFirstMondayOfMonth || isLabeledLeftEdge) {
+          svg.append(svgElement('text', { x: x + 2, y: 14 }, formatDay(day, { month: 'short', year: 'numeric' })));
+        }
+      }
+    }
+
+    function drawRows(svg, tasks, width, yOfRow) {
+      tasks.forEach((task, index) => {
+        const y = yOfRow(index);
+        svg.append(svgElement('line', { x1: 0, y1: y, x2: width, y2: y, stroke: 'var(--grid)' }));
+        svg.append(svgElement('text', { x: 8, y: y + LAYOUT.rowHeight / 2 + 4 }, task.name));
+      });
+    }
+
+    function drawBars(svg, tasks, xOfDay, yOfRow) {
+      tasks.forEach((task, index) => {
+        const x = xOfDay(toDay(task.start));
+        const barWidth = (toDay(task.end) - toDay(task.start) + 1) * LAYOUT.dayWidth;
+        const y = yOfRow(index) + (LAYOUT.rowHeight - LAYOUT.barHeight) / 2;
+        const progress = Math.max(0, Math.min(100, Number(task.progress) || 0));
+
+        const group = svgElement('g', {});
+        group.append(svgElement('title', {}, `${task.name}\n${task.start} → ${task.end}\n${progress}% done`));
+        group.append(svgElement('rect', { x, y, width: barWidth, height: LAYOUT.barHeight, rx: 4, fill: 'var(--bar)' }));
+        group.append(svgElement('rect', {
+          x, y, width: barWidth * progress / 100, height: LAYOUT.barHeight, rx: 4, fill: 'var(--bar-done)'
+        }));
+        svg.append(group);
+      });
+    }
+
+    function drawDependencies(svg, tasks, xOfDay, yOfRow) {
+      const rowOfId = new Map(tasks.map((task, index) => [String(task.id), index]));
+
+      tasks.forEach((task, index) => {
+        dependenciesOf(task).forEach((depId) => {
+          const depIndex = rowOfId.get(String(depId));
+          if (depIndex === undefined) {
+            return; // unknown id: skip quietly
+          }
+          const dep = tasks[depIndex];
+          const startX = xOfDay(toDay(dep.end) + 1);
+          const startY = yOfRow(depIndex) + LAYOUT.rowHeight / 2;
+          const endX = xOfDay(toDay(task.start));
+          const endY = yOfRow(index) + LAYOUT.rowHeight / 2;
+          const elbowX = startX + 6;
+
+          svg.append(svgElement('path', {
+            d: `M${startX},${startY} H${elbowX} V${endY} H${endX}`,
+            fill: 'none', stroke: 'var(--arrow)', 'marker-end': 'url(#arrow)'
+          }));
+        });
+      });
+    }
+
+    function drawToday(svg, firstDay, lastDay, height, xOfDay) {
+      const today = toDay(todayIso());
+      if (today < firstDay || today >= lastDay) {
+        return;
+      }
+      const x = xOfDay(today) + LAYOUT.dayWidth / 2;
+      svg.append(svgElement('line', {
+        x1: x, y1: LAYOUT.headerHeight, x2: x, y2: height,
+        stroke: 'var(--today)', 'stroke-width': 2, 'stroke-dasharray': '4 3'
+      }));
+    }
+
+    // ----- Data in and out -----
+    function setStatus(message) {
+      document.getElementById('status').textContent = message;
+    }
+
+    function setTasks(data) {
+      if (!Array.isArray(data)) {
+        throw new Error('Expected a JSON array of tasks.');
+      }
+      state.tasks = data;
+      drawChart();
+    }
+
+    function loadDefaultData() {
+      fetch(`./${state.fileName}`)
+        .then((response) => response.json())
+        .then(setTasks)
+        .catch(() => setStatus(`Could not load ${state.fileName}. Use 📂 Open JSON to pick a file.`));
+    }
+
+    function onOpenClick() {
+      document.getElementById('fileInput').click();
+    }
+
+    function onFileChosen(event) {
+      const file = event.target.files[0];
+      if (!file) {
+        return;
+      }
+      file.text()
+        .then((text) => {
+          setTasks(JSON.parse(text));
+          state.fileName = file.name; // only after the file loaded without an error
+        })
+        .catch((error) => setStatus(`Could not read ${file.name}: ${error.message}`));
+      event.target.value = ''; // allow choosing the same file again
+    }
+
+    function onExportClick() {
+      const json = JSON.stringify(state.tasks, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = state.fileName;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    // ----- Start -----
+    document.getElementById('openButton').addEventListener('click', onOpenClick);
+    document.getElementById('fileInput').addEventListener('change', onFileChosen);
+    document.getElementById('exportButton').addEventListener('click', onExportClick);
+
+    loadDefaultData();
+  </script>
+</body>
+</html>

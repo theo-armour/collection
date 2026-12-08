@@ -42,3 +42,5 @@ These pages are a guide to sources, not a source themselves. Each one links to a
 
 * [Archiving Terminology](Archiving-Terminology.md): definitions of key archival terms, with further reading
 * [Getting Help](Getting-Help.md): archivists' organizations, consultants, and mailing lists
+* [Managing the Project](Managing-the-Project.md): project management for archivists, estimating processing time, and defining the scope of work
+* [Gantt Viewer](https://theo-armour.github.io/collection/Reference/Gantt-Viewer/index.html): a draft timeline for the collection project, drawn as a chart, with a beginner's guide to Gantt charts

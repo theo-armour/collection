@@ -83,7 +83,7 @@
   </header>
 
   <main>
-    <p id="status">Loading data.json…</p>
+    <p id="status">Loading collection-project.json…</p>
     <svg id="chart" role="img" aria-label="Gantt chart"></svg>
   </main>
 
@@ -273,10 +273,10 @@
     }
 
     function loadDefaultData() {
-      fetch('./data.json')
+      fetch('./collection-project.json')
         .then((response) => response.json())
         .then(setTasks)
-        .catch(() => setStatus('Could not load data.json. Use 📂 Open JSON to pick a file.'));
+        .catch(() => setStatus('Could not load collection-project.json. Use 📂 Open JSON to pick a file.'));
     }
 
     function onOpenClick() {
