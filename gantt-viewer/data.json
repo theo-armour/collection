@@ -1,0 +1,8 @@
+[
+  { "id": "plan",    "name": "📝 Plan the project",  "start": "2026-12-01", "end": "2026-12-05", "progress": 100, "dependencies": [] },
+  { "id": "data",    "name": "🗂️ Gather data",        "start": "2026-12-07", "end": "2026-12-11", "progress": 60,  "dependencies": ["plan"] },
+  { "id": "design",  "name": "🎨 Sketch the design",  "start": "2026-12-07", "end": "2026-12-14", "progress": 30,  "dependencies": ["plan"] },
+  { "id": "build",   "name": "🛠️ Build the page",     "start": "2026-12-15", "end": "2026-12-29", "progress": 0,   "dependencies": ["data", "design"] },
+  { "id": "test",    "name": "🔍 Test in Chrome",     "start": "2026-12-30", "end": "2027-01-06", "progress": 0,   "dependencies": ["build"] },
+  { "id": "publish", "name": "🚀 Publish to Pages",   "start": "2027-01-07", "end": "2027-01-08", "progress": 0,   "dependencies": ["test"] }
+]

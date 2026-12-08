@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gantt Kickstarter</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f7f8fa;
+      --text: #222222;
+      --muted: #6b6b6b;
+      --grid: #e3e3e3;
+      --accent: #2f6fd6;
+      --bar: #9ec5ff;
+      --bar-done: #2f6fd6;
+      --critical: #f5a8aa;
+      --critical-done: #c9363b;
+      --summary: #333333;
+      --baseline: #b5b5b5;
+      --today: #e5484d;
+      --milestone: #8a4fd6;
+      --badge: #222222;
+      --font: system-ui, sans-serif;
+      --max-width: 960px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    header, main, footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    header {
+      padding-top: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0.5rem 0 0.25rem;
+    }
+
+    h2 {
+      margin-top: 2.5rem;
+      border-bottom: 1px solid var(--grid);
+      padding-bottom: 0.25rem;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    figure {
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    svg text {
+      font-family: var(--font);
+      font-size: 12px;
+      fill: var(--text);
+    }
+
+    svg .muted {
+      fill: var(--muted);
+    }
+
+    svg .badge-text {
+      fill: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 0.6rem 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .legend li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .num {
+      flex: none;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 50%;
+      background: var(--badge);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      display: grid;
+      place-items: center;
+      margin-top: 0.15rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+
+    .card h3 {
+      margin: 0.25rem 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--grid);
+    }
+
+    th {
+      background: var(--panel);
+    }
+
+    dl dt {
+      font-weight: bold;
+      margin-top: 0.75rem;
+    }
+
+    dl dd {
+      margin-left: 1.25rem;
+    }
+
+    .prompt {
+      background: var(--panel);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      white-space: pre-wrap;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-bottom: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#what">What is it?</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#links">Dependencies</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#ai">AI and Gantt</a>
+      <a href="#try">Try it</a>
+      <a href="#learn">Learn more</a>
+      <a href="index.html">📊 Open the viewer</a>
+    </nav>
+    <h1>🚀 Gantt Kickstarter</h1>
+    <p class="lead">A quick start for newcomers: what a Gantt chart is, the words people use, and how AI is changing the way charts get made.</p>
+  </header>
+
+  <main>
+    <!-- ================= WHAT ================= -->
+    <section id="what">
+      <h2>📅 What is a Gantt chart?</h2>
+      <p>A Gantt chart is a bar chart of a project schedule. Tasks are listed down the left side, time runs left to right across the top, and each task is a horizontal bar. The bar starts on the task's start date, and its length shows how long the task takes. Arrows between bars show which tasks must wait for others.</p>
+      <p>The idea is older than you might think. Karol Adamiecki drew a similar chart, which he called a "harmonogram," in 1896. Henry Gantt designed his version around 1910 to 1915, and the name stuck to him. (Source: <a href="https://en.wikipedia.org/wiki/Gantt_chart">Wikipedia: Gantt chart</a>.)</p>
+      <p>Why it lasts: people read overlaps, order, and gaps much faster from a picture than from a list of dates.</p>
+    </section>
+
+    <!-- ================= ANATOMY ================= -->
+    <section id="anatomy">
+      <h2>🔎 Anatomy of a Gantt chart</h2>
+      <p>Each number in the picture matches a term in the list below it.</p>
+
+      <figure>
+        <svg viewBox="0 0 900 340" width="900" role="img" aria-labelledby="anatomyTitle">
+          <title id="anatomyTitle">A labeled example Gantt chart with ten weeks, two phases, seven tasks, and a launch milestone</title>
+          <defs>
+            <marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#888888"></path>
+            </marker>
+          </defs>
+
+          <!-- Time scale: 10 weeks, 70px each, starting at x=170 -->
+          <g class="muted" stroke="#e3e3e3">
+            <line x1="170" y1="30" x2="170" y2="312"></line>
+            <line x1="240" y1="30" x2="240" y2="312"></line>
+            <line x1="310" y1="30" x2="310" y2="312"></line>
+            <line x1="380" y1="30" x2="380" y2="312"></line>
+            <line x1="450" y1="30" x2="450" y2="312"></line>
+            <line x1="520" y1="30" x2="520" y2="312"></line>
+            <line x1="590" y1="30" x2="590" y2="312"></line>
+            <line x1="660" y1="30" x2="660" y2="312"></line>
+            <line x1="730" y1="30" x2="730" y2="312"></line>
+            <line x1="800" y1="30" x2="800" y2="312"></line>
+            <line x1="870" y1="30" x2="870" y2="312"></line>
+            <line x1="0" y1="40" x2="870" y2="40"></line>
+            <line x1="0" y1="312" x2="870" y2="312"></line>
+          </g>
+          <g class="muted" text-anchor="middle">
+            <text x="205" y="26">Wk 1</text>
+            <text x="275" y="26">Wk 2</text>
+            <text x="345" y="26">Wk 3</text>
+            <text x="415" y="26">Wk 4</text>
+            <text x="485" y="26">Wk 5</text>
+            <text x="555" y="26">Wk 6</text>
+            <text x="625" y="26">Wk 7</text>
+            <text x="695" y="26">Wk 8</text>
+            <text x="765" y="26">Wk 9</text>
+            <text x="835" y="26">Wk 10</text>
+          </g>
+          <text x="10" y="26" font-weight="bold">Tasks</text>
+
+          <!-- Task list (rows are 34px tall, starting at y=40) -->
+          <text x="10" y="61" font-weight="bold">Phase 1: Plan</text>
+          <text x="24" y="95">Define scope</text>
+          <text x="24" y="129">Gather data</text>
+          <text x="10" y="163" font-weight="bold">Phase 2: Build</text>
+          <text x="24" y="197">Design</text>
+          <text x="24" y="231">Build pages</text>
+          <text x="24" y="265">Write docs</text>
+          <text x="10" y="299" font-weight="bold">Launch</text>
+
+          <!-- Summary bars -->
+          <path d="M170,52 H380 V62 L374,56 H176 L170,62 z" fill="var(--summary)"></path>
+          <path d="M310,154 H730 V164 L724,158 H316 L310,164 z" fill="var(--summary)"></path>
+
+          <!-- Define scope: critical, 100% done -->
+          <rect x="170" y="82" width="140" height="18" rx="4" fill="var(--critical-done)"></rect>
+
+          <!-- Gather data: normal, 70% done, with float -->
+          <rect x="240" y="116" width="140" height="18" rx="4" fill="var(--bar)"></rect>
+          <rect x="240" y="116" width="98" height="18" rx="4" fill="var(--bar-done)"></rect>
+          <line x1="380" y1="125" x2="450" y2="125" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></line>
+          <line x1="450" y1="119" x2="450" y2="131" stroke="var(--accent)" stroke-width="2"></line>
+
+          <!-- Design: critical, 40% done, with baseline (it slipped one week) -->
+          <rect x="310" y="184" width="210" height="18" rx="4" fill="var(--critical)"></rect>
+          <rect x="310" y="184" width="84" height="18" rx="4" fill="var(--critical-done)"></rect>
+          <rect x="240" y="205" width="210" height="5" fill="var(--baseline)"></rect>
+
+          <!-- Build pages: critical, not started -->
+          <rect x="520" y="218" width="210" height="18" rx="4" fill="var(--critical)"></rect>
+
+          <!-- Write docs: normal, not started, with float -->
+          <rect x="520" y="252" width="140" height="18" rx="4" fill="var(--bar)"></rect>
+          <line x1="660" y1="261" x2="730" y2="261" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"></line>
+          <line x1="730" y1="255" x2="730" y2="267" stroke="var(--accent)" stroke-width="2"></line>
+
+          <!-- Milestone diamond -->
+          <path d="M744,284 L755,295 L744,306 L733,295 z" fill="var(--milestone)"></path>
+
+          <!-- Dependency arrows (finish-to-start) -->
+          <g fill="none" stroke="#888888" stroke-width="1.5" marker-end="url(#arrowHead)">
+            <path d="M298,100 V193 H309"></path>
+            <path d="M508,202 V227 H519"></path>
+            <path d="M718,236 V295 H732"></path>
+          </g>
+
+          <!-- Today line -->
+          <line x1="415" y1="40" x2="415" y2="318" stroke="var(--today)" stroke-width="2" stroke-dasharray="4 3"></line>
+          <text x="430" y="332" fill="var(--today)" style="fill: var(--today)">Today</text>
+
+          <!-- Numbered badges -->
+          <g>
+            <circle cx="885" cy="22" r="10" fill="var(--badge)"></circle><text class="badge-text" x="885" y="26" text-anchor="middle">1</text>
+            <circle cx="70" cy="22" r="10" fill="var(--badge)"></circle><text class="badge-text" x="70" y="26" text-anchor="middle">2</text>
+            <circle cx="395" cy="57" r="10" fill="var(--badge)"></circle><text class="badge-text" x="395" y="61" text-anchor="middle">3</text>
+            <circle cx="506" cy="261" r="10" fill="var(--badge)"></circle><text class="badge-text" x="506" y="265" text-anchor="middle">4</text>
+            <circle cx="226" cy="125" r="10" fill="var(--badge)"></circle><text class="badge-text" x="226" y="129" text-anchor="middle">5</text>
+            <circle cx="282" cy="159" r="10" fill="var(--badge)"></circle><text class="badge-text" x="282" y="163" text-anchor="middle">6</text>
+            <circle cx="536" cy="193" r="10" fill="var(--badge)"></circle><text class="badge-text" x="536" y="197" text-anchor="middle">7</text>
+            <circle cx="466" cy="125" r="10" fill="var(--badge)"></circle><text class="badge-text" x="466" y="129" text-anchor="middle">8</text>
+            <circle cx="226" cy="208" r="10" fill="var(--badge)"></circle><text class="badge-text" x="226" y="212" text-anchor="middle">9</text>
+            <circle cx="772" cy="295" r="10" fill="var(--badge)"></circle><text class="badge-text" x="772" y="299" text-anchor="middle">10</text>
+            <circle cx="415" cy="327" r="10" fill="var(--badge)"></circle><text class="badge-text" x="415" y="331" text-anchor="middle">11</text>
+          </g>
+        </svg>
+        <figcaption>Red bars are on the critical path. Dark fill shows how much of a task is done.</figcaption>
+      </figure>
+
+      <ol class="legend">
+        <li><span class="num">1</span><span><strong>Time scale.</strong> The calendar across the top, in days, weeks, or months.</span></li>
+        <li><span class="num">2</span><span><strong>Task list (WBS).</strong> The outline on the left. A Work Breakdown Structure splits the project into phases and tasks.</span></li>
+        <li><span class="num">3</span><span><strong>Summary task (phase).</strong> A parent bar that spans all the tasks nested under it.</span></li>
+        <li><span class="num">4</span><span><strong>Task bar.</strong> One piece of work. Its left edge is the start date and its length is the duration.</span></li>
+        <li><span class="num">5</span><span><strong>Progress.</strong> The darker fill shows the percent complete.</span></li>
+        <li><span class="num">6</span><span><strong>Dependency.</strong> An arrow meaning "this must wait for that." Here, Design waits for Define scope to finish.</span></li>
+        <li><span class="num">7</span><span><strong>Critical path.</strong> The longest chain of linked tasks. If any red task slips, the launch slips.</span></li>
+        <li><span class="num">8</span><span><strong>Float (slack).</strong> The dashed line: how far a task can slip before it delays anything else.</span></li>
+        <li><span class="num">9</span><span><strong>Baseline.</strong> The thin gray bar is the original plan. Design started a week late.</span></li>
+        <li><span class="num">10</span><span><strong>Milestone.</strong> A diamond marking a moment, like a deadline or sign-off. It has no duration.</span></li>
+        <li><span class="num">11</span><span><strong>Today line.</strong> Work to the left of it should be done. Unfilled bar to its left means a task is behind.</span></li>
+      </ol>
+    </section>
+
+    <!-- ================= DEPENDENCIES ================= -->
+    <section id="links">
+      <h2>🔗 The four kinds of dependency</h2>
+      <p>Arrows connect a <strong>predecessor</strong> (A, the task in control) to a <strong>successor</strong> (B, the task that waits).</p>
+      <table>
+        <thead>
+          <tr><th>Picture</th><th>Type</th><th>Rule</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <svg viewBox="0 0 200 72" width="200" role="img" aria-label="Finish-to-start: B starts after A finishes">
+                <text x="4" y="28">A</text><rect x="20" y="16" width="80" height="16" rx="3" fill="var(--bar-done)"></rect>
+                <text x="4" y="60">B</text><rect x="112" y="48" width="80" height="16" rx="3" fill="var(--bar)"></rect>
+                <path d="M100,24 H106 V56 H110" fill="none" stroke="#888888" stroke-width="1.5" marker-end="url(#arrowHead)"></path>
+              </svg>
+            </td>
+            <td><strong>Finish-to-Start (FS)</strong></td>
+            <td>B can't start until A finishes. By far the most common.</td>
+            <td>Pour the foundation, then frame the walls.</td>
+          </tr>
+          <tr>
+            <td>
+              <svg viewBox="0 0 200 72" width="200" role="img" aria-label="Start-to-start: B starts after A starts">
+                <text x="4" y="28">A</text><rect x="40" y="16" width="100" height="16" rx="3" fill="var(--bar-done)"></rect>
+                <text x="4" y="60">B</text><rect x="40" y="48" width="90" height="16" rx="3" fill="var(--bar)"></rect>
+                <path d="M40,24 H28 V56 H38" fill="none" stroke="#888888" stroke-width="1.5" marker-end="url(#arrowHead)"></path>
+              </svg>
+            </td>
+            <td><strong>Start-to-Start (SS)</strong></td>
+            <td>B can't start until A starts.</td>
+            <td>Start writing code, then start the tests alongside it.</td>
+          </tr>
+          <tr>
+            <td>
+              <svg viewBox="0 0 200 72" width="200" role="img" aria-label="Finish-to-finish: B finishes after A finishes">
+                <text x="4" y="28">A</text><rect x="20" y="16" width="120" height="16" rx="3" fill="var(--bar-done)"></rect>
+                <text x="4" y="60">B</text><rect x="70" y="48" width="70" height="16" rx="3" fill="var(--bar)"></rect>
+                <path d="M140,24 H154 V56 H142" fill="none" stroke="#888888" stroke-width="1.5" marker-end="url(#arrowHead)"></path>
+              </svg>
+            </td>
+            <td><strong>Finish-to-Finish (FF)</strong></td>
+            <td>B can't finish until A finishes.</td>
+            <td>The user manual is finalized once the software build is done.</td>
+          </tr>
+          <tr>
+            <td>
+              <svg viewBox="0 0 200 72" width="200" role="img" aria-label="Start-to-finish: B finishes when A starts">
+                <text x="4" y="28">A</text><rect x="110" y="16" width="80" height="16" rx="3" fill="var(--bar-done)"></rect>
+                <text x="4" y="60">B</text><rect x="20" y="48" width="90" height="16" rx="3" fill="var(--bar)"></rect>
+                <path d="M110,32 V46" fill="none" stroke="#888888" stroke-width="1.5" marker-end="url(#arrowHead)"></path>
+              </svg>
+            </td>
+            <td><strong>Start-to-Finish (SF)</strong></td>
+            <td>B can't finish until A starts. Rare.</td>
+            <td>The old security shift ends when the new shift starts.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Lead and lag</strong> tweak these links. Lag is a required wait (concrete needs three days to cure). Lead is a deliberate overlap (start B two days before A finishes).</p>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section id="glossary">
+      <h2>📖 Glossary: more words you'll hear</h2>
+      <dl>
+        <dt>Task (activity)</dt>
+        <dd>A unit of work with a start, an end, and usually an owner.</dd>
+        <dt>Duration vs. effort</dt>
+        <dd>Duration is calendar time (5 days). Effort is hours of work (8 hours spread over those 5 days).</dd>
+        <dt>Predecessor and successor</dt>
+        <dd>The task in control, and the task that waits for it.</dd>
+        <dt>Resource leveling</dt>
+        <dd>Moving dates or reassigning work when someone is booked for more hours than they have.</dd>
+        <dt>Fast-tracking</dt>
+        <dd>Running tasks in parallel that were planned in sequence, to save time. Risk: more rework.</dd>
+        <dt>Crashing</dt>
+        <dd>Adding money or people to critical tasks to finish sooner. Risk: higher cost.</dd>
+        <dt>Variance</dt>
+        <dd>The gap between the baseline (plan) and what actually happened.</dd>
+        <dt>Waterfall vs. Agile</dt>
+        <dd>Waterfall plans the whole project up front, which suits a Gantt chart well. Agile works in short cycles and replans often, so its charts change more.</dd>
+      </dl>
+    </section>
+
+    <!-- ================= AI ================= -->
+    <section id="ai">
+      <h2>🤖 Key ways AI is updating Gantt charts</h2>
+      <p>The bars and arrows stay the same. What's changing is who does the busywork of building and updating them.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>💬 Charts from plain English</h3>
+          <p>Describe a goal, or paste meeting notes, and AI drafts the tasks, durations, and dependencies.</p>
+        </article>
+        <article class="card">
+          <h3>🔄 Automatic rescheduling</h3>
+          <p>When a task slips, the tool recalculates the critical path, moves the tasks that depend on it, and tells people.</p>
+        </article>
+        <article class="card">
+          <h3>⚖️ Resource leveling</h3>
+          <p>AI watches who is overbooked across projects and suggests (or makes) reassignments.</p>
+        </article>
+        <article class="card">
+          <h3>⚠️ Risk radar</h3>
+          <p>Using past projects, tools flag bars likely to run late or over budget before it happens.</p>
+        </article>
+        <article class="card">
+          <h3>🧪 "What if" scenarios</h3>
+          <p>Try out cutting five weeks or adding two people, and see the effect before committing.</p>
+        </article>
+      </div>
+
+      <h3>📈 How usage is shifting</h3>
+      <table>
+        <thead>
+          <tr><th></th><th>Traditional</th><th>With AI</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Building and upkeep</th>
+            <td>Hours of typing tasks and dragging dates.</td>
+            <td>Drafted from a prompt; kept in sync with other views automatically.</td>
+          </tr>
+          <tr>
+            <th>Main purpose</th>
+            <td>Tracking what happened, in a fixed plan.</td>
+            <td>Spotting risks early and balancing workloads.</td>
+          </tr>
+          <tr>
+            <th>Project manager's job</th>
+            <td>Data entry and chasing status updates.</td>
+            <td>Reviewing AI's options and making the judgment calls.</td>
+          </tr>
+          <tr>
+            <th>Reporting</th>
+            <td>Exporting charts and writing weekly summaries.</td>
+            <td>Asking the chart questions in plain English; auto-written summaries.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>In short, AI turns the chart from a snapshot that goes stale into a living model of the project. The picture still matters, because it's how people check whether AI's plan makes sense.</p>
+    </section>
+
+    <!-- ================= TRY ================= -->
+    <section id="try">
+      <h2>🛠️ Try it yourself</h2>
+      <p>The <a href="index.html">Gantt viewer</a> next to this page draws a chart from a simple <code>data.json</code> file. You can ask any AI assistant to write that file for you. For example:</p>
+      <div class="prompt">Turn these notes into a JSON array for a Gantt chart. Each task needs: id, name, start (YYYY-MM-DD), end (YYYY-MM-DD), progress (0-100), and dependencies (an array of ids it waits for). Use finish-to-start links. Reply with only the JSON.
+
+[paste your notes here]</div>
+      <p>Save the reply as <code>data.json</code>, then use <strong>📂 Open JSON</strong> in the viewer.</p>
+    </section>
+
+    <!-- ================= LEARN ================= -->
+    <section id="learn">
+      <h2>🎓 Learn more</h2>
+      <h3>Wikipedia</h3>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Gantt_chart">Gantt chart</a> and <a href="https://en.wikipedia.org/wiki/Henry_Gantt">Henry Gantt</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Work_breakdown_structure">Work breakdown structure</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Milestone_(project_management)">Milestone</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Dependency_(project_management)">Dependency</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Critical_path_method">Critical path method</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Float_(project_management)">Float (slack)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Resource_leveling">Resource leveling</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Program_evaluation_and_review_technique">PERT</a>, a cousin of the Gantt chart that focuses on the network of tasks</li>
+        <li><a href="https://en.wikipedia.org/wiki/Glossary_of_project_management">Glossary of project management</a></li>
+      </ul>
+      <h3>Guides</h3>
+      <ul>
+        <li><a href="https://www.teamgantt.com/gantt-chart">TeamGantt: Gantt Charts 101</a>, a friendly beginner's guide (from a vendor)</li>
+      </ul>
+      <h3>Make your own charts</h3>
+      <ul>
+        <li><a href="https://mermaid.js.org/syntax/gantt.html">Mermaid Gantt syntax</a>: write a chart as text; GitHub renders it in Markdown</li>
+        <li><a href="https://frappe.io/gantt">Frappe Gantt</a> (<a href="https://github.com/frappe/gantt">GitHub</a>): a free JavaScript library for interactive charts</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>The history comes from Wikipedia. The AI section summarizes a Gemini report, "AI in Gantt Charts" (December 2026), and describes trends rather than specific products.</p>
+    <p><a href="index.html">📊 Back to the Gantt viewer</a></p>
+  </footer>
+</body>
+</html>
