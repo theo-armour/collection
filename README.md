@@ -10,6 +10,8 @@ I'm looking for an experienced personal archivist for a paid initial assessment 
 
 ## Current Status
 
+**2026-12-08** First visit to the storage units with an archivist.
+
 **2026-12-01** I'm meeting the archivists who replied to the request. The agenda for those meetings is in [First Meeting Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
 
 **2026-11-28** A draft plan for the work on the storage units, with a draft method for each of its eight stages.
@@ -26,7 +28,7 @@ The request is deliberately narrow: an assessment of the papers, with a phased p
 * **The plan:** the [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md), also as a [poster](https://theo-armour.github.io/collection/Collection-0-Plan/collection-poster.html) that prints at 24 × 36 inches.
 * **The eight stages:** a draft method for each: [survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md), [appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md), [sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md), [scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md), [describing](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md), [preserving the originals](https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md), [preserving the files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md), and [access and succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md).
 * **GitHub:** a catalog of my public repositories, in [Collection GitHub](https://theo-armour.github.io/collection/#Collection-GitHub/README-Collection-GitHub.md).
-* **Reference:** background reading on archival practice, one or more pages for each stage, in [Reference](https://theo-armour.github.io/collection/#Reference/README-reference.md).
+* **Reference:** background reading on archival practice, one or more pages for each stage, plus pages on [managing the project](https://theo-armour.github.io/collection/#Reference/Managing-the-Project.md) and a [draft timeline](https://theo-armour.github.io/collection/Reference/Gantt-Viewer/index.html), in [Reference](https://theo-armour.github.io/collection/#Reference/README-reference.md).
 * **Background:** goals, journal, AI, genealogy, tools, earlier papers, and [The Wider Collection](https://theo-armour.github.io/collection/#Background/the-wider-collection.md) (about me, genealogy, the San Francisco Ladies Protection and Relief Society, the Julia Morgan Building, EverEverLand, personal items, and websites), in [Background](https://theo-armour.github.io/collection/#Background/README-Background.md).
 
 ## Purpose of this Repository
@@ -38,6 +40,11 @@ The request is deliberately narrow: an assessment of the papers, with a phased p
 These pages are likely to change often. Because the site is maintained on GitHub, every change is recorded in the [history of this repository](https://github.com/theo-armour/collection/commits/main).
 
 ## Change Log
+
+### 2026-12-07
+
+* Added Reference/Managing-the-Project.md: project management for archivists, published processing rates, scope statements, and finding a consultant
+* Added Reference/Gantt-Viewer: a chart of a draft timeline for the project, with a beginner's guide to Gantt charts
 
 ### 2026-12-02
 
