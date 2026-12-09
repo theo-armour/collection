@@ -27,7 +27,7 @@ Off the top of my head, I would like to have at least a snap of everything that'
 Two examples of things in drawers we looked at today
 
 * A tiny origami paper boat - less than an inch long. IIRC This was the winner in a contest as to who could make the smallest paper boat.
-* A dollar bill folded in such a way that it looked like a man's shirt, IIRC It was pinned to my elevator with a fridge magnet for years along a note about some word game about the shirt off my back or something.
+* A dollar bill folded in such a way that it looked like a man's shirt, IIRC It was pinned to my elevator with a fridge magnet for years along a note about some word game about the shirt off my buck or something.
 
 There's no way I could have remembered these incidents without seeing these objects.
 
