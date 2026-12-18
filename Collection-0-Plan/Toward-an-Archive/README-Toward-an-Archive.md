@@ -44,6 +44,8 @@ They all follow the same three rules:
 
 The guide ends with a table translating each of their practices into a family-sized version.
 
+**[How Major Archives Use GitHub](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-archives-use-github.md)** looks at what archives and museums keep on GitHub (software and catalog data) and why they keep the collections themselves elsewhere. Short answer: GitHub for the index, other services for the big files.
+
 *What to keep, and how carefully:* the five-level scale in [How to Organize a Family Archive](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-to-organize-an-archive.md), from treasures to everyday snapshots.
 
 *From the Background folder:* [Long-Term Outcome](https://theo-armour.github.io/collection/#Background/Documents/2026-10-16-long-term-outcome.md) on formats, metadata, licenses, and what happens to the physical originals.
@@ -98,6 +100,7 @@ For scanning and digitizing the papers themselves, see the [Collection Scanning]
 | [guiding-principles.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/guiding-principles.md) | Why | Follow the leaders: tools, knowledge, and rules |
 | [archiving-organizations.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/archiving-organizations.md) | Who | Professional bodies, and which ones help a family archive |
 | [how-major-archives-store-data.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-major-archives-store-data.md) | What | What the big archives do, and the family-sized version |
+| [how-archives-use-github.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-archives-use-github.md) | What | What archives keep on GitHub, and what they keep elsewhere |
 | [permanent-hosting-options.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/permanent-hosting-options.md) | Where | Where to host the archive so heirs pay nothing |
 | [when-to-do-what.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/when-to-do-what.md) | When | A timeline from the first box to the hand-off |
 | [how-to-organize-an-archive.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-to-organize-an-archive.md) | How | Patterns for arranging the archive |
