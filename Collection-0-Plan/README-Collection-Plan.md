@@ -6,6 +6,8 @@ This is a working draft, not a commitment. The current request to archivists is 
 
 The whole plan on one page, as a printable poster: [Building the Collection](https://theo-armour.github.io/collection/Collection-0-Plan/collection-poster.html).
 
+A general guide for any family archive, organized by the 5 Ws and an H, is in [Toward an Archive](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/README-Toward-an-Archive.md).
+
 ## The stages
 
 | Stage | Page | What it produces |

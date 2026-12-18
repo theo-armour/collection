@@ -1,4 +1,4 @@
-# Toward an Architecture
+# Toward an Architecture Readme
 
 In many ways, the past is just as imaginary as the future.
 
@@ -8,7 +8,6 @@ We, as humans living in this time, can set the "first past the post" standards f
 
 This paper, this folder, this something That might develop into a README file for such a project.
 
-
 ## Inspiration for the title: Toward an Architecture
 
 The title of this folder is a play on Le Corbusier's "Toward an Architecture."
@@ -16,7 +15,7 @@ The title of this folder is a play on Le Corbusier's "Toward an Architecture."
 * https://en.wikipedia.org/wiki/Toward_an_Architecture
 * https://www.amazon.com/dp/1614276056
 
-## README
+## Why a README?
 
 * https://en.wikipedia.org/wiki/README
 * https://datamanagement.hms.harvard.edu/collect-analyze/documentation-metadata/readme-files

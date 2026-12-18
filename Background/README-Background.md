@@ -4,6 +4,8 @@ AI> These notes are intended to provide context and guidance for readers navigat
 
 The plan for the work itself, with a draft method for each stage, is in [Collection Plan](https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md). Background reading on archival practice, stage by stage, is in [Reference](https://theo-armour.github.io/collection/#Reference/README-reference.md).
 
+A general guide for any family archive, distilled from these notes and organized by the 5 Ws and an H, is in [Toward an Archive](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/README-Toward-an-Archive.md).
+
 The wider collection, beyond the papers in storage, is described in [The Wider Collection](the-wider-collection.md): about me, genealogy, the San Francisco Ladies Protection and Relief Society, the Julia Morgan Building, EverEverLand, personal items, and websites.
 
 ## Folders
