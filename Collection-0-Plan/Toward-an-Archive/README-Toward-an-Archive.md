@@ -4,6 +4,8 @@
 
 Updated 2026-12-18.
 
+🎬 **[Toward an Archive, the film](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/toward-an-archive-video.html)** is an animated, narrated tour of this folder: the manifesto, the guiding principles, and the 5 Ws and an H. It is also here as a [video file](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/toward-an-archive.mp4) and as [audio only](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/toward-an-archive-audio.mp3).
+
 ---
 
 ## 🤔 Why
@@ -98,6 +100,9 @@ For scanning and digitizing the papers themselves, see the [Collection Scanning]
 
 | File | The W | In one line |
 |---|---|---|
+| [toward-an-archive-video.html](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/toward-an-archive-video.html) | All | The animated, narrated film of this folder |
+| [toward-an-archive.mp4](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/toward-an-archive.mp4) | All | The film as a video file |
+| [toward-an-archive-audio.mp3](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/toward-an-archive-audio.mp3) | All | The film's narration, audio only |
 | [toward-an-archive.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/toward-an-archive.md) | Why | The ideas and inspirations behind the project |
 | [guiding-principles.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/guiding-principles.md) | Why | Follow the leaders: tools, knowledge, and rules |
 | [guiding-principles-poster.html](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/guiding-principles-poster.html) | Why | The guiding principles as a one-page poster |
