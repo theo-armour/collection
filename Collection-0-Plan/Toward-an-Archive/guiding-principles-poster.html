@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Poster: the three leaders whose principles guide the archive. GitHub provides the tools, Wikipedia the knowledge, W3C the rules.">
+<meta name="revised" content="2026-12-18 17:09">
+<title>Follow the Leaders: Guiding Principles poster</title>
+<style>
+:root {
+  --board: #0f3327;        /* scoreboard green */
+  --board-deep: #0a261d;
+  --panel: #164234;
+  --line: #2f6351;
+  --grass: #1f5a40;
+  --clay: #a8643a;
+  --chalk: #f3efe2;
+  --chalk-dim: #b7c8bb;
+  --github: #f39a62;       /* the players: infield clay */
+  --wiki: #f2cc55;         /* the crowd: stadium lights */
+  --w3c: #8fcdf0;          /* the umpires: umpire blue */
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  --poster-width: 1400px;
+  --poster-height: 2334px;   /* 3:5 */
+  --pad: 64px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--board-deep);
+  color: var(--chalk);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.poster {
+  width: var(--poster-width);
+  min-height: var(--poster-height);
+  margin: 0 auto;
+  padding: 48px var(--pad) 30px;
+  background: var(--board);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+a { color: inherit; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.github { --player: var(--github); }
+.wiki   { --player: var(--wiki); }
+.w3c    { --player: var(--w3c); }
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+}
+
+/* ---------- Header ---------- */
+
+.eyebrow { display: flex; justify-content: space-between; }
+
+h1 {
+  margin-top: 14px;
+  font-size: 112px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.provides {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--chalk);
+  border-bottom: 2px solid var(--chalk);
+}
+
+.provides p {
+  padding: 12px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.provides p + p { padding-left: 24px; border-left: 2px solid var(--line); }
+.provides b { color: var(--player); }
+
+/* ---------- The game ---------- */
+
+.game {
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.field { width: 100%; height: auto; display: block; }
+.field text { font-family: var(--mono); }
+
+.game-side { display: flex; flex-direction: column; gap: 26px; }
+
+.game-side h2 { font-size: 34px; line-height: 1.15; text-wrap: balance; }
+
+.linescore {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--board-deep);
+  border: 2px solid var(--line);
+}
+
+.linescore th, .linescore td {
+  padding: 11px 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+}
+
+.linescore thead th {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+}
+
+.linescore tbody th { font-size: 20px; text-transform: uppercase; color: var(--player); }
+.linescore td { font-size: 15px; }
+.linescore td.result { font-size: 20px; font-weight: 700; }
+
+.quote {
+  padding-left: 18px;
+  border-left: 4px solid var(--chalk);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+/* ---------- The three players ---------- */
+
+.players { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+.player {
+  padding: 20px 22px 20px;
+  background: var(--panel);
+  border-top: 8px solid var(--player);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.player h2 {
+  font-size: 46px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--player);
+}
+
+.motto { margin-top: 8px; font-size: 15px; font-style: italic; min-height: 45px; }
+
+.stats li {
+  display: grid;
+  grid-template-columns: 138px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  min-height: 50px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.stats li:last-child { border-bottom: 1px solid var(--line); }
+.stats b { font-size: 26px; line-height: 1; white-space: nowrap; color: var(--player); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.chips li {
+  padding: 3px 9px;
+  border: 1.5px solid var(--player);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.player .label { color: var(--player); }
+.block p { margin-top: 6px; }
+
+.know {
+  padding: 12px 14px;
+  background: var(--board-deep);
+  border: 1.5px dashed var(--player);
+}
+
+.why li {
+  margin-top: 7px;
+  padding-left: 18px;
+  position: relative;
+  font-size: 14px;
+  color: var(--chalk-dim);
+}
+
+.why li::before { content: "*"; position: absolute; left: 0; color: var(--player); }
+
+/* ---------- Shared six, AI, footer ---------- */
+
+.shared ul { margin-top: 10px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+
+.shared li {
+  padding: 14px 4px;
+  background: var(--chalk);
+  color: var(--board-deep);
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ai {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  padding: 16px 22px;
+  border: 2px solid var(--chalk);
+}
+
+.ai h2 { font-size: 40px; line-height: 1; }
+.ai .helper { display: flex; align-items: baseline; gap: 16px; margin-top: 6px; }
+.ai .chips li { border-color: var(--chalk); }
+.ai .big { font-size: 34px; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.ai .know { border-color: var(--chalk); }
+
+footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 12.5px;
+  color: var(--chalk-dim);
+}
+
+@page { size: 1400px 2334px; margin: 0; }
+
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { zoom: 1 !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster" id="poster">
+
+<header>
+  <p class="label eyebrow"><span>Toward an Archive · Guiding Principles</span><span>Prepared 2026-12-18</span></p>
+  <h1>Follow the leaders</h1>
+  <div class="provides">
+    <p class="github"><b>GitHub</b> provides the tools.</p>
+    <p class="wiki"><b>Wikipedia</b> provides the knowledge.</p>
+    <p class="w3c"><b>W3C</b> provides the rules.</p>
+  </div>
+</header>
+
+<main style="display: contents">
+
+<section class="game">
+
+  <svg class="field" viewBox="0 0 560 452" role="img" aria-labelledby="field-title field-desc">
+    <title id="field-title">The archive as a baseball game</title>
+    <desc id="field-desc">A ballpark seen from above. GitHub is the players on the field, Wikipedia is the crowd in the stands and the grounds crew, and W3C is the umpires behind home plate and beside the bases.</desc>
+
+    <!-- stands: the crowd -->
+    <path d="M 68 168 A 300 300 0 0 1 492 168 L 527.5 132.5 A 350 350 0 0 0 32.5 132.5 Z" fill="#0a261d" stroke="#2f6351" stroke-width="1.5"/>
+    <g fill="none" stroke="#f2cc55" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11">
+      <path d="M 58.7 158.7 A 313 313 0 0 1 501.3 158.7"/>
+      <path d="M 50.2 150.2 A 325 325 0 0 1 509.8 150.2" stroke-dashoffset="5.5"/>
+      <path d="M 41.7 141.7 A 337 337 0 0 1 518.3 141.7"/>
+    </g>
+    <path id="stands-arc" d="M 25.4 125.4 A 360 360 0 0 1 534.6 125.4" fill="none"/>
+    <text font-size="15" font-weight="700" fill="#f2cc55" letter-spacing="1.5">
+      <textPath href="#stands-arc" startOffset="50%" text-anchor="middle">WIKIPEDIA · the grounds crew and the crowd</textPath>
+    </text>
+
+    <!-- field: grass, infield, chalk lines -->
+    <path d="M 280 380 L 68 168 A 300 300 0 0 1 492 168 Z" fill="#1f5a40"/>
+    <polygon points="280,380 365,295 280,210 195,295" fill="#a8643a"/>
+    <polygon points="280,352 337,295 280,238 223,295" fill="#1f5a40"/>
+    <circle cx="280" cy="295" r="13" fill="#a8643a"/>
+    <path d="M 280 380 L 68 168 M 280 380 L 492 168" stroke="#f3efe2" stroke-width="2" fill="none"/>
+    <g fill="#f3efe2">
+      <rect x="359" y="289" width="12" height="12" transform="rotate(45 365 295)"/>
+      <rect x="274" y="204" width="12" height="12" transform="rotate(45 280 210)"/>
+      <rect x="189" y="289" width="12" height="12" transform="rotate(45 195 295)"/>
+      <polygon points="273,372 287,372 287,379 280,386 273,379"/>
+    </g>
+
+    <!-- GitHub: the nine players -->
+    <g fill="#f39a62" stroke="#0a261d" stroke-width="2">
+      <circle cx="280" cy="295" r="7"/>
+      <circle cx="374" cy="274" r="7"/>
+      <circle cx="326" cy="236" r="7"/>
+      <circle cx="234" cy="236" r="7"/>
+      <circle cx="186" cy="274" r="7"/>
+      <circle cx="150" cy="192" r="7"/>
+      <circle cx="280" cy="112" r="7"/>
+      <circle cx="410" cy="192" r="7"/>
+      <circle cx="280" cy="362" r="7"/>
+    </g>
+    <text x="280" y="152" text-anchor="middle" font-size="24" font-weight="800" fill="#f39a62">GITHUB</text>
+    <text x="280" y="171" text-anchor="middle" font-size="13" fill="#f3efe2">the teams and players</text>
+
+    <!-- W3C: the umpires -->
+    <g fill="#8fcdf0" stroke="#0a261d" stroke-width="2">
+      <rect x="273" y="394" width="14" height="14"/>
+      <rect x="387" y="311" width="14" height="14"/>
+      <rect x="159" y="311" width="14" height="14"/>
+    </g>
+    <text x="280" y="431" text-anchor="middle" font-size="24" font-weight="800" fill="#8fcdf0">W3C</text>
+    <text x="280" y="448" text-anchor="middle" font-size="13" fill="#f3efe2">the umpires</text>
+  </svg>
+
+  <div class="game-side">
+    <p class="label">If this were a baseball game</p>
+    <h2>Three leaders. One game. The game is the archive.</h2>
+
+    <table class="linescore">
+      <thead>
+        <tr><th scope="col">Leader</th><th scope="col">Provides</th><th scope="col">In the game</th><th scope="col">So the archive is</th></tr>
+      </thead>
+      <tbody>
+        <tr class="github"><th scope="row">GitHub</th><td>The tools</td><td>Teams and players</td><td class="result">Viable</td></tr>
+        <tr class="wiki"><th scope="row">Wikipedia</th><td>The knowledge</td><td>Grounds crew and spectators</td><td class="result">Informative</td></tr>
+        <tr class="w3c"><th scope="row">W3C</th><td>The rules</td><td>Umpires</td><td class="result">Usable</td></tr>
+      </tbody>
+    </table>
+
+    <p class="quote">Because of W3C, anybody can access the knowledge on Wikipedia and use the tools on GitHub.</p>
+  </div>
+
+</section>
+
+<section class="players">
+
+  <article class="player github">
+    <div>
+      <h2>GitHub</h2>
+      <p class="motto">Standing on the shoulders of giants</p>
+    </div>
+    <ul class="stats">
+      <li><b>225M+</b><span>people use GitHub worldwide</span></li>
+      <li><b>~20B</b><span>active devices run Linux, the project Git was made for</span></li>
+      <li><b>60 days</b><span>or so between Linux updates</span></li>
+    </ul>
+    <div>
+      <p class="label">Stands for</p>
+      <ul class="chips"><li>Tools</li><li>Innovation</li><li>Collaboration</li><li>Open source</li></ul>
+    </div>
+    <div class="block">
+      <p class="label">For the archive</p>
+      <p>Version the text, the indexes, and the website on GitHub. Scans, audio, and video are too big, so they live on permanent hosts. Keep it all open, so anyone can fork it, and mirrored, so no single copy is the only one.</p>
+    </div>
+    <div class="block know">
+      <p class="label">How we'll know</p>
+      <p>Every change to the text has a dated history on GitHub, and every media file is on at least one permanent host.</p>
+    </div>
+    <div>
+      <p class="label">Why</p>
+      <ul class="why">
+        <li>Linus Torvalds built Git to help him build Linux.</li>
+        <li>Linux and its hardware form the nervous system of the modern world: arguably the most complex collaborative system humanity has ever built.</li>
+        <li>GitHub is built on Git, the version control that makes that collaboration possible.</li>
+        <li>GitHub is free, and much of it is open source.</li>
+        <li>The knowledge kept there is so important that it's likely to last as long as humans exist.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="player wiki">
+    <div>
+      <h2>Wikipedia</h2>
+      <p class="motto">Respect your elders</p>
+    </div>
+    <ul class="stats">
+      <li><b>25 years</b><span>of experience working with people globally</span></li>
+      <li><b>2–3B</b><span>visits every month</span></li>
+      <li><b>Largest</b><span>single reference work in history</span></li>
+    </ul>
+    <div>
+      <p class="label">Stands for</p>
+      <ul class="chips"><li>Preserving knowledge</li><li>Experience</li><li>Institutional knowledge</li><li>Neutral point of view</li><li>Verifiability</li></ul>
+    </div>
+    <div class="block">
+      <p class="label">For the archive</p>
+      <p>Cite your sources. Keep a neutral voice in the catalog descriptions; personal pieces can stay in the first person. Every claim about a person, place, or date links to the scan or document it comes from.</p>
+    </div>
+    <div class="block know">
+      <p class="label">How we'll know</p>
+      <p>A reader can click from any statement in an article to the evidence behind it.</p>
+    </div>
+    <div>
+      <p class="label">Why</p>
+      <ul class="why">
+        <li>Built on agreement, disagreement, collaboration, and fighting.</li>
+        <li>Built on things being verifiable, and on things being notable.</li>
+        <li>Built on tools that normal people can use without being programmers, and yet do fairly sophisticated work.</li>
+        <li>Built on the collaboration of millions of people.</li>
+        <li>Built on the principle that knowledge should be freely accessible to everyone.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="player w3c">
+    <div>
+      <h2>W3C</h2>
+      <p class="motto">You can't enjoy the show without a program. Obey the rules of engagement.</p>
+    </div>
+    <ul class="stats">
+      <li><b>11,000</b><span>people, just that many, in the collaboration</span></li>
+      <li><b>Billions</b><span>of devices, networks, suppliers and users work together because of it</span></li>
+      <li><b>HTML</b><span>invented by Tim Berners-Lee and given to the world, free and open</span></li>
+    </ul>
+    <div>
+      <p class="label">Stands for</p>
+      <ul class="chips"><li>Governance</li><li>Standards</li><li>Interoperability</li><li>Accessibility</li><li>Internationalization</li><li>Open web</li></ul>
+    </div>
+    <div class="block">
+      <p class="label">For the archive</p>
+      <p>Use open standards and formats: HTML, Markdown, plain text, PDF/A. Make it accessible, with alt text on images. Make sure it can be read with no special tools at all.</p>
+    </div>
+    <div class="block know">
+      <p class="label">How we'll know</p>
+      <p>Every file is in an open format and opens in free, standard software, and every image has a description.</p>
+    </div>
+    <div>
+      <p class="label">Why</p>
+      <ul class="why">
+        <li>Tim Berners-Lee invented the web and the standards that make it work.</li>
+        <li>It's complicated, so Tim started the World Wide Web Consortium.</li>
+        <li>W3C writes the rules that allow all those Linux computers to communicate.</li>
+        <li>It makes sure the web works for everyone, regardless of device, location, or ability.</li>
+        <li>Open standards keep the web a level playing field for everyone.</li>
+      </ul>
+    </div>
+  </article>
+
+</section>
+
+<section class="shared">
+  <p class="label">All three are</p>
+  <ul><li>Free</li><li>Open</li><li>Accessible</li><li>Inclusive</li><li>Collaborative</li><li>Transparent</li></ul>
+</section>
+
+<section class="ai">
+  <div>
+    <p class="label">And one helper</p>
+    <div class="helper"><h2>AI</h2><p>The helper that follows the other three's rules.</p></div>
+    <ul class="chips"><li>Explainability</li><li>Accountability</li></ul>
+  </div>
+  <p class="big">AI drafts, a person confirms.</p>
+  <div class="block know">
+    <p class="label">How we'll know</p>
+    <p>Every piece of machine-written text is labeled, and none of it is published until a person has checked it.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>A poster of <a href="guiding-principles.md">Guiding Principles</a>, part of Toward an Archive · Theo Armour</span>
+  <span>theo-armour.github.io/collection</span>
+</footer>
+
+</div>
+
+<script>
+const POSTER_WIDTH = 1400;
+
+// Shrink the poster to fit a narrow window; printing always uses full size.
+const fitPoster = () => {
+  const poster = document.getElementById('poster');
+  poster.style.zoom = Math.min(1, window.innerWidth / POSTER_WIDTH);
+};
+
+fitPoster();
+window.addEventListener('resize', fitPoster);
+</script>
+
+</body>
+</html>
