@@ -2,6 +2,7 @@
 
 In other words, a blog.
 
+* [2026-12-18 Toward an Archive](2026-12-18-toward-an-archive.md)
 * [2026-12-07 Project Management](2026-12-07-project-management.md)
 * [2026-11-28 Collection Plan](2026-11-28-collection-plan.md)
 * [2026-11-27 Collection Screening](2026-11-27-collection-screening.md)

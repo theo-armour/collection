@@ -10,6 +10,8 @@ I'm looking for an experienced personal archivist for a paid initial assessment 
 
 ## Current Status
 
+**2026-12-18** An early release of [Toward an Archive](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/README-Toward-an-Archive.md): guiding principles, a manifesto, and the 5 Ws and an H for the archive, with a poster and a video. It has many errors and gaps. More in the [journal](https://theo-armour.github.io/collection/#Background/Journal/2026-12-18-toward-an-archive.md).
+
 **2026-12-08** First visit to the storage units with an archivist.
 
 **2026-12-01** I'm meeting the archivists who replied to the request. The agenda for those meetings is in [First Meeting Agenda](https://theo-armour.github.io/collection/#First-Meeting-Agenda/README-First-Meeting-Agenda.md).
@@ -40,6 +42,11 @@ The request is deliberately narrow: an assessment of the papers, with a phased p
 These pages are likely to change often. Because the site is maintained on GitHub, every change is recorded in the [history of this repository](https://github.com/theo-armour/collection/commits/main).
 
 ## Change Log
+
+### 2026-12-18
+
+* Added Collection-0-Plan/Toward-an-Archive: guiding principles, a manifesto, and papers on the why, who, what, where, when, and how of a family archive, with a poster and a video
+* Added a journal entry, Background/Journal/2026-12-18-toward-an-archive.md
 
 ### 2026-12-07
 
