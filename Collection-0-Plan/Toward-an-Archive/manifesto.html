@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Who folded the boat? An illustrated manifesto for the Theo Armour Collection, from a storage drawer to the next generation.">
+<title>Who folded the boat? · Theo Armour Collection</title>
+<link rel="icon" href="../../favicon.ico">
+<style>
+:root {
+  --sea: #091e2b;
+  --paper: #fff2d8;
+  --ink: #e0e6de;
+  --muted: #aec1c3;
+  --gold: #ffb088;
+  --rule: #aec1c343;
+  --edge: clamp(24px, 6vw, 136px);
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 1920px; color: var(--ink); background: var(--sea); font: 17px/1.52 Georgia, serif; }
+button, a { color: inherit; }
+button { cursor: pointer; border: 0; padding: 0; background: none; font: inherit; }
+button:hover, a:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+header, footer, nav, .brand, .flat, .controls, .track { display: flex; align-items: center; }
+header, footer { justify-content: space-between; margin-inline: var(--edge); gap: 18px; }
+header { min-height: 88px; border-bottom: 1px solid var(--rule); }
+.brand { color: var(--paper); font-size: clamp(20px, 1.75vw, 30px); letter-spacing: -.03em; gap: 14px; }
+.brand svg { width: 44px; color: var(--gold); }
+.flat { gap: 10px; min-height: 42px; font: 15px Arial, sans-serif; }
+.label, small, .number { font: 12px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+.label { display: flex; align-items: center; gap: 15px; color: var(--gold); }
+.label::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+h1, h2 { color: var(--paper); font-weight: 400; letter-spacing: -.055em; margin: .28em 0 .32em; line-height: .98; }
+em { font-weight: 400; }
+p { margin: .72em 0; }
+.sources { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 1.5em 0 0; color: var(--muted); font: 14px/1.6 Arial, sans-serif; }
+.sources a { text-underline-offset: 4px; text-decoration-color: var(--rule); }
+.sources a::after { content: " ↗"; color: var(--gold); }
+footer { min-height: 94px; border-top: 1px solid var(--rule); color: var(--muted); }
+small { font-size: 11px; letter-spacing: .06em; }
+nav, figure, #mode { display: none; }
+main { max-width: 690px; margin: 0 auto; padding: 0 24px; }
+section { margin: 3em 0; }
+h1 { font-size: clamp(44px,6vw,86px); }
+h2 { font-size: clamp(34px,4vw,52px); }
+.ready #mode, .story nav { display: flex; }
+.story { min-height: 100svh; display: flex; flex-direction: column; }
+.story main { display: grid; grid-template-columns: 43% 57%; flex: 1; align-items: center; max-width: none; margin: 0; padding: 0 0 0 var(--edge); }
+.story article { position: relative; z-index: 1; padding-block: clamp(18px, calc(15vh - 90px), 44px); max-width: 31em; font-size: clamp(17px,1.39vw,23px); }
+.story section { margin: 0; }
+.story section:not(.active) { display: none; }
+.story :is(h1,h2) { font-size: clamp(64px, min(6.8vw,11vh),126px); }
+.story em { display: block; }
+.story figure { display: block; margin: 0 0 0 -7%; position: relative; width: min(107%, max(44vw, calc(121svh - 238px))); justify-self: center; }
+canvas { width: 100%; display: block; cursor: grab; touch-action: pan-y; }
+canvas:active { cursor: grabbing; }
+figcaption { display: flex; justify-content: center; margin-top: -5%; color: var(--muted); }
+#turn { font: 12px var(--mono); letter-spacing: .02em; }
+nav { gap: 26px; }
+.track { gap: 5px; }
+.track button { height: 44px; width: clamp(20px,2.3vw,44px); }
+.track button::after { content: ""; display: block; height: 3px; background: var(--rule); }
+.track :is(button:hover,[aria-current])::after { background: var(--gold); }
+.number { color: var(--paper); white-space: nowrap; }
+.controls { gap: 12px; }
+.controls button { width: 52px; height: 46px; border-radius: 24px; border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; }
+#next { background: var(--paper); color: var(--sea); width: 115px; gap: 14px; font: 16px Arial, sans-serif; }
+#next:hover { background: var(--gold); }
+button:disabled { opacity: .38; cursor: default; color: inherit; }
+@media (min-width: 791px) and (max-height: 820px) {
+  header { min-height: 68px; }
+  footer { min-height: 73px; }
+  .story article { font-size: clamp(17px,1.35vw,19px); }
+  .story figure { width: min(107%, max(44vw, calc(121svh - 192px))); }
+}
+@media (max-width: 1080px) {
+  :root { --edge: 4vw; }
+  .story :is(h1,h2) { font-size: min(6.9vw, 9.5vh); }
+  .story article { font-size: 17px; padding-block: 20px; }
+  nav { gap: 14px; }
+}
+@media (max-width: 790px) {
+  :root { --edge: 6vw; }
+  header { min-height: 68px; }
+  .label { font-size: 11px; letter-spacing: .07em; gap: 8px; }
+  .label::before { width: 20px; }
+  .brand { font-size: clamp(16px,4vw,22px); gap: 8px; }
+  .brand svg { width: 30px; }
+  #mode { font-size: 13px; gap: 6px; }
+  .story main { display: flex; flex-direction: column-reverse; justify-content: center; padding: 0; }
+  .story figure { width: min(100%,480px); margin: 0; }
+  figcaption { margin-top: -10%; }
+  .story article { padding: 24px var(--edge) 32px; max-width: 620px; width: 100%; }
+  .story :is(h1,h2) { font-size: clamp(43px,10vw,66px); text-wrap: balance; }
+  .story em { display: inline; }
+  footer { flex-direction: column-reverse; padding: 14px 0 20px; gap: 12px; }
+  nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .track { min-width: 0; flex: 1; max-width: 280px; gap: 3px; }
+  .track button { flex: 1; min-width: 0; width: auto; }
+  .number { letter-spacing: 0; font-size: 11px; }
+  .controls { gap: 6px; }
+  .controls button { width: 42px; height: 42px; }
+  #next { width: 84px; gap: 6px; font-size: 14px; }
+  small { font-size: 10px; }
+}
+@media (max-width: 380px) { #mode svg { display: none; } .brand svg { width: 23px; } }
+@media print {
+  :root { --paper: black; --ink: black; --gold: #613219; --muted: #333; --sea: white; }
+  body.story, .story main, .story section:not(.active) { display: block; }
+  .story figure, .story nav, .ready #mode { display: none; }
+  main, .story main, .story article { max-width: none; padding: 0; }
+  section, .story section { break-inside: avoid; margin: 22pt 0; font-size: 12pt; }
+  h1, h2, .story :is(h1,h2) { font-size: 26pt; }
+  .story em { display: inline; }
+  header, footer { min-height: 0; margin: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M2 10 24 17 46 10 36 26H12ZM13 13 24 2 35 13M24 2V17L12 26M24 17 36 26"/>
+    </svg>
+    Theo Armour Collection
+  </div>
+  <button id="mode" class="flat" aria-pressed="false">
+    <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M10 5Q6 2 1 4V17Q6 15 10 18Q14 15 19 17V4Q14 2 10 5V18"/>
+    </svg>
+    <span>Read in full</span>
+  </button>
+</header>
+<main>
+  <article aria-label="A manifesto for the Theo Armour Collection" aria-live="polite" aria-atomic="true">
+    <section class="active">
+      <div class="label">Manifesto &nbsp; / &nbsp; 01 &nbsp; The drawer</div>
+      <h1>Who folded <em>the boat?</em></h1>
+      <p>On December 8, 2026, Theo Armour and archivist Juliet Roth looked through two storage units. In a drawer they found a paper boat less than an inch long. Seeing it brought back a contest. Who could make the smallest boat?</p>
+      <p>Theo thought this one might have won. His journal leaves the maker unnamed.</p>
+      <p>Keep enough of an ordinary life for someone else to ask a question you never thought to ask.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Background/Journal/2026-12-08-first-looksee.md" target="_blank" rel="noopener">The storage visit</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 02 &nbsp; The family</div>
+      <h2>Everybody <em>is notable.</em></h2>
+      <p>“In my book, everybody is notable,” Theo writes. His family tree includes an ambassador and a prince. Let a name lead to a letter, and the letter to the person who wrote back.</p>
+      <p>At Heritage on the Marina, passing an apartment door reminds Theo of the people who have lived there. Imagine a floor plan you could read like a family tree. Touch a door and hear a neighbor’s story.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Background/the-wider-collection.md" target="_blank" rel="noopener">The wider collection</a> <a href="https://theo-armour.github.io/collection/#Background/Goals/README-goals.md" target="_blank" rel="noopener">Theo’s goals</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 03 &nbsp; The work</div>
+      <h2>Let it <em>run.</em></h2>
+      <p>Theo remembers a favorite challenge from his AutoCAD demonstrations in Asia. Could he draw the tread of a tire in three dimensions?</p>
+      <p>Try turning the paper boat in the illustration. That small pleasure belongs in an archive of software, too.</p>
+      <p>Keep the question with the drawing. Save the code, instructions for running it and a recording in case it stops working. Give the next person a turn at the controls.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Seeking-Archivist-RFP/changing-the-world.md" target="_blank" rel="noopener">Changing the World</a> <a href="https://theo-armour.github.io/collection/#Collection-GitHub/README-Collection-GitHub.md" target="_blank" rel="noopener">The code catalog</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 04 &nbsp; The originals</div>
+      <h2>Look <em>twice.</em></h2>
+      <p>A portrait of Elizabeth of Russia might merit a hundred photographs. A single snapshot might bring back the whole story of a dollar bill folded into a shirt.</p>
+      <p>Ask an archivist what the original can tell us. Ask the owner what comes to mind. Record where it turned up and what lay beside it. Check the copy before letting go of the original. Write down where it goes.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Background/Journal/2026-12-08-first-looksee.md" target="_blank" rel="noopener">The two objects</a> <a href="https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md" target="_blank" rel="noopener">Caring for originals</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 05 &nbsp; The evidence</div>
+      <h2>Keep the <em>doubt.</em></h2>
+      <p>Theo prefaced the result of the contest with four letters. IIRC. If I recall correctly.</p>
+      <p>A tidy summary could easily lose the “if.” Keep the words, the date and a link to the journal. If another contestant remembers a different winner, make room for both accounts.</p>
+      <p>Ask AI to transcribe or translate. Label its work. A person checks it against the source and takes responsibility for what appears.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Background/Journal/2026-12-08-first-looksee.md" target="_blank" rel="noopener">The journal entry</a> <a href="https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-ai-changes-archiving.md" target="_blank" rel="noopener">AI in the archive</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 06 &nbsp; The public</div>
+      <h2>Open <em>with care.</em></h2>
+      <p>A letter has at least two people in it. One of them may have saved it. The other may have good reason to keep it private. Check rights and ask who could be hurt before sharing it.</p>
+      <p>Make the public collection free to read. Borrow GitHub’s habit of recording changes, Wikipedia’s insistence on evidence and W3C’s standards for an accessible web. Start by describing the photographs in words.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/guiding-principles.md" target="_blank" rel="noopener">Guiding principles</a> <a href="https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md" target="_blank" rel="noopener">Access and succession</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 07 &nbsp; The handover</div>
+      <h2>Give away <em>the method.</em></h2>
+      <p>Imagine the website has vanished. Can someone else find the inventory, open a spare copy and trace one scan back to its box?</p>
+      <p>Keep copies in different places. Try opening the files with free software. Find a willing successor and try the handover together. Publish the plain instructions, including the mistakes and what they cost. A family with one shoebox should be able to borrow the parts that work.</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Collection-0-Plan/README-Collection-Plan.md" target="_blank" rel="noopener">The collection plan</a> <a href="https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md" target="_blank" rel="noopener">Preserving files</a></div>
+    </section>
+    <section>
+      <div class="label">Manifesto &nbsp; / &nbsp; 08 &nbsp; The next reader</div>
+      <h2>Hello, <em>Lou.</em></h2>
+      <p>In November 2026, Theo wrote a greeting to his granddaughter Lou. On the same page he greeted a historian of the future.</p>
+      <p>Perhaps the historian will want to know how architects traded their drawing boards for computers. Perhaps Lou will, too. Both are entitled to open the drawer, read the evidence and disagree with the storyteller.</p>
+      <p>If you have a scrap of paper handy, can you make a smaller boat?</p>
+      <div class="sources"><a href="https://theo-armour.github.io/collection/#Background/Goals/README-goals.md" target="_blank" rel="noopener">Theo’s goals</a> <a href="https://theo-armour.github.io/collection/#README.md" target="_blank" rel="noopener">The collection</a></div>
+    </section>
+  </article>
+  <figure>
+    <canvas width="800" height="660" role="img" aria-label="An imagined folded paper boat on the bay, drawn in three dimensions. This is an illustration of the story."></canvas>
+    <figcaption>
+      <button id="turn" class="flat">
+        <svg width="24" height="18" viewBox="0 0 26 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M8 13C-5 11 1 3 13 3S31 11 17 13L20 10M17 13 21 16"/>
+        </svg>
+        Turn the boat
+      </button>
+    </figcaption>
+  </figure>
+</main>
+<footer>
+  <small>AI draft · OpenAI Codex · 2026-12-18</small>
+  <nav aria-label="Manifesto chapters">
+    <span class="number"></span>
+    <div class="track"></div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous chapter">
+        <svg viewBox="0 0 24 16" width="22" aria-hidden="true"><path d="M23 8H2L9 1M2 8 9 15" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <button id="next"><span>Next</span>
+        <svg viewBox="0 0 24 16" width="22" aria-hidden="true"><path d="M1 8H22L15 1M22 8 15 15" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+    </div>
+  </nav>
+</footer>
+<script>
+const find = selector => document.querySelector(selector);
+const pages = [...document.querySelectorAll('section')];
+const canvas = find('canvas');
+const pen = canvas.getContext('2d');
+const state = { page: 0, angle: 0, drag: null, seed: 1, full: false };
+const colors = ['#ff8965','#f7ce89','#7fcfc8','#ffad70','#e5ddbf','#ef9286','#9fcbdf','#ffbe79'];
+const views = [-0.32, 0.52, -0.62, 0.18, -0.12, 0.85, -0.45, 0.33];
+const tau = Math.PI * 2;
+const sea = '#091e2b';
+
+// Reuse the same hand-drawn sky and water while the boat turns.
+const scenery = document.createElement('canvas');
+const sky = scenery.getContext('2d');
+const random = () => {
+  state.seed = state.seed * 16807 % 2147483647;
+  return state.seed / 2147483647;
+};
+const line = (ctx, x, y, u, v, color, width = 1) => {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.lineTo(u,v);
+  ctx.stroke();
+};
+const circle = (ctx, x, y, radius, color, fill = false) => {
+  ctx.beginPath();
+  ctx.arc(x,y,radius,0,tau);
+  if (fill) {
+    ctx.fillStyle = color;
+    ctx.fill();
+  } else {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+};
+const star = (x,y,size) => {
+  const glow = '#ffedc9';
+  line(sky,x-size,y,x+size,y,glow);
+  line(sky,x,y-size*1.5,x,y+size*1.5,glow);
+  circle(sky,x,y,size/4,glow,true);
+};
+const drawSky = (x,y,r,color) => {
+  sky.fillStyle = sea;
+  sky.fillRect(0,0,800,660);
+  const halo = sky.createRadialGradient(x,y,0,x,y,420);
+  halo.addColorStop(0, color+'60');
+  halo.addColorStop(.56, '#3356657a');
+  halo.addColorStop(1, sea);
+  sky.fillStyle = halo;
+  sky.fillRect(0,0,800,660);
+  for (let i=0; i<240; i++) {
+    circle(sky, random()*800, random()*370, random()*1.15, '#fff1cd89',true);
+  }
+  for (const gap of [12,18,69,127]) circle(sky,x,y,r+gap,'#ffd8a743');
+  for (let i=0; i<120; i++) {
+    const a = tau*i/120;
+    const tick = i%5 ? 3 : 10;
+    line(sky,x+Math.cos(a)*(r+18),y+Math.sin(a)*(r+18),
+      x+Math.cos(a)*(r+18+tick),y+Math.sin(a)*(r+18+tick),'#ffdbac6a');
+  }
+  const sun = sky.createLinearGradient(0,y-r,0,y+r);
+  sun.addColorStop(0, '#ffe2a9');
+  sun.addColorStop(.42, color);
+  sun.addColorStop(1, color+'70');
+  circle(sky,x,y,r,sun,true);
+  sky.save();
+  sky.clip();
+  for (let dy=-r; dy<r; dy+=4) {
+    line(sky,x-r,y+dy,x+r,y+dy,'#091e2b50', 0.3+2.8*((dy+r)/(2*r))**3);
+  }
+  sky.restore();
+  for (const [u,v,s] of [[227,167,7],[284,112,3],[697,109,5],[126,286,4],[650,230,4]]) star(u,v,s);
+};
+
+// Three receding ridges, with fine strokes along the slopes.
+const drawHills = () => {
+  for (let i=0; i<3; i++) {
+    const height = x => 319 + i*22 + 27*Math.sin(x/92+i) + 10*Math.sin(x/41+i) +
+      6*Math.cos(x/18) + 2*Math.sin(x/6) - 45*Math.abs(x-400)/400;
+    sky.fillStyle = ['#415562','#263f50','#102e40'][i];
+    sky.beginPath();
+    sky.moveTo(0,390);
+    for (let x=0; x<=800; x+=2) sky.lineTo(x,height(x)+random()*3);
+    sky.lineTo(800,390);
+    sky.fill();
+    for (let x=0; x<800; x+=3) {
+      const y = height(x)+4;
+      line(sky,x,y,x-9,y+4+random()*25,'#ffe9b12e',.7);
+    }
+  }
+};
+const drawWater = (sunX, color) => {
+  const water = sky.createLinearGradient(0,378,0,612);
+  water.addColorStop(0,'#235065');
+  water.addColorStop(.8,sea);
+  sky.fillStyle = water;
+  sky.fillRect(0,378,800,282);
+  line(sky,0,378,800,378,'#ffe6b2c0');
+  for (let i=0; i<1550; i++) {
+    const x = random()*800;
+    const depth = random()**1.7;
+    const y = 380 + depth*238;
+    const glint = Math.abs(x-sunX) < random()*(180-depth*126);
+    const ink = glint ? color : (random()<.5 ? '#91c9cf' : '#011929');
+    sky.globalAlpha = (1-depth)*(.22+random()*.55);
+    line(sky,x,y,x+random()*(68*depth+32),y,ink,.4+random()*1.3);
+  }
+  sky.globalAlpha = 1;
+  for (let i=0; i<8; i++) {
+    sky.beginPath();
+    sky.ellipse(400,451,186+i*19,26+i*7,0,0,tau);
+    sky.lineWidth = 1;
+    sky.strokeStyle = '#95ccc966';
+    sky.setLineDash([4+random()*120,6+random()*136]);
+    sky.stroke();
+  }
+  sky.setLineDash([]);
+};
+const prepareScene = () => {
+  const color = colors[state.page];
+  const x = [501,345,482,506,391,315,477,446][state.page];
+  const y = [242,207,255,301,187,252,238,297][state.page];
+  const r = [153,101,126,184,103,152,113,185][state.page];
+  state.seed = 220+state.page;
+  drawSky(x,y,r,color);
+  if (state.page === 1) {
+    for (const [u,v] of [[165,230],[214,147],[315,87],[434,74],[591,140],[650,201]]) {
+      line(sky,u,v,410,394,'#ffe0a585');
+      star(u,v,6);
+    }
+  }
+  if (state.page === 2) {
+    for (let i=0;i<800;i+=24) {
+      line(sky,i,0,i,660,'#8cdad838');
+      line(sky,0,i,800,i,'#8cdad838');
+    }
+  }
+  drawHills();
+  drawWater(x,color);
+  // Fade the edges into the paper and add a little print grain.
+  for (let i=0;i<27000;i++) {
+    sky.fillStyle = i%2 ? '#fff2ca17' : '#07172125';
+    sky.fillRect(random()*800,random()*660,1,1);
+  }
+  const edge = sky.createRadialGradient(410,330,0,410,330,408);
+  edge.addColorStop(.6, '#091e2b00');
+  edge.addColorStop(1,sea);
+  sky.save();
+  sky.translate(0,66);
+  sky.scale(1,.8);
+  sky.fillStyle = edge;
+  sky.fillRect(0,-83,800,830);
+  sky.restore();
+};
+
+// Coordinates are [length, height, width]. Look slightly down into the folds.
+const drawBoat = (cx,cy,scale,angle) => {
+  const sin = Math.sin(angle), cos = Math.cos(angle);
+  const project = ([x,y,z]) => [x*cos-z*sin, .33*(x*sin+z*cos)-.944*y];
+  const wire = state.page === 2;
+  const face = (points, light, shade) => {
+    const corners = points.map(project);
+    const [a,b] = corners[0], [u,v] = corners[2];
+    const paper = pen.createLinearGradient(a,b,u,v);
+    paper.addColorStop(0,light);
+    paper.addColorStop(1,shade);
+    pen.beginPath();
+    for (const [x,y] of corners) pen.lineTo(x,y);
+    pen.closePath();
+    pen.fillStyle = wire ? '#10354790' : paper;
+    pen.fill();
+    pen.strokeStyle = wire ? '#aaffef' : '#fff6d48c';
+    pen.lineWidth = wire ? 1.8 : .9;
+    pen.stroke();
+    pen.save();
+    pen.clip();
+    if (wire) {
+      for (const [x,y] of corners) circle(pen,x,y,4,'#fff8c7',true);
+    } else {
+      for (let i=-360; i<390; i+=3) line(pen,i,-280,i-110,70,'#65422423',.62);
+    }
+    pen.restore();
+  };
+  pen.save();
+  pen.translate(cx,cy);
+  pen.scale(scale,scale);
+  const shadow = pen.createRadialGradient(0,0,0,0,0,224);
+  shadow.addColorStop(0,'#000b14cc');
+  shadow.addColorStop(1,'#00131400');
+  pen.save();
+  pen.scale(.62+.54*Math.abs(cos),.23);
+  circle(pen,0,0,224,shadow,true);
+  pen.restore();
+
+  const panels = [];
+  for (const end of [-1,1]) {
+    for (const side of [-1,1]) {
+      const tip = [end*307,151,0], rim = [0,89,side*106];
+      const base = [end*171,0,0], foot = [0,0,side*65];
+      const facing = end*sin*.34+side*cos;
+      const bright = end*cos-side*sin < 0;
+      panels.push({tip,rim,base,foot,facing,bright});
+    }
+  }
+  // Far walls, central pyramid, then near walls keep the paper opaque.
+  panels.sort((a,b) => a.facing-b.facing);
+  for (const {tip,rim,base,foot,facing} of panels) {
+    if (facing < .16) face([tip,rim,foot,base], '#e9c697','#775544');
+  }
+  const peak = [0,260,0];
+  const folds = [[-175,0,0],[0,0,80],[175,0,0],[0,0,-80]];
+  for (let i=0;i<4;i++) {
+    const p = folds[i], q = folds[(i+1)%4];
+    const side = (p[0]+q[0])/175*sin*.46+(p[2]+q[2])/80*cos;
+    if (side < -.10) continue;
+    const left = project(p)[0]+project(q)[0]<0;
+    face([peak,p,q],left?'#fffceb':'#efd3ad', left?'#f2d6ab':'#ac7963');
+  }
+  for (const {tip,rim,base,foot,facing,bright} of panels) {
+    if (facing < .16) continue;
+    face([tip,rim,base], bright?'#fffef1':'#fff1cb', bright?'#f8e3be':'#d59873');
+    face([rim,foot,base],bright?'#f3d3a6':'#ecb68e',bright?'#c98d6f':'#a46252');
+  }
+  pen.restore();
+};
+const paint = () => {
+  pen.drawImage(scenery,0,0,800,660);
+  if (state.page === 6) {
+    drawBoat(195,402,.29,.55);
+    drawBoat(607,396,.21,-.3);
+    drawBoat(411,483,.75,state.angle);
+  } else {
+    drawBoat(400,450,state.page === 3 ? 1.12 : 1,state.angle);
+  }
+};
+const resize = () => {
+  if (state.full) return;
+  const ratio = Math.min(3, Math.max(1,canvas.clientWidth*devicePixelRatio/800));
+  for (const ctx of [pen,sky]) {
+    ctx.canvas.width = Math.round(800*ratio);
+    ctx.canvas.height = Math.round(660*ratio);
+    ctx.scale(ctx.canvas.width/800,ctx.canvas.height/660);
+  }
+  prepareScene();
+  paint();
+};
+
+const numbers = n => String(n).padStart(2,'0');
+const show = index => {
+  state.page = Math.max(0,Math.min(pages.length-1,index));
+  state.angle = views[state.page];
+  pages.forEach((section,i) => {
+    section.classList.toggle('active',i===state.page);
+    const step = find('.track').children[i];
+    if (i === state.page) step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  });
+  find('.number').textContent = numbers(state.page+1)+' / '+numbers(pages.length);
+  find('#prev').disabled = state.page === 0;
+  find('#next span').textContent = state.page === pages.length-1 ? 'Restart' : 'Next';
+  prepareScene();
+  paint();
+  window.scrollTo(0,0);
+};
+const next = () => show((state.page+1)%pages.length);
+const previous = () => show(state.page-1);
+const changeMode = () => {
+  state.full = !state.full;
+  document.body.classList.toggle('story',!state.full);
+  find('#mode span').textContent = state.full ? 'Illustrated view' : 'Read in full';
+  find('#mode').setAttribute('aria-pressed',String(state.full));
+  resize();
+  window.scrollTo(0,0);
+};
+const keys = event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || state.full) return;
+  if (event.key === 'ArrowRight') next();
+  if (event.key === 'ArrowLeft') previous();
+};
+const startTurn = event => {
+  canvas.setPointerCapture(event.pointerId);
+  state.drag = {x:event.clientX, angle:state.angle};
+};
+const drag = event => {
+  if (!state.drag) return;
+  state.angle = state.drag.angle + (event.clientX-state.drag.x)*tau/canvas.clientWidth;
+  paint();
+};
+const stopTurn = () => { state.drag = null; };
+const turn = () => {
+  state.angle += tau/12;
+  paint();
+};
+pages.forEach((page,i) => {
+  const button = document.createElement('button');
+  button.title = numbers(i+1)+' · '+page.querySelector('h1,h2').textContent;
+  button.setAttribute('aria-label',button.title);
+  button.addEventListener('click',() => show(i));
+  find('.track').append(button);
+});
+find('#next').addEventListener('click',next);
+find('#prev').addEventListener('click',previous);
+find('#turn').addEventListener('click',turn);
+find('#mode').addEventListener('click',changeMode);
+canvas.addEventListener('pointerdown',startTurn);
+canvas.addEventListener('pointermove',drag);
+canvas.addEventListener('lostpointercapture',stopTurn);
+window.addEventListener('keydown',keys);
+window.addEventListener('resize',resize);
+document.body.classList.add('ready','story');
+resize();
+show(0);
+</script>
+</body>
+</html>

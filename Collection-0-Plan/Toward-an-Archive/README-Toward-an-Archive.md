@@ -12,7 +12,9 @@ Updated 2026-12-18.
 
 The title plays on Le Corbusier's *Toward an Architecture*. Along the way it borrows from a few giants: README files as a way of thinking, manifestos, Newton's shoulders, Picasso's thought that humans can compete with the camera (and so with AI), Christopher Alexander's *A Pattern Language*, and the archive as a memory palace.
 
-**[Guiding Principles](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/guiding-principles.md)** follows three leaders: GitHub provides the tools, Wikipedia provides the knowledge, and W3C provides the rules. Each one becomes a rule for the archive, with a way to check it, and AI is the helper that follows all three.
+**[Guiding Principles](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/guiding-principles.md)** follows three leaders: GitHub provides the tools, Wikipedia provides the knowledge, and W3C provides the rules. Each one becomes a rule for the archive, with a way to check it, and AI is the helper that follows all three. There is also a [poster](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/guiding-principles-poster.html) of it, with the three leaders as a baseball game.
+
+**[Who folded the boat?](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/manifesto.md)** is a manifesto for the collection, starting from a paper boat found in a storage drawer. It is an AI draft by OpenAI Codex, for Theo's review, and comes with an [illustrated version](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/manifesto.html).
 
 *From the Background folder:* [Goals](https://theo-armour.github.io/collection/#Background/Goals/README-goals.md) (the archive of a normal human life, "what is remembered lives") and [Theo: The Why](https://theo-armour.github.io/collection/#Background/Journal/2026-11-25-theo-the-why.md).
 
@@ -98,6 +100,9 @@ For scanning and digitizing the papers themselves, see the [Collection Scanning]
 |---|---|---|
 | [toward-an-archive.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/toward-an-archive.md) | Why | The ideas and inspirations behind the project |
 | [guiding-principles.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/guiding-principles.md) | Why | Follow the leaders: tools, knowledge, and rules |
+| [guiding-principles-poster.html](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/guiding-principles-poster.html) | Why | The guiding principles as a one-page poster |
+| [manifesto.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/manifesto.md) | Why | Who folded the boat? A manifesto for the collection (AI draft) |
+| [manifesto.html](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/manifesto.html) | Why | The manifesto, illustrated |
 | [archiving-organizations.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/archiving-organizations.md) | Who | Professional bodies, and which ones help a family archive |
 | [how-major-archives-store-data.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-major-archives-store-data.md) | What | What the big archives do, and the family-sized version |
 | [how-archives-use-github.md](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/how-archives-use-github.md) | What | What archives keep on GitHub, and what they keep elsewhere |

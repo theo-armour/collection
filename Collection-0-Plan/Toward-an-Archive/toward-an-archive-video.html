@@ -1,0 +1,2398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Toward an Archive: an animated narrated film uniting the Manifesto (Who folded the boat?), Guiding Principles ballpark poster, and the 5 Ws &amp; H of a lasting family archive.">
+<title>Toward an Archive · Animated Film</title>
+<style>
+:root {
+  --bg: #050f16;
+  --panel: rgba(9, 24, 34, 0.90);
+  --border: rgba(174, 193, 195, 0.25);
+  --paper: #fff2d8;
+  --ink: #e0e6de;
+  --muted: #9eb5b8;
+  --gold: #ffb088;
+  --mono: "Cascadia Mono", Consolas, Menlo, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+body.render-mode {
+  background: #000;
+}
+body.render-mode .chrome,
+body.render-mode #startOverlay,
+body.render-mode #chaptersDrawer,
+body.render-mode #toast {
+  display: none !important;
+}
+body.render-mode #stageWrap {
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+}
+body.render-mode canvas {
+  width: 1920px !important;
+  height: 1080px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+#stageWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+#filmCanvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  width: auto;
+  height: auto;
+  background: #091e2b;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 242, 216, 0.08);
+  cursor: pointer;
+}
+#startOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(circle at center, rgba(9, 30, 43, 0.35), rgba(5, 15, 22, 0.72));
+  transition: opacity 0.45s ease;
+  z-index: 5;
+}
+#startOverlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.playHero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 242, 216, 0.55);
+  background: rgba(9, 30, 43, 0.86);
+  color: var(--paper);
+  font: 600 20px/1 var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.playHero:hover {
+  transform: scale(1.04);
+  background: rgba(255, 176, 136, 0.2);
+  border-color: var(--gold);
+}
+.playHero svg { width: 22px; height: 22px; fill: var(--gold); }
+.heroSub {
+  font: 13px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.chrome {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: min(1120px, calc(100vw - 36px));
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 18px 10px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  z-index: 10;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.chrome.idle {
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+}
+.timelineWrap {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.timelineRail {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 242, 216, 0.16);
+  border-radius: 99px;
+  position: relative;
+  overflow: visible;
+}
+.timelineFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f39a62, #f2cc55, #8fcdf0);
+  border-radius: 99px;
+  position: relative;
+}
+.timelineThumb {
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(255, 176, 136, 0.35);
+}
+.chapterTick {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 11px;
+  background: rgba(255, 242, 216, 0.42);
+  pointer-events: none;
+}
+#hoverTip {
+  position: absolute;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #071721;
+  color: var(--paper);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font: 12px var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.barRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.barGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  background: rgba(255, 242, 216, 0.06);
+  border: 1px solid rgba(255, 242, 216, 0.16);
+  color: var(--paper);
+  border-radius: 8px;
+  height: 34px;
+  padding: 0 11px;
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: rgba(255, 176, 136, 0.18);
+  border-color: var(--gold);
+}
+.btn.active {
+  background: rgba(255, 176, 136, 0.24);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.timeReadout {
+  font: 13px var(--mono);
+  color: var(--muted);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.chapterNow {
+  font: 12.5px var(--mono);
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+#chaptersDrawer {
+  position: absolute;
+  right: 24px;
+  bottom: 112px;
+  width: min(360px, calc(100vw - 48px));
+  max-height: min(520px, calc(100vh - 150px));
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+  z-index: 12;
+  display: none;
+}
+#chaptersDrawer.open { display: block; }
+#chaptersDrawer h3 {
+  margin: 2px 6px 10px;
+  font: 700 12px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.chapItem {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.chapItem:hover { background: rgba(255, 242, 216, 0.08); }
+.chapItem.current {
+  background: rgba(255, 176, 136, 0.16);
+  border-color: rgba(255, 176, 136, 0.45);
+}
+.chapItem .cl { font: 11px var(--mono); color: var(--gold); display: block; }
+.chapItem .ct { font: 600 14px var(--serif); color: var(--paper); display: block; margin-top: 2px; }
+.chapItem .cm { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+#toast {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 30, 43, 0.92);
+  border: 1px solid var(--gold);
+  color: var(--paper);
+  padding: 8px 16px;
+  border-radius: 99px;
+  font: 13px var(--mono);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stageWrap">
+    <canvas id="filmCanvas" width="1920" height="1080" role="img" aria-label="Toward an Archive animated film"></canvas>
+    <div id="startOverlay">
+      <button class="playHero" id="heroPlayBtn">
+        <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+        <span>Play Film · 4:20</span>
+      </button>
+      <div class="heroSub">Toward an Archive · Manifesto, Guiding Principles &amp; the 5 Ws &amp; H</div>
+    </div>
+  </div>
+
+  <div id="chaptersDrawer" aria-label="Film chapters">
+    <h3>Chapters · 10 Acts</h3>
+    <div id="chaptersList"></div>
+  </div>
+
+  <div class="chrome" id="chromeBar">
+    <div class="timelineWrap" id="timelineWrap">
+      <div id="hoverTip">0:00</div>
+      <div class="timelineRail" id="timelineRail">
+        <div class="timelineFill" id="timelineFill"><div class="timelineThumb"></div></div>
+      </div>
+    </div>
+    <div class="barRow">
+      <div class="barGroup">
+        <button class="btn" id="playBtn" title="Play / Pause (Space)">▶ Play</button>
+        <button class="btn" id="prevBtn" title="Previous Chapter (←)">⏮</button>
+        <button class="btn" id="nextBtn" title="Next Chapter (→)">⏭</button>
+        <span class="timeReadout" id="timeReadout">0:00 / 4:20</span>
+      </div>
+      <div class="chapterNow" id="chapterNow">01 · THE DRAWER</div>
+      <div class="barGroup">
+        <button class="btn active" id="ccBtn" title="Toggle Captions (C)">CC</button>
+        <button class="btn" id="muteBtn" title="Mute / Unmute (M)">🔊</button>
+        <button class="btn" id="chapBtn" title="Chapters">☰ Chapters</button>
+        <button class="btn" id="exportBtn" title="Record live WebM video">⏺ WebM</button>
+        <button class="btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<audio id="narrationAudio" preload="auto" src="./toward-an-archive-audio.mp3"></audio>
+
+<script>
+const TIMELINE = {"total_duration": 259.744, "acts": [{"id": "act01", "label": "01 · THE DRAWER", "title": "Who folded the boat?", "start": 0.0, "speech_start": 1.6, "speech_end": 23.8, "end": 25.3, "duration": 25.3}, {"id": "act02", "label": "02 · WHY · THE MANIFESTO", "title": "Everybody is notable.", "start": 25.3, "speech_start": 26.2, "speech_end": 48.784, "end": 50.084, "duration": 24.784}, {"id": "act03", "label": "03 · GUIDING PRINCIPLES", "title": "Follow the leaders.", "start": 50.084, "speech_start": 51.184, "speech_end": 73.936, "end": 75.236, "duration": 25.152}, {"id": "act04", "label": "04 · THE THREE GIANTS", "title": "Tools, knowledge, and rules.", "start": 75.236, "speech_start": 76.036, "speech_end": 104.668, "end": 105.968, "duration": 30.732}, {"id": "act05", "label": "05 · WHO · PROFESSIONAL ALLIES", "title": "Stand on the shoulders of giants.", "start": 105.968, "speech_start": 106.868, "speech_end": 128.42, "end": 129.62, "duration": 23.652}, {"id": "act06", "label": "06 · WHAT · KEEPING THINGS SAFE", "title": "Lots of copies keep stuff safe.", "start": 129.62, "speech_start": 130.52, "speech_end": 151.544, "end": 152.744, "duration": 23.124}, {"id": "act07", "label": "07 · WHERE · PERMANENT HOSTING", "title": "So heirs pay nothing.", "start": 152.744, "speech_start": 153.644, "speech_end": 176.66, "end": 177.86, "duration": 25.116}, {"id": "act08", "label": "08 · WHEN & HOW · PATTERNS", "title": "A timeline and a map.", "start": 177.86, "speech_start": 178.76, "speech_end": 207.512, "end": 208.712, "duration": 30.852}, {"id": "act09", "label": "09 · AI IN THE ARCHIVE", "title": "AI drafts, a person confirms.", "start": 208.712, "speech_start": 209.612, "speech_end": 230.78, "end": 231.98, "duration": 23.268}, {"id": "act10", "label": "10 · THE NEXT READER", "title": "Hello, Lou.", "start": 231.98, "speech_start": 233.18, "speech_end": 256.244, "end": 259.744, "duration": 27.764}], "captions": [{"start": 1.6, "end": 3.218, "text": "On December 8th, 2026,"}, {"start": 3.218, "end": 6.151, "text": "Theo Armour and archivist Juliet Roth opened a drawer in a"}, {"start": 6.151, "end": 9.641, "text": "storage unit and found a paper boat less than an inch long."}, {"start": 9.641, "end": 13.838, "text": "Seeing it brought back a contest: who could fold the smallest boat?"}, {"start": 13.838, "end": 15.962, "text": "Theo thought this one might have won,"}, {"start": 15.962, "end": 18.692, "text": "though his journal leaves the maker unnamed."}, {"start": 18.692, "end": 21.12, "text": "Keep enough of an ordinary life for someone else"}, {"start": 21.12, "end": 23.8, "text": "to ask a question you never thought to ask."}, {"start": 26.2, "end": 30.121, "text": "We stand at the crux between an analog past and a digital future."}, {"start": 30.121, "end": 34.617, "text": "In Theo's book, everybody is notable: from an ambassador and a prince,"}, {"start": 34.617, "end": 37.492, "text": "to the neighbors behind every apartment door."}, {"start": 37.492, "end": 41.674, "text": "Save the drawings, the software, and a turn at the controls."}, {"start": 41.674, "end": 46.17, "text": "Look twice at every original, and keep the doubt: when a journal says,"}, {"start": 46.17, "end": 48.784, "text": "if I recall correctly, keep the if."}, {"start": 51.184, "end": 54.912, "text": "How do you build a family archive that outlasts its maker?"}, {"start": 54.912, "end": 56.612, "text": "Follow three leaders."}, {"start": 56.612, "end": 58.476, "text": "Picture a baseball game."}, {"start": 58.476, "end": 60.504, "text": "GitHub is the teams and players,"}, {"start": 60.504, "end": 63.684, "text": "providing the tools so the archive stays viable."}, {"start": 63.684, "end": 66.37, "text": "Wikipedia is the grounds crew and the crowd,"}, {"start": 66.37, "end": 69.55, "text": "providing the knowledge so it stays informative."}, {"start": 69.55, "end": 73.936, "text": "And W3C is the umpires, providing the rules so anyone can use it."}, {"start": 76.036, "end": 80.845, "text": "GitHub versions every change to the text with a dated history, built on Git,"}, {"start": 80.845, "end": 84.816, "text": "the collaborative system behind twenty billion Linux devices."}, {"start": 84.816, "end": 89.513, "text": "Wikipedia brings twenty-five years of verifiability: click any statement,"}, {"start": 89.513, "end": 91.023, "text": "reach the source."}, {"start": 91.023, "end": 94.994, "text": "And W3C's open standards ensure every file opens in free software,"}, {"start": 94.994, "end": 98.069, "text": "with alt text, for anyone on any device."}, {"start": 98.069, "end": 103.214, "text": "Together they are free, open, accessible, inclusive, collaborative,"}, {"start": 103.214, "end": 104.668, "text": "and transparent."}, {"start": 106.868, "end": 109.484, "text": "You don't have to invent a system alone."}, {"start": 109.484, "end": 114.035, "text": "Grade your setup once a year against the NDSA Levels of Digital Preservation."}, {"start": 114.035, "end": 116.702, "text": "Look up formats in the free DPC Handbook."}, {"start": 116.702, "end": 119.213, "text": "And follow the Society of American Archivists on"}, {"start": 119.213, "end": 122.09, "text": "caring for originals and planning a donation."}, {"start": 122.09, "end": 125.7, "text": "Even the big museums use GitHub for their software and catalogs,"}, {"start": 125.7, "end": 128.42, "text": "while keeping their collections elsewhere."}, {"start": 130.52, "end": 135.301, "text": "No serious archive trusts a single building, company, or technology."}, {"start": 135.301, "end": 141.711, "text": "From the Library of Congress to the Arctic World Archive buried in Svalbard permafrost on five-hundred-year film,"}, {"start": 141.711, "end": 145.948, "text": "they all follow three rules: many copies, in different places,"}, {"start": 145.948, "end": 147.524, "text": "on different media."}, {"start": 147.524, "end": 151.544, "text": "Librarians call it LOCKSS: Lots Of Copies Keep Stuff Safe."}, {"start": 153.644, "end": 157.247, "text": "So where can a family archive live so descendants pay nothing,"}, {"start": 157.247, "end": 159.344, "text": "with no domain name to renew?"}, {"start": 159.344, "end": 163.754, "text": "GitHub Pages is the free front door, holding the website and index."}, {"start": 163.754, "end": 168.379, "text": "The heavy scans, audio, and video live across three independent homes:"}, {"start": 168.379, "end": 173.756, "text": "the Internet Archive, CERN's Zenodo with permanent DOIs, and Permanent.org,"}, {"start": 173.756, "end": 176.66, "text": "paid once, with a named legacy steward."}, {"start": 178.76, "end": 181.231, "text": "Preservation isn't a one-time job."}, {"start": 181.231, "end": 184.993, "text": "Start now, while the people who remember are still here:"}, {"start": 184.993, "end": 189.598, "text": "an origami boat is just paper until someone tells you about the contest."}, {"start": 189.598, "end": 193.866, "text": "Organize by family tree, one folder per person with a README."}, {"start": 193.866, "end": 199.032, "text": "Keep three layers apart: the index, the articles, and the sources."}, {"start": 199.032, "end": 204.143, "text": "Use plain formats like Markdown, TIFF, JPEG, PDF/A, CSV, WAV,"}, {"start": 204.143, "end": 207.512, "text": "and MP4 that will still open fifty years from now."}, {"start": 209.612, "end": 213.175, "text": "And one helper follows all three leaders' rules: AI."}, {"start": 213.175, "end": 216.319, "text": "AI makes transcribing handwriting, tagging photos,"}, {"start": 216.319, "end": 220.615, "text": "and searching by meaning cheap, so verifying becomes the real work."}, {"start": 220.615, "end": 222.397, "text": "Never alter an original."}, {"start": 222.397, "end": 226.85, "text": "Label everything machine-made, and write down your wishes on chatbots."}, {"start": 226.85, "end": 230.78, "text": "Remember the house rule: AI drafts, a person confirms."}, {"start": 233.18, "end": 236.699, "text": "Give away the method, including the mistakes and what they cost,"}, {"start": 236.699, "end": 239.6, "text": "so a family with one shoebox can borrow what works."}, {"start": 239.6, "end": 243.166, "text": "In November 2026, Theo wrote a greeting to his granddaughter Lou,"}, {"start": 243.166, "end": 246.02, "text": "and on the same page to a historian of the future."}, {"start": 246.02, "end": 249.158, "text": "Both are entitled to open the drawer, read the evidence,"}, {"start": 249.158, "end": 251.251, "text": "and disagree with the storyteller."}, {"start": 251.251, "end": 254.437, "text": "If you have a scrap of paper handy..."}, {"start": 254.437, "end": 256.244, "text": "can you make a smaller boat?"}]};
+const ACTS = TIMELINE.acts;
+const CAPTIONS = TIMELINE.captions;
+const TOTAL_DUR = TIMELINE.total_duration;
+
+const IS_RENDER = new URLSearchParams(location.search).get('render') === '1';
+if (IS_RENDER) document.body.classList.add('render-mode');
+
+const W = 1920, H = 1080;
+const TAU = Math.PI * 2;
+const canvas = document.getElementById('filmCanvas');
+const ctx = canvas.getContext('2d', { alpha: false });
+
+// ---------- Palette & Typography ----------
+const PAL = {
+  sea: '#091e2b',
+  seaDeep: '#06141e',
+  paper: '#fff2d8',
+  ink: '#e0e6de',
+  muted: '#aec1c3',
+  gold: '#ffb088',
+  board: '#0f3327',
+  boardDeep: '#0a261d',
+  panel: '#164234',
+  line: '#2f6351',
+  grass: '#1f5a40',
+  clay: '#a8643a',
+  chalk: '#f3efe2',
+  chalkDim: '#b7c8bb',
+  github: '#f39a62',
+  wiki: '#f2cc55',
+  w3c: '#8fcdf0',
+  slate: '#0b222c',
+  slateCard: '#112f3c',
+  slateLine: '#274d5c',
+};
+const F_SERIF = 'Georgia, "Times New Roman", serif';
+const F_MONO = '"Cascadia Mono", Consolas, Menlo, monospace';
+const F_SANS = '"Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+
+// ---------- Easing & Math ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (t, a, b) => clamp((t - a) / Math.max(0.0001, b - a), 0, 1);
+const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeInOut = t => {
+  t = clamp(t);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+};
+const easeBack = t => {
+  t = clamp(t);
+  const c1 = 1.4, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+
+// ---------- Drawing Primitives ----------
+function line(c, x1, y1, x2, y2, color, width = 1) {
+  c.strokeStyle = color;
+  c.lineWidth = width;
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.lineTo(x2, y2);
+  c.stroke();
+}
+
+function circle(c, x, y, r, color, fill = false, lw = 1) {
+  c.beginPath();
+  c.arc(x, y, r, 0, TAU);
+  if (fill) { c.fillStyle = color; c.fill(); }
+  else { c.strokeStyle = color; c.lineWidth = lw; c.stroke(); }
+}
+
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y);
+  c.quadraticCurveTo(x + w, y, x + w, y + r);
+  c.lineTo(x + w, y + h - r);
+  c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  c.lineTo(x + r, y + h);
+  c.quadraticCurveTo(x, y + h, x, y + h - r);
+  c.lineTo(x, y + r);
+  c.quadraticCurveTo(x, y, x + r, y);
+  c.closePath();
+}
+
+function wrapText(c, text, x, y, maxW, lineH, maxLines = 10) {
+  const words = text.split(/\s+/);
+  let cur = '';
+  let cy = y;
+  let count = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = cur ? cur + ' ' + words[i] : words[i];
+    if (c.measureText(test).width > maxW && cur) {
+      c.fillText(cur, x, cy);
+      cy += lineH;
+      cur = words[i];
+      count++;
+      if (count >= maxLines - 1) break;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) c.fillText(cur, x, cy);
+  return cy + lineH;
+}
+
+function drawEyebrow(c, text, x, y, color = PAL.gold, alpha = 1) {
+  c.save();
+  c.globalAlpha *= alpha;
+  line(c, x, y - 5, x + 44, y - 5, color, 2);
+  c.fillStyle = color;
+  c.font = `700 17px ${F_MONO}`;
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillText(text.toUpperCase(), x + 58, y);
+  c.restore();
+}
+
+// ---------- Cached Bay Scenery (faithful to manifesto.html) ----------
+function makeRNG(seed) {
+  let s = seed;
+  return () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+}
+
+function drawFourStar(c, x, y, size, alpha = 1) {
+  c.save();
+  c.globalAlpha *= alpha;
+  const glow = '#ffedc9';
+  line(c, x - size, y, x + size, y, glow, 1.2);
+  line(c, x, y - size * 1.5, x, y + size * 1.5, glow, 1.2);
+  circle(c, x, y, size / 3.8, glow, true);
+  c.restore();
+}
+
+function buildBayCache(sunX, sunY, sunR, color, seed, mode = 'normal') {
+  const sc = document.createElement('canvas');
+  sc.width = 960;
+  sc.height = 800;
+  const sky = sc.getContext('2d');
+  const rng = makeRNG(seed);
+
+  sky.fillStyle = PAL.sea;
+  sky.fillRect(0, 0, 960, 800);
+
+  const halo = sky.createRadialGradient(sunX, sunY, 0, sunX, sunY, 500);
+  halo.addColorStop(0, color + '66');
+  halo.addColorStop(0.56, '#3356657a');
+  halo.addColorStop(1, PAL.sea);
+  sky.fillStyle = halo;
+  sky.fillRect(0, 0, 960, 800);
+
+  for (let i = 0; i < 280; i++) {
+    circle(sky, rng() * 960, rng() * 440, rng() * 1.35, '#fff1cd89', true);
+  }
+  for (const gap of [14, 22, 82, 152]) {
+    circle(sky, sunX, sunY, sunR + gap, '#ffd8a740', false, 1.1);
+  }
+  for (let i = 0; i < 120; i++) {
+    const a = TAU * i / 120;
+    const tick = i % 5 ? 4 : 12;
+    line(sky,
+      sunX + Math.cos(a) * (sunR + 22), sunY + Math.sin(a) * (sunR + 22),
+      sunX + Math.cos(a) * (sunR + 22 + tick), sunY + Math.sin(a) * (sunR + 22 + tick),
+      '#ffdbac68', 1.1
+    );
+  }
+  const sun = sky.createLinearGradient(0, sunY - sunR, 0, sunY + sunR);
+  sun.addColorStop(0, '#ffe4ae');
+  sun.addColorStop(0.45, color);
+  sun.addColorStop(1, color + '72');
+  circle(sky, sunX, sunY, sunR, sun, true);
+
+  sky.save();
+  sky.clip();
+  for (let dy = -sunR; dy < sunR; dy += 4.8) {
+    line(sky, sunX - sunR, sunY + dy, sunX + sunR, sunY + dy, '#091e2b50', 0.4 + 3.2 * Math.pow((dy + sunR) / (2 * sunR), 3));
+  }
+  sky.restore();
+
+  if (mode === 'constellation') {
+    for (const [u, v] of [[190, 270], [250, 175], [375, 102], [520, 88], [705, 168], [775, 240]]) {
+      line(sky, u, v, 490, 472, '#ffe0a578', 1.2);
+      drawFourStar(sky, u, v, 7.5);
+    }
+  }
+  if (mode === 'grid') {
+    for (let i = 0; i < 960; i += 28) {
+      line(sky, i, 0, i, 800, '#8cdad830', 1);
+    }
+    for (let j = 0; j < 800; j += 28) {
+      line(sky, 0, j, 960, j, '#8cdad830', 1);
+    }
+  }
+
+  // Three receding hand-hatched ridges
+  for (let i = 0; i < 3; i++) {
+    const height = x => 382 + i * 26 + 32 * Math.sin(x / 110 + i) + 12 * Math.sin(x / 49 + i)
+      + 7 * Math.cos(x / 22) + 2.5 * Math.sin(x / 7) - 52 * Math.abs(x - 480) / 480;
+    sky.fillStyle = ['#415562', '#263f50', '#102e40'][i];
+    sky.beginPath();
+    sky.moveTo(0, 470);
+    for (let x = 0; x <= 960; x += 2) sky.lineTo(x, height(x) + rng() * 3.5);
+    sky.lineTo(960, 470);
+    sky.fill();
+    for (let x = 0; x < 960; x += 3.5) {
+      const y = height(x) + 5;
+      line(sky, x, y, x - 11, y + 5 + rng() * 30, '#ffe9b12a', 0.8);
+    }
+  }
+
+  // Water & glints
+  const water = sky.createLinearGradient(0, 456, 0, 740);
+  water.addColorStop(0, '#235065');
+  water.addColorStop(0.82, PAL.sea);
+  sky.fillStyle = water;
+  sky.fillRect(0, 456, 960, 344);
+  line(sky, 0, 456, 960, 456, '#ffe6b2c0', 1.2);
+
+  for (let i = 0; i < 1650; i++) {
+    const x = rng() * 960;
+    const depth = Math.pow(rng(), 1.7);
+    const y = 459 + depth * 285;
+    const glint = Math.abs(x - sunX) < rng() * (215 - depth * 150);
+    const ink = glint ? color : (rng() < 0.5 ? '#91c9cf' : '#011929');
+    sky.globalAlpha = (1 - depth) * (0.22 + rng() * 0.52);
+    line(sky, x, y, x + rng() * (82 * depth + 36), y, ink, 0.5 + rng() * 1.4);
+  }
+  sky.globalAlpha = 1;
+  for (let i = 0; i < 8; i++) {
+    sky.beginPath();
+    sky.ellipse(480, 545, 220 + i * 24, 30 + i * 8.5, 0, 0, TAU);
+    sky.lineWidth = 1.1;
+    sky.strokeStyle = '#95ccc95a';
+    sky.setLineDash([6 + rng() * 130, 8 + rng() * 150]);
+    sky.stroke();
+  }
+  sky.setLineDash([]);
+
+  // Subtle print grain
+  for (let i = 0; i < 18000; i++) {
+    sky.fillStyle = i % 2 ? '#fff2ca14' : '#07172122';
+    sky.fillRect(rng() * 960, rng() * 800, 1.2, 1.2);
+  }
+
+  // Radial vignette back into deep sea
+  const edge = sky.createRadialGradient(480, 400, 0, 480, 400, 490);
+  edge.addColorStop(0.58, '#091e2b00');
+  edge.addColorStop(1, PAL.sea);
+  sky.save();
+  sky.translate(0, 75);
+  sky.scale(1, 0.82);
+  sky.fillStyle = edge;
+  sky.fillRect(0, -100, 960, 1000);
+  sky.restore();
+
+  return sc;
+}
+
+const BAYS = {
+  drawer: buildBayCache(600, 290, 180, '#ff8965', 220, 'normal'),
+  family: buildBayCache(415, 248, 122, '#f7ce89', 221, 'constellation'),
+  cad:    buildBayCache(575, 305, 150, '#7fcfc8', 222, 'grid'),
+  finale: buildBayCache(535, 355, 215, '#ffbe79', 227, 'normal'),
+};
+
+// Exact 3D projected folded paper boat from manifesto.html
+function drawPaperBoat(c, cx, cy, scale, angle, wire = false) {
+  const sin = Math.sin(angle), cos = Math.cos(angle);
+  const project = ([x, y, z]) => [x * cos - z * sin, 0.33 * (x * sin + z * cos) - 0.944 * y];
+  const face = (points, light, shade) => {
+    const corners = points.map(project);
+    const [a, b] = corners[0], [u, v] = corners[2];
+    const paper = c.createLinearGradient(a, b, u, v);
+    paper.addColorStop(0, light);
+    paper.addColorStop(1, shade);
+    c.beginPath();
+    for (const [x, y] of corners) c.lineTo(x, y);
+    c.closePath();
+    c.fillStyle = wire ? '#10354794' : paper;
+    c.fill();
+    c.strokeStyle = wire ? '#aaffef' : '#fff6d48c';
+    c.lineWidth = wire ? 2.1 : 1.0;
+    c.stroke();
+    c.save();
+    c.clip();
+    if (wire) {
+      for (const [x, y] of corners) circle(c, x, y, 4.5, '#fff8c7', true);
+    } else {
+      for (let i = -360; i < 390; i += 3.5) line(c, i, -280, i - 110, 70, '#65422422', 0.7);
+    }
+    c.restore();
+  };
+
+  c.save();
+  c.translate(cx, cy);
+  c.scale(scale, scale);
+
+  const shadow = c.createRadialGradient(0, 0, 0, 0, 0, 224);
+  shadow.addColorStop(0, '#000b14cc');
+  shadow.addColorStop(1, '#00131400');
+  c.save();
+  c.scale(0.62 + 0.54 * Math.abs(cos), 0.23);
+  circle(c, 0, 0, 224, shadow, true);
+  c.restore();
+
+  const panels = [];
+  for (const end of [-1, 1]) {
+    for (const side of [-1, 1]) {
+      const tip = [end * 307, 151, 0], rim = [0, 89, side * 106];
+      const base = [end * 171, 0, 0], foot = [0, 0, side * 65];
+      const facing = end * sin * 0.34 + side * cos;
+      const bright = end * cos - side * sin < 0;
+      panels.push({ tip, rim, base, foot, facing, bright });
+    }
+  }
+  panels.sort((a, b) => a.facing - b.facing);
+  for (const { tip, rim, base, foot, facing } of panels) {
+    if (facing < 0.16) face([tip, rim, foot, base], '#e9c697', '#775544');
+  }
+  const peak = [0, 260, 0];
+  const folds = [[-175, 0, 0], [0, 0, 80], [175, 0, 0], [0, 0, -80]];
+  for (let i = 0; i < 4; i++) {
+    const p = folds[i], q = folds[(i + 1) % 4];
+    const side = (p[0] + q[0]) / 175 * sin * 0.46 + (p[2] + q[2]) / 80 * cos;
+    if (side < -0.10) continue;
+    const left = project(p)[0] + project(q)[0] < 0;
+    face([peak, p, q], left ? '#fffceb' : '#efd3ad', left ? '#f2d6ab' : '#ac7963');
+  }
+  for (const { tip, rim, base, foot, facing, bright } of panels) {
+    if (facing < 0.16) continue;
+    face([tip, rim, base], bright ? '#fffef1' : '#fff1cb', bright ? '#f8e3be' : '#d59873');
+    face([rim, foot, base], bright ? '#f3d3a6' : '#ecb68e', bright ? '#c98d6f' : '#a46252');
+  }
+  c.restore();
+}
+
+function drawAnimatedWaterSparkles(c, ox, oy, t, color) {
+  c.save();
+  for (let i = 0; i < 18; i++) {
+    const phase = (t * 0.65 + i * 0.37) % 1;
+    const alpha = Math.sin(phase * Math.PI) * 0.55;
+    const sx = ox + 300 + Math.sin(i * 4.7) * 230;
+    const sy = oy + 468 + ((i * 53) % 210);
+    const len = 18 + (i % 5) * 14;
+    c.globalAlpha *= alpha;
+    line(c, sx, sy, sx + len, sy, color, 1.5);
+    c.globalAlpha /= Math.max(alpha, 0.001);
+  }
+  // Twinkling stars
+  const stars = [[265, 198, 8], [340, 134, 4.5], [825, 130, 6], [150, 340, 5], [775, 272, 5.5]];
+  for (let i = 0; i < stars.length; i++) {
+    const [sx, sy, sz] = stars[i];
+    const tw = 0.55 + 0.45 * Math.sin(t * 2.1 + i * 1.4);
+    drawFourStar(c, ox + sx, oy + sy, sz * (0.85 + 0.2 * tw), tw);
+  }
+  c.restore();
+}
+
+// ---------- Blueprint Background Helper ----------
+function drawBlueprintBg(c, t, accent = PAL.gold) {
+  const g = c.createRadialGradient(960, 420, 60, 960, 540, 1180);
+  g.addColorStop(0, '#10313d');
+  g.addColorStop(1, '#07171f');
+  c.fillStyle = g;
+  c.fillRect(0, 0, W, H);
+
+  // Subtle architectural grid
+  c.strokeStyle = 'rgba(143, 205, 240, 0.055)';
+  c.lineWidth = 1;
+  c.beginPath();
+  for (let x = 0; x <= W; x += 64) { c.moveTo(x, 0); c.lineTo(x, H); }
+  for (let y = 0; y <= H; y += 64) { c.moveTo(0, y); c.lineTo(W, y); }
+  c.stroke();
+
+  // Subtle corner drafting marks
+  c.strokeStyle = accent + '40';
+  c.lineWidth = 1.5;
+  for (const [cx, cy, dx, dy] of [[44, 44, 1, 1], [W - 44, 44, -1, 1], [44, H - 44, 1, -1], [W - 44, H - 44, -1, -1]]) {
+    c.beginPath();
+    c.moveTo(cx + dx * 22, cy); c.lineTo(cx, cy); c.lineTo(cx, cy + dy * 22);
+    c.stroke();
+  }
+}
+
+// ---------- Scoreboard Background Helper ----------
+function drawScoreboardBg(c) {
+  c.fillStyle = PAL.board;
+  c.fillRect(0, 0, W, H);
+  // Subtle stadium vignette
+  const v = c.createRadialGradient(960, 500, 260, 960, 540, 1180);
+  v.addColorStop(0, 'rgba(31, 90, 64, 0.22)');
+  v.addColorStop(1, 'rgba(5, 19, 14, 0.55)');
+  c.fillStyle = v;
+  c.fillRect(0, 0, W, H);
+  // Crisp outer chalk border
+  c.strokeStyle = PAL.line;
+  c.lineWidth = 2;
+  c.strokeRect(48, 42, W - 96, H - 84);
+}
+
+// ---------- ACT 1: THE DRAWER (Who folded the boat?) ----------
+function renderAct1(c, lt, dur, t) {
+  c.fillStyle = PAL.sea;
+  c.fillRect(0, 0, W, H);
+
+  const bx = 910, by = 85;
+  c.save();
+  c.globalAlpha *= easeOut(norm(lt, 0, 1.4));
+  c.drawImage(BAYS.drawer, bx, by);
+  drawAnimatedWaterSparkles(c, bx, by, t, '#ff8965');
+  const bob = Math.sin(t * 1.3) * 5;
+  const ang = -0.35 + lt * 0.14;
+  drawPaperBoat(c, bx + 480, by + 545 + bob, 1.12, ang, false);
+  c.restore();
+
+  // Left editorial typography
+  const a0 = easeOut(norm(lt, 0.3, 1.4));
+  drawEyebrow(c, 'Theo Armour Collection  ·  01 / The Drawer', 120, 140, PAL.gold, a0);
+
+  const a1 = easeOut(norm(lt, 0.7, 2.0));
+  c.save();
+  c.globalAlpha *= a1;
+  c.fillStyle = PAL.paper;
+  c.font = `400 112px ${F_SERIF}`;
+  c.fillText('Toward an', 116, 275 + (1 - a1) * 26);
+  c.fillStyle = PAL.gold;
+  c.font = `italic 400 112px ${F_SERIF}`;
+  c.fillText('Archive', 116, 385 + (1 - a1) * 26);
+  c.restore();
+
+  // Divider + Manifesto Subtitle
+  const a2 = easeOut(norm(lt, 2.2, 3.6));
+  c.save();
+  c.globalAlpha *= a2;
+  line(c, 120, 435, 120 + 620 * a2, 435, 'rgba(174, 193, 195, 0.32)', 1.5);
+  c.fillStyle = PAL.paper;
+  c.font = `400 44px ${F_SERIF}`;
+  c.fillText('Who folded the boat?', 120, 505);
+
+  c.fillStyle = PAL.muted;
+  c.font = `400 25px ${F_SERIF}`;
+  wrapText(c, 'December 8, 2026 · A storage unit drawer held a folded paper boat less than an inch long — a relic of a family contest whose winner went unnamed.', 120, 560, 720, 38);
+  c.restore();
+
+  // Key thesis card fades in near second half
+  const a3 = easeOut(norm(lt, 13.5, 15.2));
+  if (a3 > 0) {
+    c.save();
+    c.globalAlpha *= a3;
+    const cy = 720 + (1 - a3) * 20;
+    roundRect(c, 120, cy, 740, 146, 10);
+    c.fillStyle = 'rgba(255, 242, 216, 0.06)';
+    c.fill();
+    line(c, 120, cy + 12, 120, cy + 134, PAL.gold, 4);
+    c.fillStyle = PAL.paper;
+    c.font = `italic 400 28px ${F_SERIF}`;
+    wrapText(c, '“Keep enough of an ordinary life for someone else to ask a question you never thought to ask.”', 148, cy + 56, 685, 42);
+    c.restore();
+  }
+}
+
+// ---------- ACT 2: WHY · THE MANIFESTO ----------
+function renderAct2(c, lt, dur, t) {
+  c.fillStyle = PAL.sea;
+  c.fillRect(0, 0, W, H);
+
+  const p = lt / dur;
+  // Smooth blend between constellation bay (beat 1) and AutoCAD wireframe grid (beat 2)
+  const cadMix = easeInOut(norm(p, 0.36, 0.48));
+  const bx = 910, by = 85;
+
+  c.save();
+  c.globalAlpha *= (1 - cadMix);
+  c.drawImage(BAYS.family, bx, by);
+  c.restore();
+
+  c.save();
+  c.globalAlpha *= cadMix;
+  c.drawImage(BAYS.cad, bx, by);
+  c.restore();
+
+  drawAnimatedWaterSparkles(c, bx, by, t, cadMix > 0.5 ? '#7fcfc8' : '#f7ce89');
+
+  // Boat smoothly turns; morphs to CAD wireframe in middle beat
+  const bob = Math.sin(t * 1.4) * 5;
+  const ang = 0.45 + lt * 0.24;
+  const isWire = p >= 0.42 && p <= 0.74;
+  drawPaperBoat(c, bx + 480, by + 545 + bob, 1.08, ang, isWire);
+
+  // Beat label on right canvas
+  const rightTag = p < 0.42 ? 'CONSTELLATION · FAMILY TREE & NEIGHBORS' : (p <= 0.74 ? 'AUTOCAD WIREFRAME · LET IT RUN' : 'LOOK TWICE · KEEP THE DOUBT');
+  c.save();
+  c.fillStyle = isWire ? '#aaffef' : PAL.muted;
+  c.font = `600 14px ${F_MONO}`;
+  c.textAlign = 'center';
+  c.fillText(rightTag, bx + 480, by + 765);
+  c.restore();
+
+  // Left editorial column: 4 manifesto pillars animating in sequence
+  drawEyebrow(c, '02 / Why · The Manifesto', 120, 120, PAL.gold, easeOut(norm(lt, 0, 0.9)));
+
+  c.save();
+  const ah = easeOut(norm(lt, 0.2, 1.2));
+  c.globalAlpha *= ah;
+  c.fillStyle = PAL.paper;
+  c.font = `400 64px ${F_SERIF}`;
+  c.fillText('Between an analog past', 118, 206);
+  c.fillStyle = PAL.gold;
+  c.font = `italic 400 64px ${F_SERIF}`;
+  c.fillText('and a digital future.', 118, 276);
+  c.restore();
+
+  const pillars = [
+    { at: 2.8,  num: '02', head: 'Everybody is notable.', accent: '#f7ce89', desc: 'Ambassador, prince, and every neighbor behind an apartment door. Let a name lead to a letter.' },
+    { at: 10.2, num: '03', head: 'Let it run.', accent: '#7fcfc8', desc: 'Save the drawings, the code, instructions, and a recording. Give the next person a turn at the controls.' },
+    { at: 15.8, num: '04', head: 'Look twice.', accent: '#ffad70', desc: 'Ask an archivist what the original reveals; ask the owner what comes to mind. Check copies first.' },
+    { at: 18.8, num: '05', head: 'Keep the doubt (IIRC).', accent: '#e5ddbf', desc: 'A tidy summary loses the “if.” Keep the words, date, and source — make room for both accounts.' },
+  ];
+
+  pillars.forEach((item, idx) => {
+    const a = easeOut(norm(lt, item.at, item.at + 1.1));
+    if (a <= 0) return;
+    const isActive = (idx < pillars.length - 1) ? (lt >= item.at && lt < pillars[idx + 1].at) : (lt >= item.at);
+    const y = 330 + idx * 142;
+    c.save();
+    c.globalAlpha *= a;
+    roundRect(c, 120, y + (1 - a) * 18, 760, 124, 10);
+    c.fillStyle = isActive ? 'rgba(255, 242, 216, 0.095)' : 'rgba(255, 242, 216, 0.04)';
+    c.fill();
+    c.strokeStyle = isActive ? item.accent + 'aa' : 'rgba(174, 193, 195, 0.16)';
+    c.lineWidth = isActive ? 2 : 1;
+    c.stroke();
+
+    c.fillStyle = item.accent;
+    c.font = `700 18px ${F_MONO}`;
+    c.fillText(item.num, 146, y + 40);
+    c.fillStyle = PAL.paper;
+    c.font = `400 30px ${F_SERIF}`;
+    c.fillText(item.head, 196, y + 42);
+    c.fillStyle = PAL.muted;
+    c.font = `400 20px ${F_SANS}`;
+    wrapText(c, item.desc, 196, y + 76, 655, 27);
+    c.restore();
+  });
+}
+
+// ---------- ACT 3: GUIDING PRINCIPLES · THE BALLPARK ----------
+function drawBallpark(c, ox, oy, sc, lt, t) {
+  c.save();
+  c.translate(ox, oy);
+  c.scale(sc, sc);
+
+  const pField = easeOut(norm(lt, 2.5, 5.2));
+  const pGit   = easeOut(norm(lt, 6.2, 8.2));
+  const pWiki  = easeOut(norm(lt, 11.8, 13.8));
+  const pW3C   = easeOut(norm(lt, 17.5, 19.5));
+
+  // Stands arc (Wikipedia)
+  if (pWiki > 0) {
+    c.save();
+    c.globalAlpha *= pWiki;
+    c.beginPath();
+    c.arc(280, 380, 350, -Math.PI * 0.75, -Math.PI * 0.25);
+    c.arc(280, 380, 300, -Math.PI * 0.25, -Math.PI * 0.75, true);
+    c.closePath();
+    c.fillStyle = PAL.boardDeep;
+    c.fill();
+    c.strokeStyle = PAL.line;
+    c.lineWidth = 2;
+    c.stroke();
+
+    // Stadium crowd golden dots along 3 curved rows
+    const radii = [313, 325, 337];
+    for (let ri = 0; ri < radii.length; ri++) {
+      const r = radii[ri];
+      const dots = 38;
+      for (let di = 0; di <= dots; di++) {
+        const frac = di / dots;
+        if (frac > pWiki * 1.1) continue;
+        const a = lerp(-Math.PI * 0.74, -Math.PI * 0.26, frac);
+        const shimmer = 0.65 + 0.35 * Math.sin(t * 4.5 + di * 0.9 + ri * 1.7);
+        circle(c, 280 + Math.cos(a) * r, 380 + Math.sin(a) * r, 2.8, PAL.wiki, true);
+        if (shimmer > 0.92) {
+          circle(c, 280 + Math.cos(a) * r, 380 + Math.sin(a) * r, 5, 'rgba(242, 204, 85, 0.35)', true);
+        }
+      }
+    }
+    // Label above stands
+    c.fillStyle = PAL.wiki;
+    c.font = `700 15px ${F_MONO}`;
+    c.textAlign = 'center';
+    c.fillText('WIKIPEDIA · THE GROUNDS CREW & CROWD', 280, 14);
+    c.restore();
+  }
+
+  // Field grass wedge
+  if (pField > 0) {
+    c.save();
+    c.globalAlpha *= pField;
+    c.beginPath();
+    c.moveTo(280, 380);
+    c.arc(280, 380, 300, -Math.PI * 0.75, -Math.PI * 0.25);
+    c.closePath();
+    c.fillStyle = PAL.grass;
+    c.fill();
+
+    // Clay infield diamond
+    c.beginPath();
+    c.moveTo(280, 380); c.lineTo(365, 295); c.lineTo(280, 210); c.lineTo(195, 295); c.closePath();
+    c.fillStyle = PAL.clay;
+    c.fill();
+
+    // Inner grass diamond
+    c.beginPath();
+    c.moveTo(280, 352); c.lineTo(337, 295); c.lineTo(280, 238); c.lineTo(223, 295); c.closePath();
+    c.fillStyle = PAL.grass;
+    c.fill();
+
+    // Pitcher's mound
+    circle(c, 280, 295, 13, PAL.clay, true);
+
+    // Chalk foul lines (drawn outward)
+    const fl = easeOut(norm(lt, 3.0, 4.8));
+    line(c, 280, 380, lerp(280, 68, fl), lerp(380, 168, fl), PAL.chalk, 2.2);
+    line(c, 280, 380, lerp(280, 492, fl), lerp(380, 168, fl), PAL.chalk, 2.2);
+
+    // Bases & home plate
+    c.fillStyle = PAL.chalk;
+    for (const [bx, by] of [[365, 295], [280, 210], [195, 295]]) {
+      c.save();
+      c.translate(bx, by);
+      c.rotate(Math.PI / 4);
+      c.fillRect(-6, -6, 12, 12);
+      c.restore();
+    }
+    c.beginPath();
+    c.moveTo(273, 372); c.lineTo(287, 372); c.lineTo(287, 379); c.lineTo(280, 386); c.lineTo(273, 379);
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  // GitHub: 9 players
+  if (pGit > 0) {
+    const players = [
+      [280, 295], [280, 362], [374, 274], [326, 236], [234, 236],
+      [186, 274], [150, 192], [280, 112], [410, 192]
+    ];
+    players.forEach(([px, py], i) => {
+      const sp = easeBack(norm(lt, 6.2 + i * 0.14, 6.8 + i * 0.14));
+      if (sp <= 0) return;
+      const pulse = 1 + 0.25 * Math.sin(t * 3.5 + i);
+      circle(c, px, py, 10.5 * pulse, 'rgba(243, 154, 98, 0.26)', true);
+      circle(c, px, py, 7.2 * sp, PAL.github, true);
+      circle(c, px, py, 7.2 * sp, PAL.boardDeep, false, 2);
+    });
+    c.save();
+    c.globalAlpha *= pGit;
+    c.textAlign = 'center';
+    c.fillStyle = PAL.github;
+    c.font = `800 24px ${F_MONO}`;
+    c.fillText('GITHUB', 280, 154);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 13px ${F_MONO}`;
+    c.fillText('the teams and players', 280, 173);
+    c.restore();
+  }
+
+  // W3C: 3 umpires
+  if (pW3C > 0) {
+    const umps = [[273, 394], [387, 311], [159, 311]];
+    umps.forEach(([ux, uy], i) => {
+      const su = easeBack(norm(lt, 17.5 + i * 0.22, 18.2 + i * 0.22));
+      if (su <= 0) return;
+      c.save();
+      c.translate(ux + 7, uy + 7);
+      c.scale(su, su);
+      c.fillStyle = 'rgba(143, 205, 240, 0.28)';
+      c.fillRect(-11, -11, 22, 22);
+      c.fillStyle = PAL.w3c;
+      c.fillRect(-7, -7, 14, 14);
+      c.strokeStyle = PAL.boardDeep;
+      c.lineWidth = 2;
+      c.strokeRect(-7, -7, 14, 14);
+      c.restore();
+    });
+    c.save();
+    c.globalAlpha *= pW3C;
+    c.textAlign = 'center';
+    c.fillStyle = PAL.w3c;
+    c.font = `800 24px ${F_MONO}`;
+    c.fillText('W3C', 280, 434);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 13px ${F_MONO}`;
+    c.fillText('the umpires', 280, 452);
+    c.restore();
+  }
+
+  c.restore();
+}
+
+function renderAct3(c, lt, dur, t) {
+  drawScoreboardBg(c);
+
+  // Header
+  drawEyebrow(c, '03 / Guiding Principles · If this were a baseball game', 110, 108, PAL.chalkDim, easeOut(norm(lt, 0, 0.8)));
+
+  const ah = easeOut(norm(lt, 0.3, 1.3));
+  c.save();
+  c.globalAlpha *= ah;
+  c.fillStyle = PAL.chalk;
+  c.font = `800 84px ${F_MONO}`;
+  c.fillText('FOLLOW THE LEADERS', 108, 198);
+  line(c, 110, 222, 1810, 222, PAL.chalk, 2.5);
+  c.restore();
+
+  // Left: animated ballpark SVG-equivalent
+  drawBallpark(c, 118, 266, 1.32, lt, t);
+
+  // Right: scoreboard linescore & tagline
+  const rx = 930;
+  c.save();
+  const aSide = easeOut(norm(lt, 2.2, 3.6));
+  c.globalAlpha *= aSide;
+  c.fillStyle = PAL.chalkDim;
+  c.font = `700 16px ${F_MONO}`;
+  c.fillText('THREE LEADERS · ONE GAME', rx, 294);
+  c.fillStyle = PAL.chalk;
+  c.font = `800 44px ${F_MONO}`;
+  wrapText(c, 'The game is the archive.', rx, 352, 840, 54);
+  c.restore();
+
+  // Linescore table
+  const ty = 408;
+  const cols = [0, 210, 415, 685, 865];
+  const headers = ['LEADER', 'PROVIDES', 'IN THE GAME', 'ARCHIVE IS'];
+  const rows = [
+    { at: 6.4,  color: PAL.github, vals: ['GITHUB', 'The tools', 'Teams & players', 'VIABLE'] },
+    { at: 12.0, color: PAL.wiki,   vals: ['WIKIPEDIA', 'The knowledge', 'Grounds & crowd', 'INFORMATIVE'] },
+    { at: 17.6, color: PAL.w3c,    vals: ['W3C', 'The rules', 'Umpires', 'USABLE'] },
+  ];
+
+  const aTbl = easeOut(norm(lt, 4.2, 5.4));
+  if (aTbl > 0) {
+    c.save();
+    c.globalAlpha *= aTbl;
+    c.fillStyle = PAL.boardDeep;
+    c.fillRect(rx, ty, 865, 316);
+    c.strokeStyle = PAL.line;
+    c.lineWidth = 2.5;
+    c.strokeRect(rx, ty, 865, 316);
+    // Header row
+    c.fillStyle = PAL.panel;
+    c.fillRect(rx + 2, ty + 2, 861, 56);
+    c.fillStyle = PAL.chalkDim;
+    c.font = `700 15px ${F_MONO}`;
+    headers.forEach((h, i) => c.fillText(h, rx + cols[i] + 18, ty + 36));
+    c.restore();
+
+    rows.forEach((row, ri) => {
+      const ar = easeOut(norm(lt, row.at, row.at + 1.0));
+      if (ar <= 0) return;
+      const ry = ty + 58 + ri * 86;
+      c.save();
+      c.globalAlpha *= ar;
+      line(c, rx, ry, rx + 865, ry, PAL.line, 1.5);
+      // Highlight bar on left edge
+      c.fillStyle = row.color;
+      c.fillRect(rx + 2, ry + 2, 8, 82);
+      // Cells
+      c.font = `800 24px ${F_MONO}`;
+      c.fillStyle = row.color;
+      c.fillText(row.vals[0], rx + cols[0] + 24, ry + 52);
+
+      c.font = `400 20px ${F_MONO}`;
+      c.fillStyle = PAL.chalk;
+      c.fillText(row.vals[1], rx + cols[1] + 18, ry + 52);
+      c.fillText(row.vals[2], rx + cols[2] + 18, ry + 52);
+
+      c.font = `800 22px ${F_MONO}`;
+      c.fillStyle = PAL.chalk;
+      c.fillText(row.vals[3], rx + cols[3] + 18, ry + 52);
+      c.restore();
+    });
+  }
+
+  // Bottom quote
+  const aq = easeOut(norm(lt, 20.0, 21.6));
+  if (aq > 0) {
+    c.save();
+    c.globalAlpha *= aq;
+    line(c, rx, 766, rx, 868, PAL.chalk, 5);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 24px ${F_MONO}`;
+    wrapText(c, 'Because of W3C, anybody can access the knowledge on Wikipedia and use the tools on GitHub.', rx + 26, 804, 835, 36);
+    c.restore();
+  }
+}
+
+// ---------- ACT 4: THE THREE GIANTS ----------
+function renderAct4(c, lt, dur, t) {
+  drawScoreboardBg(c);
+  drawEyebrow(c, '04 / The Three Giants · Scoreboard Breakdown', 110, 102, PAL.chalkDim, easeOut(norm(lt, 0, 0.8)));
+
+  const cards = [
+    {
+      at: 0.5, name: 'GITHUB', motto: 'Standing on the shoulders of giants', color: PAL.github,
+      stats: [
+        { target: 225, fmt: v => `${Math.round(v)}M+`, label: 'people use GitHub worldwide' },
+        { target: 20,  fmt: v => `~${Math.round(v)}B`, label: 'active Linux devices powered by Git' },
+        { target: 60,  fmt: v => `${Math.round(v)} days`, label: 'between Linux kernel updates' },
+      ],
+      rule: 'Version the text, indexes, and website on GitHub. Keep large media on permanent hosts.',
+      check: 'Every change has a dated history on GitHub.',
+    },
+    {
+      at: 9.2, name: 'WIKIPEDIA', motto: 'Respect your elders', color: PAL.wiki,
+      stats: [
+        { target: 25,  fmt: v => `${Math.round(v)} yrs`, label: 'working with billions globally' },
+        { target: 3,   fmt: v => `2–${Math.max(2, Math.round(v))}B`, label: 'monthly visits worldwide' },
+        { target: 1,   fmt: () => 'Largest', label: 'single reference work in history' },
+      ],
+      rule: 'Cite your sources. Neutral voice in catalog notes; link every claim to its scan or document.',
+      check: 'Click any statement to reach the evidence behind it.',
+    },
+    {
+      at: 16.0, name: 'W3C', motto: 'Obey the rules of engagement', color: PAL.w3c,
+      stats: [
+        { target: 11000, fmt: v => `${Math.round(v).toLocaleString()}`, label: 'collaborators shaping open web rules' },
+        { target: 1,   fmt: () => 'Billions', label: 'of devices & networks communicating' },
+        { target: 1,   fmt: () => 'HTML', label: 'invented by Tim Berners-Lee, free & open' },
+      ],
+      rule: 'Use open formats (HTML, Markdown, PDF/A) and alt text. Readable with no special tools.',
+      check: 'Every file opens in free, standard software.',
+    },
+  ];
+
+  const cw = 544, gap = 34, sx = 110, sy = 132, ch = 640;
+  cards.forEach((card, idx) => {
+    const a = easeOut(norm(lt, card.at, card.at + 1.1));
+    if (a <= 0) return;
+    const x = sx + idx * (cw + gap);
+    const y = sy + (1 - a) * 34;
+
+    c.save();
+    c.globalAlpha *= a;
+    c.fillStyle = PAL.panel;
+    c.fillRect(x, y, cw, ch);
+    c.fillStyle = card.color;
+    c.fillRect(x, y, cw, 10);
+
+    c.font = `800 50px ${F_MONO}`;
+    c.fillText(card.name, x + 26, y + 66);
+    c.fillStyle = PAL.chalk;
+    c.font = `italic 400 18px ${F_SERIF}`;
+    c.fillText(card.motto, x + 26, y + 98);
+
+    // Counting stats
+    const sp = easeOut(norm(lt, card.at + 0.4, card.at + 2.2));
+    card.stats.forEach((st, si) => {
+      const ry = y + 122 + si * 74;
+      line(c, x + 26, ry, x + cw - 26, ry, PAL.line, 1.2);
+      c.fillStyle = card.color;
+      c.font = `800 30px ${F_MONO}`;
+      c.fillText(st.fmt(st.target * sp), x + 26, ry + 45);
+      c.fillStyle = PAL.chalkDim;
+      c.font = `400 16px ${F_SANS}`;
+      wrapText(c, st.label, x + 210, ry + 32, cw - 234, 21);
+    });
+    line(c, x + 26, y + 344, x + cw - 26, y + 344, PAL.line, 1.2);
+
+    // For the archive
+    c.fillStyle = card.color;
+    c.font = `700 13px ${F_MONO}`;
+    c.fillText('FOR THE ARCHIVE', x + 26, y + 378);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 19px ${F_SANS}`;
+    wrapText(c, card.rule, x + 26, y + 408, cw - 52, 27);
+
+    // How we'll know dashed box
+    const ky = y + 518;
+    c.fillStyle = PAL.boardDeep;
+    c.fillRect(x + 24, ky, cw - 48, 98);
+    c.setLineDash([6, 4]);
+    c.strokeStyle = card.color;
+    c.lineWidth = 1.6;
+    c.strokeRect(x + 24, ky, cw - 48, 98);
+    c.setLineDash([]);
+    c.fillStyle = card.color;
+    c.font = `700 12px ${F_MONO}`;
+    c.fillText("HOW WE'LL KNOW", x + 38, ky + 26);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 17px ${F_SANS}`;
+    wrapText(c, card.check, x + 38, ky + 52, cw - 76, 23);
+
+    c.restore();
+  });
+
+  // Shared 6 chalk tiles along bottom
+  const shared = ['FREE', 'OPEN', 'ACCESSIBLE', 'INCLUSIVE', 'COLLABORATIVE', 'TRANSPARENT'];
+  const tw = (1700 - 5 * 14) / 6;
+  shared.forEach((word, i) => {
+    const a = easeBack(norm(lt, 22.8 + i * 0.36, 23.35 + i * 0.36));
+    if (a <= 0) return;
+    const x = 110 + i * (tw + 14);
+    const y = 804;
+    c.save();
+    c.translate(x + tw / 2, y + 38);
+    c.scale(a, a);
+    c.fillStyle = PAL.chalk;
+    c.fillRect(-tw / 2, -36, tw, 72);
+    c.fillStyle = PAL.boardDeep;
+    c.font = `800 22px ${F_MONO}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(word, 0, 2);
+    c.restore();
+  });
+}
+
+// ---------- ACT 5: WHO · PROFESSIONAL ALLIES ----------
+function renderAct5(c, lt, dur, t) {
+  drawBlueprintBg(c, t, PAL.w3c);
+  drawEyebrow(c, '05 / Who · Professional Archiving Allies', 110, 108, PAL.gold, easeOut(norm(lt, 0, 0.8)));
+
+  c.save();
+  const ah = easeOut(norm(lt, 0.2, 1.1));
+  c.globalAlpha *= ah;
+  c.fillStyle = PAL.paper;
+  c.font = `400 66px ${F_SERIF}`;
+  c.fillText('Stand on the shoulders of giants.', 110, 188);
+  c.restore();
+
+  const guides = [
+    {
+      at: 2.2, tag: 'GRADE YOUR SETUP', title: 'NDSA Levels of Digital Preservation',
+      accent: PAL.github,
+      body: 'A one-page checklist in four progressive levels — from knowing what you have to doing everything right. Review once a year.',
+      meter: true,
+    },
+    {
+      at: 7.4, tag: 'PRACTICAL REFERENCE', title: 'DPC Digital Preservation Handbook',
+      accent: PAL.wiki,
+      body: 'Free, peer-reviewed guidance on choosing open file formats, running checksums, and keeping digital files readable over decades.',
+      badge: 'FREE · PEER-REVIEWED · OPEN HANDBOOK',
+    },
+    {
+      at: 10.6, tag: 'ORIGINALS & DONATION', title: 'Society of American Archivists & AIC',
+      accent: PAL.w3c,
+      body: 'Plain-language public guides on donating family records to a library or historical society, plus AIC conservators for fragile originals.',
+      badge: 'SAA PUBLIC GUIDES · AIC CONSERVATORS',
+    },
+  ];
+
+  const cw = 544, gap = 34;
+  guides.forEach((g, i) => {
+    const a = easeOut(norm(lt, g.at, g.at + 1.1));
+    if (a <= 0) return;
+    const x = 110 + i * (cw + gap);
+    const y = 242 + (1 - a) * 28;
+    c.save();
+    c.globalAlpha *= a;
+    roundRect(c, x, y, cw, 392, 12);
+    c.fillStyle = PAL.slateCard;
+    c.fill();
+    c.strokeStyle = g.accent + '66';
+    c.lineWidth = 1.8;
+    c.stroke();
+
+    c.fillStyle = g.accent;
+    c.fillRect(x, y, cw, 6);
+    c.font = `700 14px ${F_MONO}`;
+    c.fillText(g.tag, x + 28, y + 44);
+    c.fillStyle = PAL.paper;
+    c.font = `400 32px ${F_SERIF}`;
+    wrapText(c, g.title, x + 28, y + 90, cw - 56, 39);
+    c.fillStyle = PAL.muted;
+    c.font = `400 20px ${F_SANS}`;
+    wrapText(c, g.body, x + 28, y + 188, cw - 56, 30);
+
+    if (g.meter) {
+      // Animated 4-level NDSA progress bar
+      const lvl = Math.min(4, 1 + Math.floor(norm(lt, g.at + 1.0, g.at + 4.8) * 4));
+      for (let k = 0; k < 4; k++) {
+        const bx = x + 28 + k * 124;
+        const active = k < lvl;
+        roundRect(c, bx, y + 318, 112, 46, 6);
+        c.fillStyle = active ? g.accent : 'rgba(255,242,216,0.08)';
+        c.fill();
+        c.fillStyle = active ? '#07171f' : PAL.muted;
+        c.font = `700 16px ${F_MONO}`;
+        c.textAlign = 'center';
+        c.fillText(`LEVEL ${k + 1}`, bx + 56, y + 347);
+      }
+      c.textAlign = 'left';
+    } else {
+      roundRect(c, x + 28, y + 320, cw - 56, 44, 6);
+      c.fillStyle = 'rgba(255, 242, 216, 0.06)';
+      c.fill();
+      c.strokeStyle = g.accent + '55';
+      c.stroke();
+      c.fillStyle = g.accent;
+      c.font = `700 14px ${F_MONO}`;
+      c.textAlign = 'center';
+      c.fillText(g.badge, x + cw / 2, y + 348);
+      c.textAlign = 'left';
+    }
+    c.restore();
+  });
+
+  // Bottom strip: How major museums use GitHub
+  const am = easeOut(norm(lt, 15.8, 17.2));
+  if (am > 0) {
+    c.save();
+    c.globalAlpha *= am;
+    const by = 678 + (1 - am) * 24;
+    roundRect(c, 110, by, 1700, 206, 12);
+    c.fillStyle = 'rgba(15, 51, 39, 0.55)';
+    c.fill();
+    c.strokeStyle = PAL.line;
+    c.lineWidth = 2;
+    c.stroke();
+
+    c.fillStyle = PAL.gold;
+    c.font = `700 15px ${F_MONO}`;
+    c.fillText('HOW MAJOR ARCHIVES & MUSEUMS USE GITHUB', 146, by + 42);
+
+    c.fillStyle = PAL.paper;
+    c.font = `400 28px ${F_SERIF}`;
+    c.fillText('The Met · MoMA · Tate · Smithsonian · Library of Congress · Internet Archive', 146, by + 88);
+
+    // Split visual pill
+    roundRect(c, 146, by + 114, 760, 62, 8);
+    c.fillStyle = 'rgba(243, 154, 98, 0.16)';
+    c.fill();
+    c.strokeStyle = PAL.github;
+    c.stroke();
+    c.fillStyle = PAL.github;
+    c.font = `700 18px ${F_MONO}`;
+    c.fillText('ON GITHUB → Software, standards, open catalogs & READMEs', 170, by + 151);
+
+    roundRect(c, 930, by + 114, 844, 62, 8);
+    c.fillStyle = 'rgba(143, 205, 240, 0.14)';
+    c.fill();
+    c.strokeStyle = PAL.w3c;
+    c.stroke();
+    c.fillStyle = PAL.w3c;
+    c.font = `700 18px ${F_MONO}`;
+    c.fillText('ELSEWHERE → Large scans, photos, audio & video collections', 954, by + 151);
+    c.restore();
+  }
+}
+
+// ---------- ACT 6: WHAT · HOW BIG ARCHIVES KEEP THINGS SAFE ----------
+function renderAct6(c, lt, dur, t) {
+  drawBlueprintBg(c, t, PAL.gold);
+  drawEyebrow(c, '06 / What · How the Big Archives Keep Things Safe', 110, 108, PAL.gold, easeOut(norm(lt, 0, 0.8)));
+
+  c.save();
+  c.globalAlpha *= easeOut(norm(lt, 0.2, 1.1));
+  c.fillStyle = PAL.paper;
+  c.font = `400 66px ${F_SERIF}`;
+  c.fillText('Never trust a single building, company, or medium.', 110, 188);
+  c.restore();
+
+  // Three monumental rules
+  const rules = [
+    { at: 11.2, num: '01', title: 'MANY COPIES', accent: PAL.github, sub: 'Three or more independent copies so no single failure erases history.' },
+    { at: 13.0, num: '02', title: 'DIFFERENT PLACES', accent: PAL.wiki, sub: 'Spread across cities, countries, and organizations with separate funding.' },
+    { at: 14.8, num: '03', title: 'DIFFERENT MEDIA', accent: PAL.w3c, sub: 'Cloud, spinning disk, optical M-DISC, photographic film & acid-free paper.' },
+  ];
+
+  const pw = 544, gap = 34;
+  rules.forEach((r, i) => {
+    const a = easeOut(norm(lt, r.at, r.at + 1.0));
+    const baseA = Math.max(0.28, a); // Faint outline early, lights up when narrator speaks it!
+    const x = 110 + i * (pw + gap);
+    const y = 246;
+    c.save();
+    c.globalAlpha *= baseA;
+    roundRect(c, x, y, pw, 250, 12);
+    c.fillStyle = a > 0.1 ? PAL.slateCard : 'rgba(17, 47, 60, 0.45)';
+    c.fill();
+    c.strokeStyle = a > 0.1 ? r.accent : PAL.slateLine;
+    c.lineWidth = a > 0.1 ? 2.5 : 1;
+    c.stroke();
+
+    c.fillStyle = r.accent;
+    c.font = `800 54px ${F_MONO}`;
+    c.fillText(r.num, x + 30, y + 76);
+    c.fillStyle = PAL.paper;
+    c.font = `800 32px ${F_MONO}`;
+    c.fillText(r.title, x + 126, y + 72);
+    c.fillStyle = PAL.muted;
+    c.font = `400 22px ${F_SANS}`;
+    wrapText(c, r.sub, x + 30, y + 132, pw - 60, 32);
+    c.restore();
+  });
+
+  // Global institutions row
+  const vaults = [
+    { at: 3.4, name: 'Library of Congress', loc: 'Disk & tape · Culpeper, VA', icon: '🏛' },
+    { at: 4.8, name: 'Internet Archive', loc: 'Physical archive · Richmond, CA', icon: '📚' },
+    { at: 6.2, name: 'Arctic World Archive', loc: 'Svalbard permafrost · 500–2,000 yr film', icon: '❄' },
+    { at: 8.4, name: 'University Networks', loc: 'Stanford LOCKSS · CLOCKSS · APTrust', icon: '🌐' },
+    { at: 9.8, name: 'Family Equivalent', loc: 'Acid-free paper · M-DISC · Checksums', icon: '📦' },
+  ];
+
+  const vw = 324, vgap = 20;
+  vaults.forEach((v, i) => {
+    const a = easeOut(norm(lt, v.at, v.at + 0.9));
+    if (a <= 0) return;
+    const x = 110 + i * (vw + vgap);
+    const y = 540 + (1 - a) * 20;
+    c.save();
+    c.globalAlpha *= a;
+    roundRect(c, x, y, vw, 184, 10);
+    c.fillStyle = i === 2 ? 'rgba(143, 205, 240, 0.12)' : 'rgba(255, 242, 216, 0.05)';
+    c.fill();
+    c.strokeStyle = i === 2 ? PAL.w3c : 'rgba(174, 193, 195, 0.24)';
+    c.lineWidth = i === 2 ? 2 : 1.2;
+    c.stroke();
+
+    c.fillStyle = PAL.paper;
+    c.font = `700 21px ${F_SERIF}`;
+    wrapText(c, v.name, x + 22, y + 48, vw - 44, 28);
+    c.fillStyle = i === 2 ? PAL.w3c : PAL.muted;
+    c.font = `400 16px ${F_MONO}`;
+    wrapText(c, v.loc, x + 22, y + 108, vw - 44, 24);
+    c.restore();
+  });
+
+  // LOCKSS Finale Banner
+  const al = easeBack(norm(lt, 17.5, 18.8));
+  if (al > 0) {
+    c.save();
+    c.translate(960, 816);
+    c.scale(al, al);
+    roundRect(c, -620, -48, 1240, 96, 12);
+    c.fillStyle = PAL.boardDeep;
+    c.fill();
+    c.strokeStyle = PAL.wiki;
+    c.lineWidth = 2.5;
+    c.stroke();
+    c.fillStyle = PAL.wiki;
+    c.font = `800 34px ${F_MONO}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('LOCKSS  —  Lots Of Copies Keep Stuff Safe', 0, 2);
+    c.restore();
+  }
+}
+
+// ---------- ACT 7: WHERE · PERMANENT HOSTING ----------
+function renderAct7(c, lt, dur, t) {
+  drawBlueprintBg(c, t, PAL.github);
+  drawEyebrow(c, '07 / Where · Permanent Hosting for a Family Archive', 110, 108, PAL.gold, easeOut(norm(lt, 0, 0.8)));
+
+  c.save();
+  c.globalAlpha *= easeOut(norm(lt, 0.2, 1.1));
+  c.fillStyle = PAL.paper;
+  c.font = `400 64px ${F_SERIF}`;
+  c.fillText('So heirs can read it free — with no domain to renew.', 110, 186);
+  c.restore();
+
+  // Left hub: GitHub Pages
+  const aHub = easeOut(norm(lt, 5.4, 6.8));
+  const hx = 110, hy = 354, hw = 520, hh = 340;
+
+  // Destinations on right
+  const dests = [
+    { at: 11.4, name: 'Internet Archive', role: 'PRIMARY COPY', cost: 'FREE', accent: PAL.github, desc: 'U.S. nonprofit library since 1996. Permanence is the mission; searchable worldwide.' },
+    { at: 14.0, name: 'Zenodo (CERN)', role: 'SECOND COPY', cost: 'FREE', accent: PAL.w3c, desc: 'Backed by Europe’s physics lab. Permanent citable DOIs & different legal jurisdiction.' },
+    { at: 16.8, name: 'Permanent.org', role: 'THIRD COPY + HEIRS', cost: '1 GB FREE · $10/GB ONCE', accent: PAL.wiki, desc: 'Nonprofit endowment model. Built-in legacy contact & named steward settings.' },
+  ];
+
+  // Animated Bezier connection curves + traveling light pulses
+  const startX = hx + hw, startY = hy + hh / 2;
+  dests.forEach((d, i) => {
+    const ac = easeOut(norm(lt, d.at - 0.6, d.at + 0.8));
+    if (ac <= 0) return;
+    const endX = 960, endY = 248 + i * 212 + 86;
+    const cp1x = startX + 165, cp2x = endX - 165;
+
+    c.save();
+    c.globalAlpha *= ac;
+    c.beginPath();
+    c.moveTo(startX, startY);
+    c.bezierCurveTo(cp1x, startY, cp2x, endY, endX, endY);
+    c.strokeStyle = d.accent + '88';
+    c.lineWidth = 3;
+    c.stroke();
+
+    // Animated pulse dot along Bezier
+    for (let k = 0; k < 2; k++) {
+      const u = (t * 0.42 + i * 0.27 + k * 0.5) % 1;
+      const mu = 1 - u;
+      const px = mu*mu*mu*startX + 3*mu*mu*u*cp1x + 3*mu*u*u*cp2x + u*u*u*endX;
+      const py = mu*mu*mu*startY + 3*mu*mu*u*startY + 3*mu*u*u*endY + u*u*u*endY;
+      circle(c, px, py, 10, d.accent + '44', true);
+      circle(c, px, py, 5, '#ffffff', true);
+    }
+    c.restore();
+  });
+
+  // Draw Left Hub Card
+  if (aHub > 0) {
+    c.save();
+    c.globalAlpha *= aHub;
+    roundRect(c, hx, hy, hw, hh, 14);
+    c.fillStyle = PAL.boardDeep;
+    c.fill();
+    c.strokeStyle = PAL.paper;
+    c.lineWidth = 2.5;
+    c.stroke();
+
+    c.fillStyle = PAL.gold;
+    c.font = `700 15px ${F_MONO}`;
+    c.fillText('FRONT DOOR  ·  FREE', hx + 32, hy + 48);
+    c.fillStyle = PAL.paper;
+    c.font = `400 48px ${F_SERIF}`;
+    c.fillText('GitHub Pages', hx + 32, hy + 108);
+    c.fillStyle = PAL.muted;
+    c.font = `400 22px ${F_SANS}`;
+    wrapText(c, 'A friendly, browsable website, READMEs, and full catalog index — linking out to every permanent media copy.', hx + 32, hy + 158, hw - 64, 32);
+
+    roundRect(c, hx + 32, hy + 266, hw - 64, 46, 8);
+    c.fillStyle = 'rgba(255, 242, 216, 0.08)';
+    c.fill();
+    c.fillStyle = PAL.chalk;
+    c.font = `600 15px ${F_MONO}`;
+    c.fillText('Also archived by Software Heritage (UNESCO)', hx + 50, hy + 295);
+    c.restore();
+  }
+
+  // Draw Right Destination Cards
+  dests.forEach((d, i) => {
+    const a = easeOut(norm(lt, d.at, d.at + 1.0));
+    if (a <= 0) return;
+    const x = 960 + (1 - a) * 32;
+    const y = 248 + i * 212;
+    const w = 850, h = 178;
+
+    c.save();
+    c.globalAlpha *= a;
+    roundRect(c, x, y, w, h, 12);
+    c.fillStyle = PAL.slateCard;
+    c.fill();
+    c.strokeStyle = d.accent;
+    c.lineWidth = 2;
+    c.stroke();
+    c.fillStyle = d.accent;
+    c.fillRect(x, y, 10, h);
+
+    c.font = `700 14px ${F_MONO}`;
+    c.fillText(d.role, x + 32, y + 38);
+
+    // Cost pill on top right
+    c.font = `700 15px ${F_MONO}`;
+    const cw = c.measureText(d.cost).width + 28;
+    roundRect(c, x + w - cw - 24, y + 18, cw, 34, 6);
+    c.fillStyle = d.accent;
+    c.fill();
+    c.fillStyle = '#07171f';
+    c.fillText(d.cost, x + w - cw - 10, y + 40);
+
+    c.fillStyle = PAL.paper;
+    c.font = `400 36px ${F_SERIF}`;
+    c.fillText(d.name, x + 32, y + 88);
+    c.fillStyle = PAL.muted;
+    c.font = `400 20px ${F_SANS}`;
+    wrapText(c, d.desc, x + 32, y + 124, w - 64, 28);
+    c.restore();
+  });
+}
+
+// ---------- ACT 8: WHEN & HOW · TIMELINE & PATTERNS ----------
+function renderAct8(c, lt, dur, t) {
+  drawBlueprintBg(c, t, PAL.wiki);
+  drawEyebrow(c, '08 / When & How · Timeline and Archive Patterns', 110, 100, PAL.gold, easeOut(norm(lt, 0, 0.8)));
+
+  c.save();
+  c.globalAlpha *= easeOut(norm(lt, 0.2, 1.0));
+  c.fillStyle = PAL.paper;
+  c.font = `400 58px ${F_SERIF}`;
+  c.fillText('Start while the people who remember are still here.', 110, 172);
+  c.restore();
+
+  // TOP: Horizontal Preservation Timeline
+  const stages = [
+    { tag: 'NOW', detail: 'Capture stories, get estimate, write the why' },
+    { tag: 'YEAR 1', detail: 'Triage boxes, digitize first, upload 3 copies' },
+    { tag: 'YEARLY', detail: 'Grade vs NDSA Levels, add stories & journal' },
+    { tag: '3–5 YRS', detail: 'Verify checksums, links & fading file formats' },
+    { tag: 'HANDOVER', detail: 'Write the map, name a steward & successor' },
+  ];
+
+  const tlProg = easeOut(norm(lt, 1.4, 9.5));
+  const ty = 266;
+  line(c, 150, ty, 1770, ty, PAL.slateLine, 4);
+  line(c, 150, ty, lerp(150, 1770, tlProg), ty, PAL.gold, 4);
+
+  stages.forEach((st, i) => {
+    const sx = lerp(180, 1720, i / (stages.length - 1));
+    const a = easeOut(norm(lt, 1.4 + i * 1.4, 2.4 + i * 1.4));
+    c.save();
+    c.globalAlpha *= Math.max(0.25, a);
+    circle(c, sx, ty, 15, a > 0.5 ? PAL.gold : PAL.slateLine, true);
+    circle(c, sx, ty, 7, '#07171f', true);
+
+    c.textAlign = 'center';
+    c.fillStyle = a > 0.5 ? PAL.gold : PAL.muted;
+    c.font = `800 18px ${F_MONO}`;
+    c.fillText(st.tag, sx, ty - 28);
+
+    c.fillStyle = PAL.paper;
+    c.font = `400 17px ${F_SANS}`;
+    wrapText(c, st.detail, sx, ty + 38, 280, 23);
+    c.restore();
+  });
+
+  // BOTTOM LEFT: 3-Layer Archive Stack (Index / Articles / Sources)
+  const aStack = easeOut(norm(lt, 11.2, 13.0));
+  if (aStack > 0) {
+    c.save();
+    c.globalAlpha *= aStack;
+    roundRect(c, 110, 412, 820, 476, 12);
+    c.fillStyle = PAL.slateCard;
+    c.fill();
+    c.strokeStyle = PAL.slateLine;
+    c.lineWidth = 1.6;
+    c.stroke();
+
+    c.fillStyle = PAL.gold;
+    c.font = `700 15px ${F_MONO}`;
+    c.fillText('RESPECT DES FONDS · ONE FOLDER PER PERSON WITH A README', 142, 452);
+
+    const layers = [
+      { at: 14.5, name: '01 · INDEX', color: PAL.github, desc: 'Family tree (GEDCOM), CSV catalogs, tags & finding aids' },
+      { at: 16.0, name: '02 · ARTICLES', color: PAL.wiki, desc: 'Wikipedia-style person stories in Markdown, linking to sources' },
+      { at: 17.4, name: '03 · SOURCES', color: PAL.w3c, desc: 'Raw scans, photographs, letters & recordings — untouched' },
+    ];
+
+    layers.forEach((ly, i) => {
+      const al = easeOut(norm(lt, ly.at, ly.at + 1.0));
+      const y = 486 + i * 124 + (1 - Math.max(0.3, al)) * 16;
+      c.save();
+      c.globalAlpha *= Math.max(0.32, al);
+      roundRect(c, 142 + i * 16, y, 756 - i * 32, 102, 10);
+      c.fillStyle = PAL.boardDeep;
+      c.fill();
+      c.strokeStyle = ly.color;
+      c.lineWidth = 2;
+      c.stroke();
+      c.fillStyle = ly.color;
+      c.font = `800 22px ${F_MONO}`;
+      c.fillText(ly.name, 168 + i * 16, y + 40);
+      c.fillStyle = PAL.paper;
+      c.font = `400 20px ${F_SANS}`;
+      c.fillText(ly.desc, 168 + i * 16, y + 76);
+      c.restore();
+    });
+    c.restore();
+  }
+
+  // BOTTOM RIGHT: Open Formats & 5-Level Care Scale
+  const aFmt = easeOut(norm(lt, 19.2, 21.0));
+  if (aFmt > 0) {
+    c.save();
+    c.globalAlpha *= aFmt;
+    roundRect(c, 966, 412, 844, 476, 12);
+    c.fillStyle = PAL.slateCard;
+    c.fill();
+    c.strokeStyle = PAL.slateLine;
+    c.lineWidth = 1.6;
+    c.stroke();
+
+    c.fillStyle = PAL.w3c;
+    c.font = `700 15px ${F_MONO}`;
+    c.fillText('MANY SMALL FILES (3×5 CARDS) · OPEN FORMATS FOR 50+ YEARS', 1000, 452);
+
+    const fmts = [
+      ['Markdown', 'Writing'], ['TIFF / JPEG', 'Images'], ['PDF/A', 'Documents'],
+      ['CSV / JSON', 'Data'], ['WAV / FLAC', 'Audio'], ['MP4 (H.264)', 'Video'],
+    ];
+    fmts.forEach(([f, cat], i) => {
+      const af = easeBack(norm(lt, 20.6 + i * 0.45, 21.2 + i * 0.45));
+      const col = i % 3, row = Math.floor(i / 3);
+      const bx = 1000 + col * 264;
+      const by = 482 + row * 94;
+      c.save();
+      c.globalAlpha *= Math.max(0.25, af);
+      roundRect(c, bx, by, 246, 76, 8);
+      c.fillStyle = 'rgba(143, 205, 240, 0.10)';
+      c.fill();
+      c.strokeStyle = PAL.w3c + '88';
+      c.stroke();
+      c.fillStyle = PAL.paper;
+      c.font = `800 22px ${F_MONO}`;
+      c.fillText(f, bx + 18, by + 35);
+      c.fillStyle = PAL.muted;
+      c.font = `400 15px ${F_SANS}`;
+      c.fillText(cat, bx + 18, by + 60);
+      c.restore();
+    });
+
+    // 5-Level Care Scale
+    c.fillStyle = PAL.gold;
+    c.font = `700 14px ${F_MONO}`;
+    c.fillText('MATCH EFFORT TO THE ITEM · FIVE-LEVEL CARE SCALE', 1000, 706);
+    const lvls = [
+      ['L1', 'Treasures', 'Multi TIFF'],
+      ['L2', 'Important', 'TIFF + JPG'],
+      ['L3', 'Notable', 'Light TIFF'],
+      ['L4', 'Regular', '600 DPI'],
+      ['L5', 'Everyday', 'Phone snap'],
+    ];
+    lvls.forEach(([l, nm, cap], i) => {
+      const lx = 1000 + i * 158;
+      roundRect(c, lx, 728, 146, 126, 8);
+      c.fillStyle = i === 0 ? 'rgba(243, 154, 98, 0.20)' : 'rgba(255, 242, 216, 0.05)';
+      c.fill();
+      c.strokeStyle = i === 0 ? PAL.github : PAL.slateLine;
+      c.stroke();
+      c.fillStyle = PAL.gold;
+      c.font = `800 22px ${F_MONO}`;
+      c.fillText(l, lx + 16, 762);
+      c.fillStyle = PAL.paper;
+      c.font = `600 18px ${F_SANS}`;
+      c.fillText(nm, lx + 16, 798);
+      c.fillStyle = PAL.muted;
+      c.font = `400 14px ${F_MONO}`;
+      c.fillText(cap, lx + 16, 830);
+    });
+    c.restore();
+  }
+}
+
+// ---------- ACT 9: AI IN THE ARCHIVE ----------
+function renderAct9(c, lt, dur, t) {
+  drawScoreboardBg(c);
+  drawEyebrow(c, '09 / AI in the Archive · The Helper That Follows All Three Rules', 110, 102, PAL.chalkDim, easeOut(norm(lt, 0, 0.8)));
+
+  // Hero rule banner
+  const ah = easeOut(norm(lt, 0.4, 1.5));
+  c.save();
+  c.globalAlpha *= ah;
+  roundRect(c, 110, 134, 1700, 162, 12);
+  c.fillStyle = PAL.boardDeep;
+  c.fill();
+  c.strokeStyle = PAL.chalk;
+  c.lineWidth = 3;
+  c.stroke();
+
+  c.fillStyle = PAL.chalk;
+  c.font = `800 72px ${F_MONO}`;
+  c.textAlign = 'center';
+  c.fillText('AI DRAFTS, A PERSON CONFIRMS.', 960, 224);
+  c.fillStyle = PAL.wiki;
+  c.font = `700 18px ${F_MONO}`;
+  c.fillText('EXPLAINABILITY   ·   ACCOUNTABILITY   ·   VERIFICATION', 960, 268);
+  c.textAlign = 'left';
+  c.restore();
+
+  // Left card: What AI makes cheap
+  const aLeft = easeOut(norm(lt, 4.2, 5.5));
+  if (aLeft > 0) {
+    c.save();
+    c.globalAlpha *= aLeft;
+    roundRect(c, 110, 336, 820, 548, 12);
+    c.fillStyle = PAL.panel;
+    c.fill();
+    c.fillStyle = PAL.w3c;
+    c.fillRect(110, 336, 820, 8);
+
+    c.font = `700 16px ${F_MONO}`;
+    c.fillText('DESCRIBING GETS CHEAP', 148, 386);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 36px ${F_SERIF}`;
+    c.fillText('What AI unlocks today', 148, 434);
+
+    const unlocks = [
+      ['OCR & Handwriting', 'Turn boxes of letters, scripts & interviews into searchable text.'],
+      ['Tagging & Faces', 'Extract names, dates, places, caption photos & place old maps.'],
+      ['Search by Meaning', 'Ask “what did Grandpa write about Chicago?” with source citations.'],
+      ['Housekeeping', 'Spot duplicates, flag fading formats & repair dead links.'],
+    ];
+    unlocks.forEach(([h, d], i) => {
+      const au = easeOut(norm(lt, 4.8 + i * 1.1, 5.8 + i * 1.1));
+      const y = 482 + i * 96;
+      c.save();
+      c.globalAlpha *= Math.max(0.25, au);
+      circle(c, 162, y + 10, 6, PAL.w3c, true);
+      c.fillStyle = PAL.chalk;
+      c.font = `700 22px ${F_MONO}`;
+      c.fillText(h, 186, y + 18);
+      c.fillStyle = PAL.chalkDim;
+      c.font = `400 20px ${F_SANS}`;
+      wrapText(c, d, 186, y + 48, 700, 26);
+      c.restore();
+    });
+    c.restore();
+  }
+
+  // Right card: Five House Rules
+  const aRight = easeOut(norm(lt, 10.2, 11.5));
+  if (aRight > 0) {
+    c.save();
+    c.globalAlpha *= aRight;
+    roundRect(c, 990, 336, 820, 548, 12);
+    c.fillStyle = PAL.boardDeep;
+    c.fill();
+    c.strokeStyle = PAL.github;
+    c.lineWidth = 2.5;
+    c.stroke();
+
+    c.fillStyle = PAL.github;
+    c.font = `700 16px ${F_MONO}`;
+    c.fillText('VERIFYING BECOMES THE WORK', 1028, 386);
+    c.fillStyle = PAL.chalk;
+    c.font = `400 36px ${F_SERIF}`;
+    c.fillText('Five house rules', 1028, 434);
+
+    const rules = [
+      ['01', 'Never alter the original.', 'Always keep raw scans & photos untouched.'],
+      ['02', 'Label everything machine-made.', 'Tag tool & date (e.g. AI>) before machine text.'],
+      ['03', 'Separate human & AI voices.', 'Mark who wrote what: you, a relative, or AI.'],
+      ['04', 'Check confident mistakes.', 'Verify names, cousins, dates & places against sources.'],
+      ['05', 'Write down wishes on chatbots.', 'Decide now whether the archive may ever “speak.”'],
+    ];
+    rules.forEach(([n, h, d], i) => {
+      const ar = easeOut(norm(lt, 11.2 + i * 1.4, 12.2 + i * 1.4));
+      const y = 472 + i * 79;
+      c.save();
+      c.globalAlpha *= Math.max(0.25, ar);
+      c.fillStyle = PAL.github;
+      c.font = `800 22px ${F_MONO}`;
+      c.fillText(n, 1028, y + 20);
+      c.fillStyle = PAL.chalk;
+      c.font = `700 22px ${F_SANS}`;
+      c.fillText(h, 1076, y + 20);
+      c.fillStyle = PAL.chalkDim;
+      c.font = `400 18px ${F_SANS}`;
+      c.fillText(d, 1076, y + 48);
+      c.restore();
+    });
+    c.restore();
+  }
+}
+
+// ---------- ACT 10: HELLO, LOU (Finale) ----------
+function renderAct10(c, lt, dur, t) {
+  c.fillStyle = PAL.sea;
+  c.fillRect(0, 0, W, H);
+
+  const bx = 910, by = 85;
+  c.drawImage(BAYS.finale, bx, by);
+  drawAnimatedWaterSparkles(c, bx, by, t, '#ffbe79');
+
+  // First third: 3 boats ("Give away the method" — copies in different places!)
+  // Smoothly fades outer 2 boats out as camera settles on single golden boat for "Hello, Lou."
+  const fleetFade = 1 - easeInOut(norm(lt, 8.2, 10.6));
+  const bob = Math.sin(t * 1.2) * 5;
+  if (fleetFade > 0.01) {
+    c.save();
+    c.globalAlpha *= fleetFade;
+    drawPaperBoat(c, bx + 235, by + 485 + Math.sin(t * 1.4 + 1) * 3, 0.34, 0.55 + lt * 0.04, false);
+    drawPaperBoat(c, bx + 735, by + 478 + Math.sin(t * 1.3 + 2) * 3, 0.25, -0.3 - lt * 0.05, false);
+    c.restore();
+  }
+  const boatScale = lerp(0.86, 1.15, easeInOut(norm(lt, 8.2, 11.0)));
+  drawPaperBoat(c, bx + 480, by + 550 + bob, boatScale, 0.25 + lt * 0.11, false);
+
+  // Left editorial typography
+  drawEyebrow(c, '10 / Give Away the Method · The Next Reader', 120, 134, PAL.gold, easeOut(norm(lt, 0, 1.0)));
+
+  const a1 = easeOut(norm(lt, 0.8, 2.2));
+  c.save();
+  c.globalAlpha *= a1;
+  c.fillStyle = PAL.muted;
+  c.font = `400 26px ${F_SERIF}`;
+  wrapText(c, 'Publish the plain instructions — including the mistakes and what they cost — so a family with one shoebox can borrow the parts that work.', 120, 194, 740, 38);
+  c.restore();
+
+  // "Hello, Lou." appears on cue
+  const aLou = easeOut(norm(lt, 8.6, 10.2));
+  if (aLou > 0) {
+    c.save();
+    c.globalAlpha *= aLou;
+    c.fillStyle = PAL.paper;
+    c.font = `400 108px ${F_SERIF}`;
+    c.fillText('Hello, ', 116, 424 + (1 - aLou) * 24);
+    const wHello = c.measureText('Hello, ').width;
+    c.fillStyle = PAL.gold;
+    c.font = `italic 400 108px ${F_SERIF}`;
+    c.fillText('Lou.', 116 + wHello, 424 + (1 - aLou) * 24);
+
+    c.fillStyle = PAL.ink;
+    c.font = `400 26px ${F_SERIF}`;
+    wrapText(c, 'Both granddaughter and future historian are entitled to open the drawer, read the evidence, and disagree with the storyteller.', 120, 492, 740, 40);
+    c.restore();
+  }
+
+  // Closing question
+  const aQ = easeOut(norm(lt, 19.6, 21.4));
+  if (aQ > 0) {
+    c.save();
+    c.globalAlpha *= aQ;
+    line(c, 120, 646, 120 + 680 * aQ, 646, PAL.gold + '88', 1.5);
+    c.fillStyle = PAL.paper;
+    c.font = `italic 400 38px ${F_SERIF}`;
+    wrapText(c, '“If you have a scrap of paper handy, can you make a smaller boat?”', 120, 710, 740, 50);
+    c.restore();
+  }
+
+  // Closing colophon
+  const aEnd = easeOut(norm(lt, 21.2, 22.8));
+  if (aEnd > 0) {
+    c.save();
+    c.globalAlpha *= aEnd;
+    c.fillStyle = PAL.muted;
+    c.font = `600 15px ${F_MONO}`;
+    c.fillText('TOWARD AN ARCHIVE  ·  THEO ARMOUR COLLECTION', 120, 848);
+    c.fillStyle = PAL.gold;
+    c.font = `400 15px ${F_MONO}`;
+    c.fillText('theo-armour.github.io/collection   ·   AI draft for Theo’s review   ·   2026-12-18', 120, 878);
+    c.restore();
+  }
+}
+
+const RENDERERS = [
+  renderAct1, renderAct2, renderAct3, renderAct4, renderAct5,
+  renderAct6, renderAct7, renderAct8, renderAct9, renderAct10,
+];
+
+// ---------- Offscreen Buffer for Smooth Crossfades ----------
+const crossCanvas = document.createElement('canvas');
+crossCanvas.width = W;
+crossCanvas.height = H;
+const crossCtx = crossCanvas.getContext('2d', { alpha: false });
+
+function findActIndex(t) {
+  for (let i = 0; i < ACTS.length; i++) {
+    if (t < ACTS[i].end || i === ACTS.length - 1) return i;
+  }
+  return ACTS.length - 1;
+}
+
+function findCaption(t) {
+  for (let i = 0; i < CAPTIONS.length; i++) {
+    if (t >= CAPTIONS[i].start && t <= CAPTIONS[i].end) return CAPTIONS[i].text;
+  }
+  return '';
+}
+
+function drawCaptions(c, text) {
+  if (!text) return;
+  c.save();
+  c.font = `500 28px ${F_SANS}`;
+  const padX = 32;
+  const maxW = 1520;
+  // Measure possibly 2-line wrap
+  const words = text.split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (c.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else cur = test;
+  }
+  if (cur) lines.push(cur);
+
+  let widest = 0;
+  for (const l of lines) widest = Math.max(widest, c.measureText(l).width);
+  const boxW = widest + padX * 2;
+  const lineH = 38;
+  const boxH = lines.length * lineH + 22;
+  const bx = (W - boxW) / 2;
+  const by = H - boxH - 36;
+
+  roundRect(c, bx, by, boxW, boxH, 12);
+  c.fillStyle = 'rgba(5, 16, 23, 0.82)';
+  c.fill();
+  c.strokeStyle = 'rgba(255, 242, 216, 0.16)';
+  c.lineWidth = 1.2;
+  c.stroke();
+
+  c.fillStyle = '#fff8ea';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  lines.forEach((l, i) => {
+    c.fillText(l, W / 2, by + 11 + lineH * (i + 0.5));
+  });
+  c.restore();
+}
+
+let showCaptions = true;
+
+function renderAtTime(t, opts = {}) {
+  t = clamp(t, 0, TOTAL_DUR);
+  const burnCaptions = opts.burnCaptions !== undefined ? opts.burnCaptions : showCaptions;
+  const idx = findActIndex(t);
+  const act = ACTS[idx];
+  const lt = t - act.start;
+
+  // Render active scene
+  ctx.save();
+  ctx.globalAlpha = 1;
+  RENDERERS[idx](ctx, lt, act.duration, t);
+  ctx.restore();
+
+  // Crossfade with previous act during first 0.55s of a new act
+  const fadeDur = 0.55;
+  if (idx > 0 && lt < fadeDur) {
+    const prev = ACTS[idx - 1];
+    const mix = 1 - easeInOut(lt / fadeDur);
+    crossCtx.save();
+    crossCtx.globalAlpha = 1;
+    RENDERERS[idx - 1](crossCtx, prev.duration, prev.duration, t);
+    crossCtx.restore();
+    ctx.save();
+    ctx.globalAlpha = mix;
+    ctx.drawImage(crossCanvas, 0, 0);
+    ctx.restore();
+  }
+
+  // Opening fade from black (0.8s) & closing fade to black (1.4s)
+  if (t < 0.8) {
+    ctx.fillStyle = `rgba(5, 15, 22, ${1 - easeOut(t / 0.8)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+  if (t > TOTAL_DUR - 1.4) {
+    ctx.fillStyle = `rgba(5, 15, 22, ${easeInOut((t - (TOTAL_DUR - 1.4)) / 1.4)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Subtle top hairline progress indicator
+  ctx.fillStyle = 'rgba(255, 242, 216, 0.14)';
+  ctx.fillRect(0, 0, W, 3);
+  ctx.fillStyle = PAL.gold;
+  ctx.fillRect(0, 0, W * (t / TOTAL_DUR), 3);
+
+  // Cinema subtitles
+  if (burnCaptions) {
+    drawCaptions(ctx, findCaption(t));
+  }
+}
+
+// Exposed deterministic render hooks for Playwright MP4 renderer
+window.renderAtTime = renderAtTime;
+window.renderFrameDataURL = (t) => {
+  renderAtTime(t, { burnCaptions: true });
+  return canvas.toDataURL('image/jpeg', 0.92);
+};
+
+// ---------- Interactive Player & Audio Sync ----------
+const audioEl = document.getElementById('narrationAudio');
+const playBtn = document.getElementById('playBtn');
+const heroPlayBtn = document.getElementById('heroPlayBtn');
+const startOverlay = document.getElementById('startOverlay');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const ccBtn = document.getElementById('ccBtn');
+const muteBtn = document.getElementById('muteBtn');
+const chapBtn = document.getElementById('chapBtn');
+const exportBtn = document.getElementById('exportBtn');
+const fsBtn = document.getElementById('fsBtn');
+const timeReadout = document.getElementById('timeReadout');
+const chapterNow = document.getElementById('chapterNow');
+const timelineWrap = document.getElementById('timelineWrap');
+const timelineRail = document.getElementById('timelineRail');
+const timelineFill = document.getElementById('timelineFill');
+const hoverTip = document.getElementById('hoverTip');
+const chaptersDrawer = document.getElementById('chaptersDrawer');
+const chaptersList = document.getElementById('chaptersList');
+const chromeBar = document.getElementById('chromeBar');
+const toastEl = document.getElementById('toast');
+
+let playing = false;
+let currentTime = 0;
+let lastPerf = 0;
+let audioFailed = false;
+let pendingSeek = null;
+let muted = false;
+let idleTimer = null;
+
+audioEl.addEventListener('loadedmetadata', () => {
+  audioFailed = false;
+  if (pendingSeek !== null) {
+    try { audioEl.currentTime = pendingSeek; } catch {}
+    pendingSeek = null;
+  }
+});
+audioEl.addEventListener('error', () => {
+  audioFailed = true;
+  showToast('Audio file toward-an-archive-audio.mp3 not found — playing with captions.', 4000);
+});
+
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function showToast(msg, ms = 2600) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastEl._t);
+  toastEl._t = setTimeout(() => toastEl.classList.remove('show'), ms);
+}
+
+// Build chapter ticks & drawer list
+ACTS.forEach((act, i) => {
+  if (i > 0) {
+    const tick = document.createElement('div');
+    tick.className = 'chapterTick';
+    tick.style.left = `${(act.start / TOTAL_DUR) * 100}%`;
+    timelineRail.appendChild(tick);
+  }
+  const btn = document.createElement('button');
+  btn.className = 'chapItem';
+  btn.innerHTML = `<span><span class="cl">${act.label}</span><span class="ct">${act.title}</span></span><span class="cm">${fmtTime(act.start)}</span>`;
+  btn.addEventListener('click', () => {
+    seekTo(act.start + 0.05);
+    chaptersDrawer.classList.remove('open');
+    if (!playing) playFilm();
+  });
+  chaptersList.appendChild(btn);
+});
+
+function updateHUD() {
+  const pct = (currentTime / TOTAL_DUR) * 100;
+  timelineFill.style.width = `${pct}%`;
+  timeReadout.textContent = `${fmtTime(currentTime)} / ${fmtTime(TOTAL_DUR)}`;
+  const idx = findActIndex(currentTime);
+  chapterNow.textContent = `${ACTS[idx].label} — ${ACTS[idx].title}`;
+  [...chaptersList.children].forEach((el, i) => el.classList.toggle('current', i === idx));
+  playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+}
+
+function seekTo(sec) {
+  currentTime = clamp(sec, 0, TOTAL_DUR);
+  if (!audioFailed) {
+    if (audioEl.readyState >= 1) {
+      try { audioEl.currentTime = currentTime; } catch {}
+    } else {
+      pendingSeek = currentTime;
+    }
+  }
+  renderAtTime(currentTime);
+  updateHUD();
+}
+
+function playFilm() {
+  if (currentTime >= TOTAL_DUR - 0.1) currentTime = 0;
+  playing = true;
+  startOverlay.classList.add('hidden');
+  lastPerf = performance.now();
+  if (!audioFailed) {
+    audioEl.muted = muted;
+    if (audioEl.readyState >= 1) {
+      try { audioEl.currentTime = currentTime; } catch {}
+    } else {
+      pendingSeek = currentTime;
+    }
+    const p = audioEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        showToast('Could not start audio automatically — click unmute or check toward-an-archive-audio.mp3.', 3500);
+      });
+    }
+  }
+  updateHUD();
+  pokeChrome();
+}
+
+function pauseFilm() {
+  playing = false;
+  try { audioEl.pause(); } catch {}
+  updateHUD();
+  chromeBar.classList.remove('idle');
+}
+
+function togglePlay() { playing ? pauseFilm() : playFilm(); }
+
+function pokeChrome() {
+  chromeBar.classList.remove('idle');
+  clearTimeout(idleTimer);
+  if (playing && !chaptersDrawer.classList.contains('open')) {
+    idleTimer = setTimeout(() => chromeBar.classList.add('idle'), 3200);
+  }
+}
+
+function tick(now) {
+  if (playing) {
+    if (!audioFailed && !audioEl.paused && audioEl.readyState >= 2) {
+      currentTime = audioEl.currentTime;
+    } else {
+      currentTime += (now - lastPerf) / 1000;
+    }
+    lastPerf = now;
+    if (currentTime >= TOTAL_DUR) {
+      currentTime = TOTAL_DUR;
+      renderAtTime(currentTime);
+      pauseFilm();
+    } else {
+      renderAtTime(currentTime);
+      updateHUD();
+    }
+  }
+  if (!IS_RENDER) requestAnimationFrame(tick);
+}
+
+// Live browser WebM export button
+let recorder = null;
+exportBtn.addEventListener('click', () => {
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+    return;
+  }
+  if (!canvas.captureStream || !window.MediaRecorder) {
+    showToast('WebM recording is not supported in this browser.');
+    return;
+  }
+  const stream = canvas.captureStream(30);
+  if (!audioFailed && audioEl.captureStream) {
+    try {
+      const aStream = audioEl.captureStream();
+      aStream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+    } catch {}
+  }
+  const chunks = [];
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+  recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    exportBtn.classList.remove('active');
+    exportBtn.textContent = '⏺ WebM';
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'toward-an-archive.webm';
+    a.click();
+    showToast('Saved toward-an-archive.webm');
+  };
+  recorder.start();
+  exportBtn.classList.add('active');
+  exportBtn.textContent = '⏹ Stop';
+  seekTo(0);
+  playFilm();
+  showToast('Recording WebM live — click Stop anytime or wait for film end.', 4000);
+});
+
+// Event wiring
+heroPlayBtn.addEventListener('click', playFilm);
+playBtn.addEventListener('click', togglePlay);
+canvas.addEventListener('click', togglePlay);
+prevBtn.addEventListener('click', () => {
+  const idx = findActIndex(currentTime);
+  const target = (currentTime - ACTS[idx].start > 2.2) ? ACTS[idx].start : ACTS[Math.max(0, idx - 1)].start;
+  seekTo(target + 0.02);
+});
+nextBtn.addEventListener('click', () => {
+  const idx = findActIndex(currentTime);
+  seekTo(ACTS[Math.min(ACTS.length - 1, idx + 1)].start + 0.02);
+});
+ccBtn.addEventListener('click', () => {
+  showCaptions = !showCaptions;
+  ccBtn.classList.toggle('active', showCaptions);
+  renderAtTime(currentTime);
+});
+muteBtn.addEventListener('click', () => {
+  muted = !muted;
+  audioEl.muted = muted;
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+});
+chapBtn.addEventListener('click', () => {
+  chaptersDrawer.classList.toggle('open');
+  chapBtn.classList.toggle('active', chaptersDrawer.classList.contains('open'));
+});
+fsBtn.addEventListener('click', () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+// Scrubber
+function fracFromEvent(e) {
+  const rect = timelineRail.getBoundingClientRect();
+  return clamp((e.clientX - rect.left) / rect.width, 0, 1);
+}
+let scrubbing = false;
+timelineWrap.addEventListener('pointerdown', e => {
+  scrubbing = true;
+  timelineWrap.setPointerCapture(e.pointerId);
+  seekTo(fracFromEvent(e) * TOTAL_DUR);
+});
+timelineWrap.addEventListener('pointermove', e => {
+  const f = fracFromEvent(e);
+  const sec = f * TOTAL_DUR;
+  const idx = findActIndex(sec);
+  hoverTip.style.left = `${f * 100}%`;
+  hoverTip.textContent = `${fmtTime(sec)} · ${ACTS[idx].title}`;
+  hoverTip.style.opacity = '1';
+  if (scrubbing) seekTo(sec);
+});
+timelineWrap.addEventListener('pointerleave', () => { hoverTip.style.opacity = '0'; });
+timelineWrap.addEventListener('pointerup', () => { scrubbing = false; });
+
+window.addEventListener('mousemove', pokeChrome);
+window.addEventListener('keydown', e => {
+  if (IS_RENDER) return;
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowRight') nextBtn.click();
+  else if (e.key === 'ArrowLeft') prevBtn.click();
+  else if (e.key.toLowerCase() === 'c') ccBtn.click();
+  else if (e.key.toLowerCase() === 'm') muteBtn.click();
+  else if (e.key.toLowerCase() === 'f') fsBtn.click();
+});
+
+// Initial hero frame (at 1.8s so title & boat look inviting behind play button)
+if (!IS_RENDER) {
+  renderAtTime(1.8, { burnCaptions: false });
+  updateHUD();
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

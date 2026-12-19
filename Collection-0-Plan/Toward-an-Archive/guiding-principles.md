@@ -2,7 +2,7 @@
 
 *Follow the leaders: the principles for this archive, borrowed from three leaders.*
 
-Prepared 2026-12-18. See also [Toward an Archive](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/toward-an-archive.md), the ideas behind these principles.
+Prepared 2026-12-18. See also [Toward an Archive](https://theo-armour.github.io/collection/#Collection-0-Plan/Toward-an-Archive/toward-an-archive.md), the ideas behind these principles, and the [poster](https://theo-armour.github.io/collection/Collection-0-Plan/Toward-an-Archive/guiding-principles-poster.html) of this page.
 
 GitHub provides the tools. Wikipedia provides the knowledge. W3C provides the rules. These apply in so much of my own work, and they should apply to the archive we build too.
 
@@ -30,13 +30,13 @@ _Standing on the shoulders of giants_
 **Why**
 
 * GitHub is used by the smartest people in the world.
-* GitHub was developed by Linus Torvald to help him build Linux, which is the most complicated thing in the world.
+* Git was developed by Linus Torvalds to help him build Linux, which is the most complicated thing in the world.
 * Linux is running on something like 20 billion active devices, Linux is updated every 60 days or so.
 * Linux and its hardware form the nervous system of the modern world, making it arguably the most complex collaborative system humanity has ever built.
 * The tool used to build Linux is Git.
 * GitHub is built on Git, and Git is the version control system that enables collaboration on Linux and countless other projects.
 * More than 225 million people use GitHub worldwide.
-* GitHub's has the tools to collaborate and manage and have tricks with developing programs as complex as GitHub.
+* GitHub has the tools and the tricks to collaborate on, manage, and develop programs as complex as GitHub itself.
 * GitHub is free and much of it is open source.
 * The knowledge kept on GitHub is so important that it's likely to last as long as humans exist.
 
@@ -70,7 +70,7 @@ Decades of experience working with billions of people globally
 
 ## W3C
 
-_[World Wide Web Consortium](https://www.w3c.org/)_
+_[World Wide Web Consortium](https://www.w3.org/)_
 
 _You can't enjoy the show without a program._
 
