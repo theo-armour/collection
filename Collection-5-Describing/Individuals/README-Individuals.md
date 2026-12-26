@@ -64,7 +64,7 @@ Ten lines for [Prince Serge Koudacheff](https://koudacheff.github.io/#Wiki/Serge
 | type | date | fact | place | source | certainty | notes |
 |---|---|---|---|---|---|---|
 | birth | 1863-09-14 | Born | Kiev | [Ikonnikov, *La Noblesse de Russie*, p. h 129, no. 91](https://koudacheff.github.io/WordPress-Posts/Documents-Gallery/images/image-0016.jpg) | later | Preferred. Cites his birth record. Calendar not stated |
-| birth | 1863-12-14 | Born | | Given on [his page](https://koudacheff.github.io/#Wiki/Sergei-Vladimirovich-Kudashev-1863-1933/README-Sergei-Vladimirovich-Kudashev-1863-1933.md); no original source found | doubtful | Three months later, so not a calendar difference |
+| birth | 1863-12-14 | Born | | Older notes headed with a link to [Geni](https://www.geni.com/family-tree/index/6000000019323938097) | doubtful | Three months later, so not a calendar difference. A later Geni export gives 14 September |
 | education | 1884 | Graduates from the Aleksandrovsk Military School | Moscow | History of the school, 1863–1901 (1901) | reported | From Erik van der Graaf's chronology |
 | property | before 1904 | Buys the Villa Granduchessa | Florence | Survey report, heritage directorate of Tuscany, 2006-10-11 | reported | From Erik van der Graaf's chronology. Exact date unknown |
 | other | 1903-02-24 | Goes to the costume ball at the Winter Palace | St. Petersburg | [Life Events record](https://koudacheff.github.io/#Life-Events/1903-02-24-winter-palace-costume-ball/README-1903-02-24-winter-palace-costume-ball.md) | record | New Style; 11 February Old Style. The ball had a second evening, two days later |
