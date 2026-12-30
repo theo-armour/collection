@@ -1,8 +1,12 @@
 # Collection Plan
 
-Draft, 2026-11-28. An overview of how the work on the storage units could be organized, to be revised with the archivist.
+Releae 2026-12-29
 
-This is a working draft, not a commitment. The current request to archivists is narrower: a paid initial assessment, with a phased plan and cost estimate. This page and the stage pages it links to are background for that assessment.
+An overview of how the work on the storage units could be organized, to be revised with the archivist.
+
+This is a working document not a commitment.
+
+The current request to archivists is narrower: a paid initial assessment, with a phased plan and cost estimate. This page and the stage pages it links to are background for that assessment.
 
 The whole plan on one page, as a printable poster: [Building the Collection](https://theo-armour.github.io/collection/Collection-0-Plan/collection-poster.html).
 
@@ -10,16 +14,46 @@ A general guide for any family archive, organized by the 5 Ws and an H, is in [T
 
 ## The stages
 
-| Stage | Page | What it produces |
-|---|---|---|
-| 1. Survey | [Collection Survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md) | One row per box or shelf in [survey.csv](https://theo-armour.github.io/collection/#Collection-1-Survey/survey.csv), with two photos each |
-| 2. Appraise | [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md) | A decision for each row: keep and scan, scan and release, release, or refer |
-| 3. Sort | [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md) | Bundles grouped by physical form, recorded in [sorting-log.csv](https://theo-armour.github.io/collection/#Collection-3-Sorting/sorting-log.csv) |
-| 4. Scan | [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md) | Batches sent to services and checked on return, recorded in [batches.csv](https://theo-armour.github.io/collection/#Collection-4-Scanning/batches.csv) |
-| 5. Describe | [Collection Description](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md) | Descriptions and a finding aid, drafted by AI and checked by a person |
-| 6. Preserve the originals | [Preserving the Originals](https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md) | Kept originals rehoused and stored; the rest placed with institutions or family, or released, and listed |
-| 7. Preserve the files | [Preserving the Files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md) | Every file in three copies, with checksums, checked every year |
-| 8. Access and succession | [Access and Succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md) | The collection published and findable, with a named successor |
+
+## 1. Survey
+
+* [Collection Survey](https://theo-armour.github.io/collection/#Collection-1-Survey/README-Collection-Survey.md)
+* One row per box or shelf in [survey.csv](https://theo-armour.github.io/collection/#Collection-1-Survey/survey.csv), with two photos each
+
+## 2. Appraise
+
+* [Collection Appraisal](https://theo-armour.github.io/collection/#Collection-2-Appraisal/README-Collection-Appraisal.md)
+* A decision for each row: keep and scan, scan and release, release, or refer
+
+## 3. Sort
+
+* [Collection Sorting](https://theo-armour.github.io/collection/#Collection-3-Sorting/README-Collection-Sorting.md)
+* Bundles grouped by physical form, recorded in [sorting-log.csv](https://theo-armour.github.io/collection/#Collection-3-Sorting/sorting-log.csv)
+
+## 4. Scan
+
+* [Collection Scanning](https://theo-armour.github.io/collection/#Collection-4-Scanning/README-Collection-Scanning.md)
+* Batches sent to services and checked on return, recorded in [batches.csv](https://theo-armour.github.io/collection/#Collection-4-Scanning/batches.csv)
+
+## 5. Describe
+
+* [Collection Description](https://theo-armour.github.io/collection/#Collection-5-Describing/README-Collection-Describing.md)
+* Descriptions and a finding aid, drafted by AI and checked by a person
+
+## 6. Preserve the originals
+
+* [Preserving the Originals](https://theo-armour.github.io/collection/#Collection-6-Preserving-Originals/README-Collection-Preserving-Originals.md)
+* Kept originals rehoused and stored; the rest placed with institutions or family, or released, and listed
+
+## 7. Preserve the files
+
+* [Preserving the Files](https://theo-armour.github.io/collection/#Collection-7-Preserving-Files/README-Collection-Preserving-Files.md)
+* Every file in three copies, with checksums, checked every year
+
+## 8. Access and succession
+
+* [Access and Succession](https://theo-armour.github.io/collection/#Collection-8-Access/README-Collection-Access.md)
+* The collection published and findable, with a named successor
 
 The stages follow the eight in [Archiving a Family Collection](https://theo-armour.github.io/collection/#Reference/0-Archiving-a-Family-Collection.md). They overlap in practice: preserving the files starts with the first batch back from a service, and stages 1 to 4 repeat for each shelving unit and each stream of material.
 
