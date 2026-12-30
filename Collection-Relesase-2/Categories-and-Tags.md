@@ -2,8 +2,9 @@
 
 ## Sources
 
-* Grandparents: Armour, Kudashev, Burrage, Shirk, Theo, Isabelle
-* By Marriage: Lowrie, Hovey, Howe
+* Grandparent lineages: Armour, Kudashev, Burrage, Shirk,
+* Individuals: Theo, Isabelle
+* By marriage: Lowrie, Hovey, Howe
 
 ## Types
 

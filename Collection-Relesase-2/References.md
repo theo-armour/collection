@@ -2,9 +2,17 @@
 
 ## Sources reference information
 
-* Hobart Appraisal
-* Alix's preadsheet
-* Evereverland files
+## Hobart Appraisal
+
+* https://drive.google.com/file/d/1ErPPqu1MZmlFBbtBGNv6Hy6s8zPIF1uj/view
+
+## Evereverland Files
+
+* https://evereverland.github.io/2019/#everlandings/theo-armour/README.md
+
+## Alix's Spreadsheet
+
+
 * Old Appraisals
 
 ## Storage Units
